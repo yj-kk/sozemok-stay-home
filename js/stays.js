@@ -23,7 +23,6 @@
       name: 'Yj',
       years: 12,
       reviewCount: 1205,
-      rating: 4.73,
       /* From the host's Airbnb profile. Paragraphs are separated by a blank line. */
       bio: {
         ko: '안녕하세요! 서울에서 모바일 소프트웨어 개발자로 일하다가 고향 제주로 돌아와, 제주 곳곳의 숨은 명소를 찾아 소개하고 있어요. 오름 오르기를 좋아해서 계절마다 걷기 좋은 오름과 동네 맛집도 추천해 드려요.\n\n' +

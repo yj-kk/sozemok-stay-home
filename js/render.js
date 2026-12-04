@@ -195,7 +195,6 @@
         '<strong>' + esc(h.name) + '</strong><span>' + icon('medal') + esc(t('badge.superhost')) + '</span></div>' +
       '<ul class="host-card__facts">' +
         '<li>' + icon('chat') + fill(t, 'host.reviews', { n: Number(h.reviewCount).toLocaleString(lang) }) + '</li>' +
-        '<li>' + icon('star') + fill(t, 'host.rating', { n: h.rating.toFixed(2) }) + '</li>' +
         '<li>' + icon('medal') + fill(t, 'host.years', { n: h.years }) + '</li>' +
         '<li>' + icon('shield') + esc(t('host.verified')) + '</li>' +
         '<li>' + icon('chat') + esc(t('host.response')) + '</li>' +
