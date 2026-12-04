@@ -57,6 +57,9 @@
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       el.textContent = t(el.getAttribute('data-i18n'));
     });
+    document.querySelectorAll('[data-i18n-links]').forEach(function (el) {
+      el.innerHTML = core.linkHandles(t(el.getAttribute('data-i18n-links')));
+    });
     document.querySelectorAll('[data-lang]').forEach(function (btn) {
       btn.setAttribute('aria-pressed', String(btn.getAttribute('data-lang') === state.lang));
     });

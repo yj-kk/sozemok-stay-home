@@ -103,7 +103,15 @@
     return new Intl.DateTimeFormat(INTL_LOCALES[lang] || 'en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' }).format(date);
   }
 
+  /* Escapes text, then turns each @handle into a link to that Instagram account. */
+  function linkHandles(text) {
+    return escapeHtml(text).replace(/@([A-Za-z0-9_.]+[A-Za-z0-9_])/g, function (match, handle) {
+      return '<a class="link" href="https://www.instagram.com/' + handle + '/" target="_blank" rel="noopener">' + match + '</a>';
+    });
+  }
+
   var api = {
+    linkHandles: linkHandles,
     airbnbLink: airbnbLink,
     formatMonth: formatMonth,
     translationNote: translationNote,

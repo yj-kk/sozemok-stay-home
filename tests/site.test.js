@@ -237,3 +237,12 @@ test('the host section carries the full Airbnb host profile in every language', 
   assert.ok(host.bio.ko.includes('일상다반 목공예 클래스'));
   assert.ok(host.bio.ko.includes('25개 넘는 해외 도시'));
 });
+
+test('linkHandles escapes text and turns @handles into Instagram links', () => {
+  assert.equal(
+    core.linkHandles('공방(@sozemok)의 <b>체험</b>'),
+    '공방(<a class="link" href="https://www.instagram.com/sozemok/" target="_blank" rel="noopener">@sozemok</a>)의 &lt;b&gt;체험&lt;/b&gt;'
+  );
+  assert.equal(core.linkHandles('no handle here'), 'no handle here');
+  for (const lang of LANGS) assert.ok(MESSAGES[lang]['hero.lead'].includes('@sozemok'), `${lang} lead names @sozemok`);
+});
