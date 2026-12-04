@@ -219,3 +219,21 @@ test('the top brand name is localized', () => {
   assert.ok(MESSAGES['zh-Hans']['brand.name'].includes('小济木'));
   assert.ok(MESSAGES['zh-Hant']['brand.name'].includes('小濟木'));
 });
+
+test('the host section carries the full Airbnb host profile in every language', () => {
+  const host = SITE.host;
+  assert.equal(host.reviewCount, 1205);
+  assert.equal(host.rating, 4.73);
+  assert.equal(host.years, 12);
+  for (const lang of LANGS) {
+    assert.equal(host.bio[lang].split('\n\n').length, 3, `${lang} bio should have 3 paragraphs`);
+    for (const fact of host.facts) assert.ok(fact.value[lang], `${fact.key} missing ${lang}`);
+    assert.equal(host.interests[lang].length, 7, `${lang} interests`);
+    for (const key of ['host.reviews', 'host.rating', 'host.interests', 'host.verified']) {
+      assert.ok(MESSAGES[lang][key], `${lang} missing ${key}`);
+    }
+    for (const fact of host.facts) assert.ok(MESSAGES[lang]['host.fact.' + fact.key], `${lang} missing label for ${fact.key}`);
+  }
+  assert.ok(host.bio.ko.includes('일상다반 목공예 클래스'));
+  assert.ok(host.bio.ko.includes('25개 넘는 해외 도시'));
+});

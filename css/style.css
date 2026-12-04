@@ -234,6 +234,20 @@ html[lang="en"] .brand__latin { display: none; }
 .host-card__facts .icon { width: 18px; height: 18px; }
 .host-text { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
 .host-text h3 { font-size: 1.3rem; }
+.host-bio { display: grid; gap: 12px; }
+.host-facts { display: grid; gap: 10px; width: 100%; margin: 0; }
+.host-facts > div { display: grid; grid-template-columns: 22px auto 1fr; gap: 4px 10px; align-items: start; }
+.host-facts .icon { width: 20px; height: 20px; margin-top: 1px; }
+.host-facts dt { font-weight: 600; white-space: nowrap; }
+.host-facts dt::after { content: ':'; }
+.host-facts dd { margin: 0; color: var(--ink-soft); }
+.host-interests h4 { font-size: 1rem; margin-bottom: 8px; }
+.host-interests ul { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.host-interests li { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: .875rem; }
+@media (max-width: 600px) {
+  .host-facts > div { grid-template-columns: 22px 1fr; }
+  .host-facts dd { grid-column: 2; }
+}
 .host-text .small { display: inline-flex; align-items: center; gap: 6px; }
 .host-text .small .icon { width: 18px; height: 18px; }
 

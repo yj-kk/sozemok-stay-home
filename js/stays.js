@@ -22,11 +22,38 @@
     host: {
       name: 'Yj',
       years: 12,
+      reviewCount: 1205,
+      rating: 4.73,
+      /* From the host's Airbnb profile. Paragraphs are separated by a blank line. */
       bio: {
-        ko: '서울에서 모바일 소프트웨어 개발자로 일하다 고향 제주로 돌아왔어요. 계절마다 걷기 좋은 오름과 동네 맛집을 추천해 드려요. 공동호스트 JA는 숙소 옆 소제목공방의 목공예 작가로, 숙소의 원목 침대와 테이블을 직접 만들었어요.',
-        en: 'A former mobile software developer in Seoul, now back home in Jeju. Ask for seasonal oreum (volcanic cone) hikes and local restaurants. Co-host JA is the woodcraft artist at the studio next door and handmade the solid-wood beds and tables in the house.',
-        'zh-Hans': '曾在首尔做移动软件开发，后来回到家乡济州。可以为你推荐每个季节适合攀登的寄生火山（오름）和当地美食。共同房东 JA 是隔壁木工坊的木工艺术家，房内的原木床和桌子都是 JA 亲手制作的。',
-        'zh-Hant': '曾在首爾做行動軟體開發，後來回到家鄉濟州。可以為你推薦每個季節適合攀登的寄生火山（오름）和在地美食。共同房東 JA 是隔壁木工坊的木工藝術家，房內的原木床和桌子都是 JA 親手製作的。'
+        ko: '안녕하세요! 서울에서 모바일 소프트웨어 개발자로 일하다가 고향 제주로 돌아와, 제주 곳곳의 숨은 명소를 찾아 소개하고 있어요. 오름 오르기를 좋아해서 계절마다 걷기 좋은 오름과 동네 맛집도 추천해 드려요.\n\n' +
+          '공동호스트인 아내 JA는 목공예 작가입니다. 숙소 바로 옆 소제목공방에서 작품을 만들고 \'일상다반 목공예 클래스\'를 운영하고 있어요. 숙소의 원목 침대와 거실 테이블, 작은 소품 가구들도 모두 JA가 직접 만들었습니다.\n\n' +
+          '싱가포르, 홍콩, 상하이, 오사카, 파리, 샌프란시스코 등 25개 넘는 해외 도시를 다니며 여행자가 숙소에 기대하는 것을 배웠습니다. 제주에서의 소중한 시간을 정성껏 준비해 드릴게요. 영어로도 소통할 수 있으니 편하게 메시지 주세요. 곧 뵙기를 기대합니다!',
+        en: 'Hi! I was a mobile software developer in Seoul before coming home to Jeju, where I now seek out and share the island\'s hidden spots. I love climbing oreum (volcanic cones), so I\'m happy to recommend the best oreum for each season and the local restaurants nearby.\n\n' +
+          'My wife and co-host JA is a woodcraft artist. She works at Sozemok Studio right next to the house and runs the "Ilsang Daban" everyday woodcraft class. The solid-wood beds, the living-room table and the small pieces of furniture in the house were all made by JA.\n\n' +
+          'Travelling to more than 25 cities abroad, including Singapore, Hong Kong, Shanghai, Osaka, Paris and San Francisco, taught me what travellers hope for in a place to stay. We\'ll prepare your time in Jeju with care. We speak English too, so feel free to message us. We look forward to meeting you!',
+        'zh-Hans': '你好！我曾在首尔做移动软件开发，后来回到家乡济州，一直在寻找并介绍济州各处的隐藏景点。我喜欢爬山丘（오름，寄生火山），可以为你推荐每个季节适合散步的山丘和附近的本地美食。\n\n' +
+          '共同房东是我的妻子 JA，一位木工艺术家。她在民宿旁边的小济木木工坊创作，并开设“日常茶饭木工课”。民宿里的原木床、客厅餐桌和各种小家具，全都出自 JA 之手。\n\n' +
+          '我去过新加坡、香港、上海、大阪、巴黎、旧金山等 25 个以上的海外城市，也因此了解旅行者对住宿的期待。我们会用心为你准备在济州的珍贵时光。也可以用英语沟通，欢迎随时给我们留言。期待与你见面！',
+        'zh-Hant': '你好！我曾在首爾做行動軟體開發，後來回到家鄉濟州，一直在尋找並介紹濟州各處的隱藏景點。我喜歡爬山丘（오름，寄生火山），可以為你推薦每個季節適合散步的山丘和附近的在地美食。\n\n' +
+          '共同房東是我的妻子 JA，一位木工藝術家。她在民宿旁邊的小濟木木工坊創作，並開設「日常茶飯木工課」。民宿裡的原木床、客廳餐桌和各種小家具，全都出自 JA 之手。\n\n' +
+          '我去過新加坡、香港、上海、大阪、巴黎、舊金山等 25 個以上的海外城市，也因此了解旅行者對住宿的期待。我們會用心為你準備在濟州的珍貴時光。也可以用英語溝通，歡迎隨時給我們留言。期待與你見面！'
+      },
+      facts: [
+        { key: 'special', icon: 'yard',
+          value: { ko: '하늘정원, 제주 돌담과 바다, 밤하늘의 별자리, 프라이빗 목공 체험', en: 'Rooftop garden, Jeju stone walls and the sea, stars in the night sky, a private woodworking class', 'zh-Hans': '空中花园、济州石墙与大海、夜空中的星座、私人木工体验', 'zh-Hant': '空中花園、濟州石牆與大海、夜空中的星座、私人木工體驗' } },
+        { key: 'work', icon: 'projector',
+          value: { ko: 'S/W Engineer', en: 'Software engineer', 'zh-Hans': '软件工程师', 'zh-Hant': '軟體工程師' } },
+        { key: 'skill', icon: 'plane',
+          value: { ko: '드론으로 사진찍기', en: 'Taking photos with a drone', 'zh-Hans': '用无人机拍照', 'zh-Hant': '用無人機拍照' } },
+        { key: 'dream', icon: 'globe',
+          value: { ko: '남극', en: 'Antarctica', 'zh-Hans': '南极', 'zh-Hant': '南極' } }
+      ],
+      interests: {
+        ko: ['독서', '맛집', '박물관', '야외활동', '여행', '영화', '요리'],
+        en: ['Reading', 'Good food', 'Museums', 'Outdoors', 'Travel', 'Movies', 'Cooking'],
+        'zh-Hans': ['阅读', '美食', '博物馆', '户外活动', '旅行', '电影', '烹饪'],
+        'zh-Hant': ['閱讀', '美食', '博物館', '戶外活動', '旅行', '電影', '烹飪']
       }
     },
     features: [

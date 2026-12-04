@@ -168,20 +168,45 @@
     '</div>';
   }
 
+  function hostBio(h, lang) {
+    return core.pickText(h.bio, lang).split('\n\n').map(function (para) {
+      return '<p>' + esc(para) + '</p>';
+    }).join('');
+  }
+
+  function hostFacts(h, lang, t) {
+    return '<dl class="host-facts">' + h.facts.map(function (fact) {
+      return '<div>' + icon(fact.icon) + '<dt>' + esc(t('host.fact.' + fact.key)) + '</dt>' +
+        '<dd>' + esc(core.pickText(fact.value, lang)) + '</dd></div>';
+    }).join('') + '</dl>';
+  }
+
+  function hostInterests(h, lang, t) {
+    var tags = (h.interests[lang] || h.interests.ko).map(function (name) {
+      return '<li>' + esc(name) + '</li>';
+    }).join('');
+    return '<div class="host-interests"><h4>' + esc(t('host.interests')) + '</h4><ul>' + tags + '</ul></div>';
+  }
+
   function host(site, lang, t) {
     var h = site.host;
     return '<div class="host-card">' +
       '<div class="host-card__id"><span class="avatar avatar--lg" aria-hidden="true">' + esc(h.name.charAt(0)) + '<span class="avatar__badge">' + icon('medal') + '</span></span>' +
         '<strong>' + esc(h.name) + '</strong><span>' + icon('medal') + esc(t('badge.superhost')) + '</span></div>' +
       '<ul class="host-card__facts">' +
-        '<li>' + icon('star') + fill(t, 'host.years', { n: h.years }) + '</li>' +
+        '<li>' + icon('chat') + fill(t, 'host.reviews', { n: Number(h.reviewCount).toLocaleString(lang) }) + '</li>' +
+        '<li>' + icon('star') + fill(t, 'host.rating', { n: h.rating.toFixed(2) }) + '</li>' +
+        '<li>' + icon('medal') + fill(t, 'host.years', { n: h.years }) + '</li>' +
+        '<li>' + icon('shield') + esc(t('host.verified')) + '</li>' +
         '<li>' + icon('chat') + esc(t('host.response')) + '</li>' +
         '<li>' + icon('globe') + esc(t('host.languages')) + '</li>' +
       '</ul>' +
     '</div>' +
     '<div class="host-text">' +
       '<h3>' + fill(t, 'host.name', { name: h.name }) + '</h3>' +
-      '<p>' + esc(core.pickText(h.bio, lang)) + '</p>' +
+      '<div class="host-bio">' + hostBio(h, lang) + '</div>' +
+      hostFacts(h, lang, t) +
+      hostInterests(h, lang, t) +
       '<p class="muted small">' + icon('woodwork') + esc(t('host.studio')) + ' · ' +
         externalLink('https://www.instagram.com/' + site.studioInstagram + '/', 'link', '@' + esc(site.studioInstagram)) + '</p>' +
       '<p class="muted">' + esc(t('contact.lead')) + '</p>' +
