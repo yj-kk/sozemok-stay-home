@@ -1,0 +1,46 @@
+# 소제목스테이 홈페이지
+
+빌드 없이 동작하는 정적 사이트입니다. 한국어 · English · 简体中文 · 繁體中文 을 지원하고,
+색상과 아이콘은 에어비앤비 톤(흰 배경, Rausch 핑크 `#FF385C`, 얇은 라인 아이콘)을 따릅니다.
+
+## 정보 고치기 — `js/stays.js`
+
+| 항목 | 설명 |
+|---|---|
+| `airbnbUrl`, `roomId` | 숙소 링크. 한국어 화면은 `airbnb.co.kr/h/…`, 다른 언어는 `airbnb.com/rooms/{roomId}?locale=…`로 연결 |
+| `topPercent` | 에어비앤비 "상위 %" 표시 |
+| `photos` | 에어비앤비 사진 주소 (첫 장이 대표 사진) |
+| `SITE.location.address` | 비워두면 에어비앤비가 공개한 대략적 위치를 지도에 표시. 정확한 주소를 넣으면 지도·길찾기·택시용 주소 카드로 바뀜 |
+| `SITE.features`, `SITE.notes` | 편의시설(아이콘 이름은 `js/icons.js`)과 알아두세요 항목 |
+| `SITE.host`, `SITE.kakaoChannel` | 호스트 소개, 카카오톡 채널 링크 |
+
+화면 문구는 `js/i18n.js`에 있습니다 (4개 언어 키가 모두 같아야 테스트 통과).
+
+## 평점·후기 갱신 — `js/live-data.js` (자동 생성, 직접 고치지 마세요)
+
+```bash
+npm run update-listings
+```
+
+- 설치된 Google Chrome을 화면 없이 띄워 두 숙소의 에어비앤비 페이지를 4개 언어로 열고, 평점·후기 수와 최근 후기를 읽어 옵니다 (약 2~3분).
+- 후기 노출 규칙: 최근 후기 중 **5점**이고 **5줄 이상**인 후기만, 숙소마다 최신순 3개. 나머지는 "후기 N개 모두 보기" 링크로 에어비앤비에 연결됩니다. 규칙 값은 `scripts/lib/reviews.js` 맨 위 상수에 있습니다.
+- 실패하면 기존 파일을 그대로 두고 오류를 출력합니다. 에어비앤비 페이지 구조가 바뀌면 스크립트 수정이 필요할 수 있습니다.
+
+## 배포 — GitHub Pages · www.sozemokstay.com
+
+- `main` 브랜치에 올리면 `.github/workflows/pages.yml`이 테스트 후 사이트를 배포합니다.
+- 같은 워크플로가 매일 새벽 3시(한국 시간)에 평점·후기를 갱신하고 다시 배포합니다. GitHub 저장소의 Actions 탭에서 "Run workflow"로 바로 실행할 수도 있습니다.
+- 에어비앤비를 못 읽은 날은 이전 데이터로 그대로 배포됩니다.
+- 도메인: `CNAME` 파일과 저장소 Settings → Pages의 Custom domain. DNS(닷홈)에는 `www` CNAME → `<GitHub 아이디>.github.io`, 루트 도메인 A 레코드 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153.
+
+## 실행 / 테스트
+
+```bash
+npm start
+```
+
+```bash
+npm test
+```
+
+언어는 브라우저 설정을 따라 자동 선택되고, `?lang=ko|en|zh-Hans|zh-Hant` 로 직접 지정할 수 있습니다.

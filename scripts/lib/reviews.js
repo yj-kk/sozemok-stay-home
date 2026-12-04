@@ -1,0 +1,113 @@
+/* Pure helpers for turning Airbnb listing data into the site's review data. No I/O here. */
+'use strict';
+
+const SITE_LANGS = ['ko', 'en', 'zh-Hans', 'zh-Hant'];
+const MIN_RATING = 5;
+const MIN_LINES = 5;
+const MAX_REVIEWS = 3;
+/* About how many narrow characters fit on one line of a review on the desktop card. */
+const LINE_WIDTH = 72;
+const TRADITIONAL = /^zh-(tw|hk|mo|hant)/i;
+const WIDE_CHAR = /[ᄀ-ᇿ⺀-鿿가-힯豈-﫿＀-￯]/;
+
+const ENTITIES = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&#x27;': "'", '&nbsp;': ' ' };
+
+function mapAirbnbLang(code) {
+  const tag = String(code || '');
+  if (TRADITIONAL.test(tag)) return 'zh-Hant';
+  if (/^zh/i.test(tag)) return 'zh-Hans';
+  return tag.split('-')[0].toLowerCase();
+}
+
+function cleanComment(html) {
+  return String(html || '')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&(amp|lt|gt|quot|nbsp|#39|#x27);/g, (m) => ENTITIES[m])
+    .replace(/[\u200b\u200c\u200d\ufeff]/g, '')
+    .trim();
+}
+
+function textWidth(line) {
+  let width = 0;
+  for (const ch of line) width += WIDE_CHAR.test(ch) ? 2 : 1;
+  return width;
+}
+
+/* Rough number of lines the text takes on the card: wide (Korean/Chinese) characters count double. */
+function estimateLines(text) {
+  return String(text).split('\n').reduce((sum, line) => sum + Math.max(1, Math.ceil(textWidth(line) / LINE_WIDTH)), 0);
+}
+
+function extractReviews(apiJson) {
+  const list = apiJson && apiJson.data && apiJson.data.presentation &&
+    apiJson.data.presentation.stayProductDetailPage &&
+    apiJson.data.presentation.stayProductDetailPage.reviews &&
+    apiJson.data.presentation.stayProductDetailPage.reviews.reviews;
+  return Array.isArray(list) ? list : [];
+}
+
+function normalizeReview(raw) {
+  const reviewer = raw.reviewer || {};
+  return {
+    id: String(raw.id),
+    author: reviewer.firstName || '',
+    avatar: reviewer.pictureUrl || '',
+    createdAt: raw.createdAt,
+    date: String(raw.createdAt).slice(0, 7),
+    rating: raw.rating,
+    originalLang: mapAirbnbLang(raw.language),
+    original: cleanComment(raw.comments)
+  };
+}
+
+/* Newest first; only 5-star reviews long enough to say something. Returns a new array. */
+function selectReviews(pool, options) {
+  const max = (options && options.max) || MAX_REVIEWS;
+  return pool
+    .filter((r) => r.rating >= MIN_RATING && estimateLines(r.original) >= MIN_LINES)
+    .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
+    .slice(0, max);
+}
+
+function localizedText(raw) {
+  const localized = raw && raw.localizedReview && raw.localizedReview.comments;
+  return cleanComment(localized || (raw && raw.comments));
+}
+
+/* byLocale: { siteLang: [raw reviews as served in that language] }. Falls back to the original text. */
+function localize(selected, byLocale) {
+  return selected.map((review) => {
+    const text = {};
+    for (const lang of SITE_LANGS) {
+      const match = (byLocale[lang] || []).find((raw) => String(raw.id) === review.id);
+      text[lang] = lang === review.originalLang || !match ? review.original : localizedText(match);
+    }
+    const { original, ...rest } = review;
+    return { ...rest, text };
+  });
+}
+
+function parseAggregateRating(jsonLdBlocks) {
+  for (const block of jsonLdBlocks) {
+    let data;
+    try { data = JSON.parse(block); } catch (err) { continue; }
+    const agg = data && data.aggregateRating;
+    if (agg && agg.ratingValue != null) {
+      return { rating: Number(agg.ratingValue), reviewCount: Number(agg.ratingCount) };
+    }
+  }
+  return null;
+}
+
+module.exports = {
+  SITE_LANGS,
+  mapAirbnbLang,
+  cleanComment,
+  estimateLines,
+  extractReviews,
+  normalizeReview,
+  selectReviews,
+  localize,
+  parseAggregateRating
+};

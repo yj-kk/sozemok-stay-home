@@ -1,0 +1,123 @@
+/*
+ * Listing data for the two stays. This is the ONLY file to edit when details change.
+ * Rating, review count and reviews are NOT here: `npm run update-listings` fetches them from Airbnb
+ * into js/live-data.js.
+ */
+(function (root) {
+  'use strict';
+
+  var PHOTO = 'https://a0.muscache.com/im/pictures/';
+  var PHOTO_SIZE = '?im_w=960';
+
+  function photos(paths) {
+    return paths.map(function (path) { return PHOTO + path + PHOTO_SIZE; });
+  }
+
+  var SITE = {
+    instagram: 'sozemok_stay',
+    studioInstagram: 'sozemok',
+    kakaoChannel: 'https://pf.kakao.com/_QbExhxj',
+    year: 2026,
+    license: { ko: '농어촌민박 · 조천읍 제875호', en: 'Licensed rural guesthouse · Jocheon-eup No. 875', 'zh-Hans': '农渔村民宿 · 朝天邑第875号', 'zh-Hant': '農漁村民宿 · 朝天邑第875號' },
+    host: {
+      name: 'Yj',
+      years: 12,
+      bio: {
+        ko: '서울에서 모바일 소프트웨어 개발자로 일하다 고향 제주로 돌아왔어요. 계절마다 걷기 좋은 오름과 동네 맛집을 추천해 드려요. 공동호스트 JA는 숙소 옆 소제목공방의 목공예 작가로, 숙소의 원목 침대와 테이블을 직접 만들었어요.',
+        en: 'A former mobile software developer in Seoul, now back home in Jeju. Ask for seasonal oreum (volcanic cone) hikes and local restaurants. Co-host JA is the woodcraft artist at the studio next door and handmade the solid-wood beds and tables in the house.',
+        'zh-Hans': '曾在首尔做移动软件开发，后来回到家乡济州。可以为你推荐每个季节适合攀登的寄生火山（오름）和当地美食。共同房东 JA 是隔壁木工坊的木工艺术家，房内的原木床和桌子都是 JA 亲手制作的。',
+        'zh-Hant': '曾在首爾做行動軟體開發，後來回到家鄉濟州。可以為你推薦每個季節適合攀登的寄生火山（오름）和在地美食。共同房東 JA 是隔壁木工坊的木工藝術家，房內的原木床和桌子都是 JA 親手製作的。'
+      }
+    },
+    features: [
+      { icon: 'spa', title: { ko: '루프탑 스파', en: 'Rooftop spa', 'zh-Hans': '屋顶水疗', 'zh-Hant': '屋頂水療' },
+        detail: { ko: '4~10월 운영 · 2박 이상 무료', en: 'Apr–Oct · free for 2+ nights', 'zh-Hans': '4–10月开放 · 连住2晚以上免费', 'zh-Hant': '4–10月開放 · 連住2晚以上免費' } },
+      { icon: 'projector', title: { ko: '120인치 4K 빔프로젝터', en: '120" 4K projector', 'zh-Hans': '120英寸4K投影仪', 'zh-Hant': '120吋4K投影機' },
+        detail: { ko: '넷플릭스 계정 제공', en: 'Netflix account provided', 'zh-Hans': '提供 Netflix 账号', 'zh-Hant': '提供 Netflix 帳號' } },
+      { icon: 'yard', title: { ko: '프라이빗 마당', en: 'Private yard', 'zh-Hans': '私人庭院', 'zh-Hant': '私人庭院' },
+        detail: { ko: '마당과 루프탑에서 별 보기', en: 'Stargazing from the yard and rooftop', 'zh-Hans': '在庭院和屋顶看星星', 'zh-Hant': '在庭院和屋頂看星星' } },
+      { icon: 'woodwork', title: { ko: '목공 클래스', en: 'Woodworking class', 'zh-Hans': '木工课程', 'zh-Hant': '木工課程' },
+        detail: { ko: '옆집 소제목공방 · 유료, 사전 예약', en: 'Studio next door · paid, book ahead', 'zh-Hans': '隔壁木工坊 · 付费，需预约', 'zh-Hant': '隔壁木工坊 · 付費，需預約' } },
+      { icon: 'ev', title: { ko: '전기차 충전기 2대', en: '2 EV chargers', 'zh-Hans': '2个电动车充电桩', 'zh-Hant': '2座電動車充電樁' },
+        detail: { ko: '2박 이상 · 밤 10시 이후 무료', en: 'Free after 10 pm for 2+ nights', 'zh-Hans': '连住2晚以上 · 晚上10点后免费', 'zh-Hant': '連住2晚以上 · 晚上10點後免費' } },
+      { icon: 'parking', title: { ko: '무료 주차', en: 'Free parking', 'zh-Hans': '免费停车', 'zh-Hant': '免費停車' },
+        detail: { ko: '건물 내 주차장', en: 'On the premises', 'zh-Hans': '院内停车场', 'zh-Hant': '院內停車場' } },
+      { icon: 'wifi', title: { ko: '초고속 와이파이', en: 'Fast Wi-Fi', 'zh-Hans': '高速 Wi-Fi', 'zh-Hant': '高速 Wi-Fi' },
+        detail: { ko: '250Mbps 이상', en: '250+ Mbps', 'zh-Hans': '250Mbps 以上', 'zh-Hant': '250Mbps 以上' } },
+      { icon: 'kitchen', title: { ko: '주방', en: 'Kitchen', 'zh-Hans': '厨房', 'zh-Hant': '廚房' },
+        detail: { ko: '조리도구 완비', en: 'Fully equipped', 'zh-Hans': '厨具齐全', 'zh-Hant': '廚具齊全' } }
+    ],
+    notes: [
+      { ko: '실내·마당·루프탑 모두 금연', en: 'No smoking anywhere, including the yard and rooftop', 'zh-Hans': '室内、庭院、屋顶全面禁烟', 'zh-Hant': '室內、庭院、屋頂全面禁菸' },
+      { ko: '생선구이·고기 굽기 등 냄새가 강한 요리 불가', en: 'No strong-smelling cooking (grilled fish, barbecue)', 'zh-Hans': '禁止烹饪气味浓烈的食物（烤鱼、烤肉等）', 'zh-Hant': '禁止烹調氣味濃烈的食物（烤魚、烤肉等）' },
+      { ko: '반려동물 동반 불가', en: 'No pets', 'zh-Hans': '不可携带宠物', 'zh-Hant': '不可攜帶寵物' },
+      { ko: '스파는 이용 하루 전까지 메시지로 요청', en: 'Request the spa by message at least 1 day ahead', 'zh-Hans': '水疗请至少提前一天发消息预约', 'zh-Hant': '水療請至少提前一天傳訊息預約' }
+    ],
+    location: {
+      label: '소제목스테이',
+      query: '제주 함덕 소제목스테이',
+      address: '제주특별자치도 제주시 조천읍 조흥길 87-43', // exact address; empty = show Airbnb's approximate point below
+      addressEn: '87-43 Joheung-gil, Jocheon-eup, Jeju-si, Jeju-do, Korea',
+      lat: 33.5452,
+      lng: 126.6428,
+      area: { ko: '제주 함덕', en: 'Hamdeok, Jeju', 'zh-Hans': '济州 咸德', 'zh-Hant': '濟州 咸德' },
+      nearby: [
+        { icon: 'car', text: { ko: '함덕해수욕장 · 차로 약 5분', en: 'Hamdeok Beach · about 5 min by car', 'zh-Hans': '咸德海水浴场 · 车程约5分钟', 'zh-Hant': '咸德海水浴場 · 車程約5分鐘' } },
+        { icon: 'plane', text: { ko: '제주국제공항 · 차로 약 40분', en: 'Jeju International Airport · about 40 min by car', 'zh-Hans': '济州国际机场 · 车程约40分钟', 'zh-Hant': '濟州國際機場 · 車程約40分鐘' } },
+        { icon: 'ocean', text: { ko: '해안도로 · 제주올레길 근처', en: 'Near the coastal road and Jeju Olle Trail', 'zh-Hans': '靠近海岸公路和济州偶来小路', 'zh-Hant': '靠近海岸公路和濟州偶來小路' } },
+        { icon: 'walk', text: { ko: '조용한 바닷가 시골 마을', en: 'A quiet seaside village', 'zh-Hans': '安静的海边村庄', 'zh-Hant': '安靜的海邊村莊' } }
+      ]
+    }
+  };
+
+  var STAYS = [
+    {
+      id: 'sozemok-1',
+      name: 'sozemok #1',
+      number: 1,
+      airbnbUrl: 'https://www.airbnb.co.kr/h/sozemok1',
+      roomId: '663234591122607413',
+      topPercent: 10,
+      specs: { guests: 4, bedrooms: 2, beds: 3, baths: 2 },
+      photos: photos([
+        'b1bb36fb-c862-436f-a6d0-b0fe6ee4c7f7.jpg',
+        '7dae3e5d-63d4-4137-91e2-c662c07e7974.jpg',
+        '05e8b6ff-416b-41e3-8d38-572d26c9c71f.jpg',
+        'hosting/Hosting-663234591122607413/original/77618018-57ad-41e8-84dc-3da476cfafd8.jpeg',
+        'miso/Hosting-663234591122607413/original/d060020d-ac4f-4284-a37a-ee784f974ee2.jpeg'
+      ]),
+      summary: {
+        ko: '정원 뷰와 바다 뷰. 침실 2개·욕실 2개의 2층 독채에 루프탑까지, 가족이나 친구 4명이 머물기 좋아요.',
+        en: 'Garden and sea views. A private two-storey home with a rooftop, 2 bedrooms and 2 baths, made for a family or 4 friends.',
+        'zh-Hans': '庭院景观与海景。两层独栋加屋顶露台，2间卧室、2间卫生间，适合家庭或4位朋友入住。',
+        'zh-Hant': '庭院景觀與海景。兩層獨棟加屋頂露台，2間臥室、2間衛浴，適合家庭或4位朋友入住。'
+      },
+    },
+    {
+      id: 'sozemok-2',
+      name: 'sozemok #2',
+      number: 2,
+      airbnbUrl: 'https://www.airbnb.co.kr/h/sozemok2',
+      roomId: '663340773809645952',
+      topPercent: 5,
+      specs: { guests: 4, bedrooms: 2, beds: 3, baths: 2 },
+      photos: photos([
+        '6fccc2f1-0fd5-48c5-9c6a-14ac2ab2dfcc.jpg',
+        'miso/Hosting-663340773809645952/original/62991c5b-f3cd-4be7-884a-0c9b8b509074.jpeg',
+        'c5ab1e5f-5064-4741-8ecc-5271bc6fb8e0.jpg',
+        'hosting/Hosting-663340773809645952/original/07b66521-ca7e-4787-bcf5-680a27e434f6.jpeg'
+      ]),
+      summary: {
+        ko: '산 뷰와 바다 뷰. 침실 2개·욕실 2개의 2층 독채에 루프탑까지. #1과 같은 곳에 있어 두 가족이 함께 머물기도 좋아요.',
+        en: 'Mountain and sea views. A private two-storey home with a rooftop, 2 bedrooms and 2 baths. It shares a location with #1, so two families can stay together.',
+        'zh-Hans': '山景与海景。两层独栋加屋顶露台，2间卧室、2间卫生间。与 #1 位于同一处，两家人也可以一起入住。',
+        'zh-Hant': '山景與海景。兩層獨棟加屋頂露台，2間臥室、2間衛浴。與 #1 位於同一處，兩家人也可以一起入住。'
+      },
+    }
+  ];
+
+  var api = { SITE: SITE, STAYS: STAYS };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.SozemokData = api;
+})(this);

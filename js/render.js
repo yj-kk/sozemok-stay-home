@@ -1,0 +1,202 @@
+/* HTML templates. Every data value goes through escapeHtml. */
+(function (root) {
+  'use strict';
+
+  var core = root.SozemokCore;
+  var icon = root.SozemokIcons.icon;
+  var LANG_NAMES = root.SozemokI18n.LANG_NAMES;
+  var esc = core.escapeHtml;
+  var SPEC_ICONS = { guests: 'guests', bedrooms: 'bedroom', beds: 'bed', baths: 'bath' };
+  var MAX_STARS = 5;
+
+  function fill(t, key, values) {
+    return esc(core.format(t(key), values));
+  }
+
+  function externalLink(href, className, inner) {
+    return '<a class="' + className + '" href="' + esc(href) + '" target="_blank" rel="noopener">' + inner + '</a>';
+  }
+
+  function stars(rating) {
+    var full = Math.round(rating);
+    var row = '';
+    for (var i = 0; i < MAX_STARS; i += 1) row += icon('star', i < full ? 'star' : 'star star--off');
+    return '<span class="stars" role="img" aria-label="' + esc(rating + ' / ' + MAX_STARS) + '">' + row + '</span>';
+  }
+
+  function stayName(stay, t) {
+    return core.format(t('stay.name'), { n: stay.number });
+  }
+
+  function gallery(stay, t) {
+    var slides = stay.photos.map(function (src, i) {
+      var alt = core.format(t('stay.photo'), { name: stayName(stay, t), n: i + 1 });
+      return '<img src="' + esc(src) + '" alt="' + esc(alt) + '" loading="' + (i === 0 ? 'eager' : 'lazy') + '">';
+    }).join('');
+    var dots = stay.photos.map(function (_, i) {
+      return '<span class="gallery__dot' + (i === 0 ? ' is-active' : '') + '"></span>';
+    }).join('');
+    return '<div class="gallery" data-gallery>' +
+      '<div class="gallery__track">' + slides + '</div>' +
+      '<span class="pill pill--float">' + icon('laurel') + esc(t('badge.guestFavorite')) + '</span>' +
+      '<button type="button" class="gallery__nav gallery__nav--prev" data-gallery-step="-1" aria-label="' + esc(t('stay.prev')) + '">' + icon('chevronLeft') + '</button>' +
+      '<button type="button" class="gallery__nav gallery__nav--next" data-gallery-step="1" aria-label="' + esc(t('stay.next')) + '">' + icon('chevronRight') + '</button>' +
+      '<div class="gallery__dots" aria-hidden="true">' + dots + '</div>' +
+    '</div>';
+  }
+
+  function specs(stay, t) {
+    return '<ul class="specs">' + Object.keys(SPEC_ICONS).map(function (key) {
+      return '<li>' + icon(SPEC_ICONS[key]) + fill(t, 'stay.' + key, { n: stay.specs[key] }) + '</li>';
+    }).join('') + '</ul>';
+  }
+
+  function favoriteBlock(stay, t) {
+    return '<div class="favorite">' +
+      '<div class="favorite__score">' + icon('laurel', 'laurel laurel--left') + '<strong>' + esc(stay.rating.toFixed(2)) + '</strong>' + icon('laurel', 'laurel laurel--right') + '</div>' +
+      '<div class="favorite__label"><strong>' + esc(t('badge.guestFavorite')) + '</strong><span>' + fill(t, 'stay.top', { n: stay.topPercent }) + '</span></div>' +
+      '<div class="favorite__count"><strong>' + esc(stay.reviewCount) + '</strong><span>' + fill(t, 'reviews.count', { n: '' }).trim() + '</span></div>' +
+    '</div>';
+  }
+
+  /* Name of a language in the visitor's language, e.g. 'nl' -> '네덜란드어'. */
+  function languageName(code, lang) {
+    try {
+      return new Intl.DisplayNames([lang], { type: 'language' }).of(code) || code;
+    } catch (err) {
+      return LANG_NAMES[code] || code;
+    }
+  }
+
+  function avatar(item) {
+    var initial = esc(item.author.charAt(0));
+    if (!item.avatar) return '<span class="avatar" aria-hidden="true">' + initial + '</span>';
+    return '<span class="avatar" aria-hidden="true"><img src="' + esc(item.avatar + '?im_w=96') + '" alt="" loading="lazy" data-initial="' + initial + '"></span>';
+  }
+
+  function review(item, lang, t) {
+    var note = core.translationNote(item, lang);
+    var noteHtml = note ? '<p class="review__note">' + icon('globe') + fill(t, 'reviews.translated', { lang: languageName(note.from, lang) }) + '</p>' : '';
+    var sub = [item.place, core.formatMonth(item.date, lang)].filter(Boolean).map(esc).join(' · ');
+    return '<li class="review">' +
+      '<div class="review__who">' + avatar(item) +
+        '<div><strong>' + esc(item.author) + '</strong><span>' + sub + '</span></div></div>' +
+      stars(item.rating) +
+      '<p class="review__text" lang="' + esc(lang) + '" data-clamp>' + esc(core.pickText(item.text, lang)) + '</p>' +
+      '<button type="button" class="review__more" data-more hidden>' + esc(t('reviews.more')) + '</button>' +
+      noteHtml +
+    '</li>';
+  }
+
+  function reviewsBlock(stay, lang, t, updatedAt) {
+    if (!stay.reviews.length) return '';
+    var updated = updatedAt ? '<p class="reviews__updated">' + fill(t, 'reviews.updated', { date: updatedAt.slice(0, 10) }) + '</p>' : '';
+    return '<ul class="reviews">' + stay.reviews.map(function (r) { return review(r, lang, t); }).join('') + '</ul>' + updated;
+  }
+
+  function ratingBadge(stay) {
+    if (stay.rating == null) return '';
+    var count = stay.reviewCount != null ? ' <span>(' + esc(stay.reviewCount) + ')</span>' : '';
+    return '<span class="stay__rating">' + icon('star', 'star') + esc(stay.rating.toFixed(2)) + count + '</span>';
+  }
+
+  function stayCard(stay, lang, t, updatedAt) {
+    var link = core.airbnbLink(stay, lang);
+    return '<article class="stay" id="' + esc(stay.id) + '">' +
+      gallery(stay, t) +
+      '<div class="stay__body">' +
+        '<div class="stay__head"><h3>' + esc(stayName(stay, t)) +
+          '<span class="stay__tagline">' + esc(t('stay.tagline')) + '</span></h3>' +
+          ratingBadge(stay) + '</div>' +
+        '<p class="stay__area">' + esc(t('stay.area')) + '</p>' +
+        specs(stay, t) +
+        '<p class="stay__summary">' + esc(core.pickText(stay.summary, lang)) + '</p>' +
+        (stay.rating != null ? favoriteBlock(stay, t) : '') +
+        externalLink(link, 'btn btn--brand btn--block', icon('airbnb') + esc(t('stay.book'))) +
+        reviewsBlock(stay, lang, t, updatedAt) +
+        externalLink(link, 'btn btn--outline btn--block', icon('airbnb') + fill(t, 'reviews.all', { n: stay.reviewCount != null ? stay.reviewCount : '' })) +
+      '</div>' +
+    '</article>';
+  }
+
+  function features(site, lang) {
+    return site.features.map(function (f) {
+      return '<li class="feature">' + icon(f.icon) +
+        '<div><strong>' + esc(core.pickText(f.title, lang)) + '</strong><span>' + esc(core.pickText(f.detail, lang)) + '</span></div></li>';
+    }).join('');
+  }
+
+  function notes(site, lang) {
+    return site.notes.map(function (n) { return '<li>' + esc(core.pickText(n, lang)) + '</li>'; }).join('');
+  }
+
+  function mapButtons(links, t) {
+    return ['naver', 'kakao', 'google'].map(function (key) {
+      return externalLink(links[key], 'btn btn--outline btn--small', esc(t('map.' + key)) + icon('external'));
+    }).join('');
+  }
+
+  function addressBlock(loc, lang, t) {
+    if (!loc.address) {
+      return '<p class="location__area">' + icon('pin') + esc(core.pickText(loc.area, lang)) + '</p>' +
+        '<p class="muted small">' + esc(t('location.approx')) + '</p>';
+    }
+    var english = lang === 'ko' || !loc.addressEn ? '' :
+      '<p class="location__area">' + icon('pin') + esc(loc.addressEn) + '</p>';
+    var taxi = lang === 'ko' ? '' : '<p class="muted small">' + esc(t('location.taxi')) + '</p>';
+    return english +
+      '<div class="taxi-card"><span class="label">' + esc(t(lang === 'ko' ? 'location.address' : 'location.addressLocal')) + '</span>' +
+        '<p lang="ko" class="taxi-card__address">' + esc(loc.address) + '</p>' + taxi +
+        '<button type="button" class="btn btn--outline btn--small" data-copy="' + esc(loc.address) + '">' + icon('copy') + esc(t('location.copy')) + '</button>' +
+      '</div>';
+  }
+
+  function location(loc, lang, t) {
+    var links = core.mapLinks(loc);
+    var nearby = loc.nearby.map(function (p) {
+      return '<li>' + icon(p.icon) + '<span>' + esc(core.pickText(p.text, lang)) + '</span></li>';
+    }).join('');
+    return '<div class="location__grid">' +
+      '<div class="map-wrap"><iframe class="map" src="' + esc(links.embed) + '" title="' + esc(loc.label) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>' +
+        (loc.address ? '' : '<span class="map-area" aria-hidden="true"></span>') + '</div>' +
+      '<div class="location__info">' +
+        addressBlock(loc, lang, t) +
+        '<ul class="nearby">' + nearby + '</ul>' +
+        '<div class="map-buttons">' + mapButtons(links, t) + '</div>' +
+        '<p class="tip">' + esc(t('location.tip')) + '</p>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function host(site, lang, t) {
+    var h = site.host;
+    return '<div class="host-card">' +
+      '<div class="host-card__id"><span class="avatar avatar--lg" aria-hidden="true">' + esc(h.name.charAt(0)) + '<span class="avatar__badge">' + icon('medal') + '</span></span>' +
+        '<strong>' + esc(h.name) + '</strong><span>' + icon('medal') + esc(t('badge.superhost')) + '</span></div>' +
+      '<ul class="host-card__facts">' +
+        '<li>' + icon('star') + fill(t, 'host.years', { n: h.years }) + '</li>' +
+        '<li>' + icon('chat') + esc(t('host.response')) + '</li>' +
+        '<li>' + icon('globe') + esc(t('host.languages')) + '</li>' +
+      '</ul>' +
+    '</div>' +
+    '<div class="host-text">' +
+      '<h3>' + fill(t, 'host.name', { name: h.name }) + '</h3>' +
+      '<p>' + esc(core.pickText(h.bio, lang)) + '</p>' +
+      '<p class="muted small">' + icon('woodwork') + esc(t('host.studio')) + ' · ' +
+        externalLink('https://www.instagram.com/' + site.studioInstagram + '/', 'link', '@' + esc(site.studioInstagram)) + '</p>' +
+      '<p class="muted">' + esc(t('contact.lead')) + '</p>' +
+      '<div class="contact-buttons">' +
+        externalLink(site.kakaoChannel, 'btn btn--kakao', icon('chat') + esc(t('contact.kakao'))) +
+        externalLink('https://www.instagram.com/' + site.instagram + '/', 'btn btn--dark', icon('instagram') + esc(t('contact.instagram')) + ' <span class="handle">@' + esc(site.instagram) + '</span>') +
+      '</div>' +
+    '</div>';
+  }
+
+  root.SozemokRender = {
+    stayCard: stayCard,
+    features: features,
+    notes: notes,
+    location: location,
+    host: host
+  };
+})(this);

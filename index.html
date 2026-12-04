@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>소제목스테이｜프라이빗 마당・루프탑 스파・목공예 체험</title>
+  <meta name="description" content="함덕해수욕장 5분, 마당과 루프탑 스파가 있는 제주 4인 독채 소제목스테이 #1 · #2. 에어비앤비에서 예약하세요.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="소제목스테이｜프라이빗 마당・루프탑 스파・목공예 체험">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:description" content="함덕해수욕장 5분, 마당과 루프탑 스파가 있는 제주 4인 독채 소제목스테이 #1 · #2. 에어비앤비에서 예약하세요.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff385c'/%3E%3Ctext x='16' y='22' font-size='17' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3Es%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://a0.muscache.com">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="#top"><span class="brand__mark" aria-hidden="true">s</span><span><span data-i18n="brand.name">소제목</span><span class="brand__thin" data-i18n="brand.suffix">스테이</span></span><span class="brand__latin" lang="en">Sozemok Stay</span></a>
+      <nav class="topnav" aria-label="Main">
+        <a href="#stays" data-i18n="nav.stays">숙소</a>
+        <a href="#features" data-i18n="nav.features">편의시설</a>
+        <a href="#location" data-i18n="nav.location">위치</a>
+        <a href="#host" data-i18n="nav.contact">호스트</a>
+      </nav>
+      <div class="lang-switch" id="lang-switch" role="group" aria-label="Language"></div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow" data-i18n="hero.eyebrow">제주 · 함덕</p>
+          <h1 data-i18n="hero.title">가족, 친구와 함께
+제주의 자연을 느껴보세요!</h1>
+          <p class="lead" data-i18n="hero.lead"></p>
+          <div class="hero__badges">
+            <span class="pill"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21C10 19 7 13 8.5 5"/><path d="M8.3 8.5C6 8.3 4.5 6.8 4.3 4.8c2.2.2 3.8 1.7 4 3.7zM8.4 12.8c-2.2.4-4.2-.6-5.2-2.4 2.1-.4 4.1.6 5.2 2.4zM10.2 16.6c-2 1-4.2.6-5.6-.9 2-1 4.2-.6 5.6.9zM12.8 19.6c-1.7 1.4-3.9 1.5-5.6.4 1.7-1.4 3.9-1.5 5.6-.4z"/></svg><span data-i18n="badge.guestFavorite">게스트 선호</span></span>
+            <span class="pill"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg><span data-i18n="badge.superhost">슈퍼호스트</span></span>
+            <span class="pill"><svg class="icon star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3L2.8 9.5l6.4-.9z"/></svg><span id="hero-rating"></span></span>
+          </div>
+          <a class="btn btn--brand" href="#stays" data-i18n="hero.cta">숙소 둘러보기</a>
+        </div>
+        <div class="hero__photos">
+          <img id="hero-photo" class="hero__photo hero__photo--main" alt="소제목스테이 #1">
+          <img id="hero-photo-2" class="hero__photo hero__photo--side" alt="소제목스테이 #2">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="stays">
+      <div class="container">
+        <div class="section__head">
+          <h2 data-i18n="stays.title">숙소</h2>
+          <p class="muted" data-i18n="stays.lead"></p>
+        </div>
+        <div class="stay-list" id="stay-list"></div>
+      </div>
+    </section>
+
+    <section class="section section--line" id="features">
+      <div class="container">
+        <div class="section__head">
+          <h2 data-i18n="features.title">숙소 편의시설</h2>
+          <p class="muted" data-i18n="features.lead"></p>
+        </div>
+        <ul class="features" id="feature-list"></ul>
+        <div class="notes">
+          <h3 data-i18n="notes.title">알아두세요</h3>
+          <ul id="note-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--line" id="location">
+      <div class="container">
+        <div class="section__head">
+          <h2 data-i18n="location.title">위치</h2>
+          <p class="muted" data-i18n="location.lead"></p>
+        </div>
+        <div id="location-panel"></div>
+      </div>
+    </section>
+
+    <section class="section section--line" id="host">
+      <div class="container">
+        <div class="section__head">
+          <h2 data-i18n="host.title">호스트 소개</h2>
+        </div>
+        <div class="host" id="host-panel"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© <span id="year"></span> Sozemok Stay · 소제목스테이 · <span data-i18n="footer.rights">모든 권리 보유.</span></span>
+      <span id="license"></span>
+    </div>
+  </footer>
+
+  <script src="js/core.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/stays.js"></script>
+  <script src="js/live-data.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
