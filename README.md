@@ -16,6 +16,16 @@
 
 화면 문구는 `js/i18n.js`에 있습니다 (4개 언어 키가 모두 같아야 테스트 통과).
 
+## 페이지 만들기 — `npm run build`
+
+- `templates/page.html`(틀)과 `js/stays.js`·`js/i18n.js`·`js/live-data.js`로 언어별 완성 페이지를 만듭니다:
+  `/`(한국어) · `/en/` · `/zh-hans/` · `/zh-hant/`, 그리고 `sitemap.xml`, `robots.txt`.
+- 검색엔진과 AI가 자바스크립트 없이도 숙소·후기·FAQ·호스트 소개를 읽을 수 있도록 미리 만든 HTML입니다.
+  각 페이지에는 언어 연결(hreflang), 구조화 데이터(JSON-LD: 숙소 정보 + FAQ), 공유 미리보기(og:image 등)가 들어 있습니다.
+- `index.html`과 언어 폴더는 **자동 생성 파일**이니 직접 고치지 말고 틀이나 데이터를 고친 뒤 `npm run build` 하세요.
+  배포 워크플로가 매번 다시 만들기 때문에 빌드를 잊어도 사이트에는 반영됩니다.
+- 자주 묻는 질문은 `js/stays.js`의 `SITE.faq`에 있습니다.
+
 ## 평점·후기 갱신 — `js/live-data.js` (자동 생성, 직접 고치지 마세요)
 
 ```bash
@@ -39,8 +49,10 @@ npm run update-listings
 npm start
 ```
 
+(`npm start`는 페이지를 만든 뒤 http://localhost:8080 에서 띄웁니다.)
+
 ```bash
 npm test
 ```
 
-언어는 브라우저 설정을 따라 자동 선택되고, `?lang=ko|en|zh-Hans|zh-Hant` 로 직접 지정할 수 있습니다.
+첫 화면(`/`)은 방문자가 전에 고른 언어나 브라우저 언어 페이지로 이동하고, 언어 페이지 주소로 직접 들어오면 그 언어로 보입니다. `?lang=ko|en|zh-Hans|zh-Hant` 로도 지정할 수 있습니다.

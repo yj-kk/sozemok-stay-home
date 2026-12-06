@@ -1,0 +1,106 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const pages = require('../scripts/lib/pages.js');
+const { LANGS } = require('../js/i18n.js');
+const { SITE, STAYS } = require('../js/stays.js');
+const { LIVE } = require('../js/live-data.js');
+
+const TEMPLATE = fs.readFileSync(path.join(__dirname, '../templates/page.html'), 'utf8');
+
+function build(lang) {
+  return pages.renderPage({ lang, template: TEMPLATE, site: SITE, staysData: STAYS, live: LIVE });
+}
+
+function jsonLd(html) {
+  const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(match, 'page has JSON-LD');
+  return JSON.parse(match[1]);
+}
+
+test('every language gets its own page path', () => {
+  assert.deepEqual(Object.keys(pages.PAGE_PATHS), LANGS);
+  assert.equal(pages.pageFile('ko'), 'index.html');
+  assert.equal(pages.pageFile('en'), 'en/index.html');
+  assert.equal(pages.pageFile('zh-Hant'), 'zh-hant/index.html');
+});
+
+test('each page is fully rendered in its language with no leftover tokens', () => {
+  for (const lang of LANGS) {
+    const html = build(lang);
+    assert.match(html, new RegExp(`<html lang="${lang}" data-page-lang="${lang}">`));
+    assert.doesNotMatch(html, /\{\{[^}]*\}\}/, `${lang} has an unfilled token`);
+    assert.ok(html.includes('class="stay"'), `${lang} has stay cards in the HTML`);
+    assert.ok(html.includes('class="faq__item"'), `${lang} has the FAQ in the HTML`);
+    assert.ok(html.includes('host-bio'), `${lang} has the host profile in the HTML`);
+  }
+  assert.ok(build('en').includes('Sozemok Stay #1'));
+  assert.ok(build('zh-Hant').includes('小濟木民宿 #1'));
+});
+
+test('each page points to itself and to every other language', () => {
+  for (const lang of LANGS) {
+    const html = build(lang);
+    assert.ok(html.includes(`<link rel="canonical" href="${pages.pageUrl(lang)}">`), `${lang} canonical`);
+    for (const code of LANGS) {
+      assert.ok(html.includes(`hreflang="${code}" href="${pages.pageUrl(code)}"`), `${lang} links ${code}`);
+    }
+    assert.ok(html.includes('hreflang="x-default" href="https://www.sozemokstay.com/"'));
+    assert.ok(html.includes(`<meta property="og:url" content="${pages.pageUrl(lang)}">`));
+    assert.match(html, /<meta property="og:image" content="https:\/\/a0\.muscache\.com\/[^"]+im_w=1200">/);
+  }
+});
+
+test('structured data describes the place and its FAQ in the page language', () => {
+  const data = jsonLd(build('en'));
+  const [lodging, faq] = data['@graph'];
+  assert.equal(lodging['@type'], 'LodgingBusiness');
+  assert.equal(lodging.name, 'Sozemok Stay');
+  assert.equal(lodging.address.streetAddress, SITE.location.addressEn);
+  assert.equal(lodging.geo.latitude, SITE.location.lat);
+  assert.equal(lodging.containsPlace.length, 2);
+  assert.equal(lodging.containsPlace[0].occupancy.maxValue, 4);
+  assert.ok(lodging.sameAs.includes('https://www.instagram.com/sozemok_stay/'));
+  assert.equal(lodging.aggregateRating, undefined, 'no self-reported star rating');
+  assert.equal(faq['@type'], 'FAQPage');
+  assert.equal(faq.mainEntity.length, SITE.faq.length);
+  assert.equal(jsonLd(build('ko'))['@graph'][0].address.streetAddress, SITE.location.address);
+});
+
+test('JSON-LD in the page cannot close its script tag early', () => {
+  const site = { ...SITE, faq: [{ q: { en: 'a</script><b>' }, a: { en: 'b' } }] };
+  const html = pages.renderPage({ lang: 'en', template: TEMPLATE, site, staysData: STAYS, live: LIVE });
+  const head = html.slice(0, html.indexOf('</head>'));
+  assert.equal((head.match(/<\/script>/g) || []).length, 1);
+  assert.ok(jsonLd(html)['@graph'][1].mainEntity[0].name.includes('</script>'));
+});
+
+test('fillTemplate escapes messages and refuses unknown tokens', () => {
+  const t = (key) => ({ a: '<b>', b: 'see @sozemok' }[key]);
+  assert.equal(pages.fillTemplate('{{t:a}}|{{x}}', { x: 'ok' }, t), '&lt;b&gt;|ok');
+  assert.match(pages.fillTemplate('{{links:b}}', {}, t), /href="https:\/\/www\.instagram\.com\/sozemok\/"/);
+  assert.throws(() => pages.fillTemplate('{{missing}}', {}, t), /missing/);
+});
+
+test('every FAQ entry is answered in every language', () => {
+  assert.ok(SITE.faq.length >= 5);
+  for (const item of SITE.faq) {
+    for (const lang of LANGS) {
+      assert.ok(item.q[lang] && item.a[lang], `FAQ "${item.q.ko}" missing ${lang}`);
+    }
+  }
+});
+
+test('sitemap lists every page with its language alternates, and robots.txt points to it', () => {
+  const xml = pages.sitemap('2026-12-06');
+  for (const lang of LANGS) assert.ok(xml.includes(`<loc>${pages.pageUrl(lang)}</loc>`));
+  assert.equal((xml.match(/<lastmod>2026-12-06<\/lastmod>/g) || []).length, LANGS.length);
+  assert.equal((xml.match(/xhtml:link/g) || []).length, LANGS.length * LANGS.length);
+  const robots = pages.robots();
+  assert.match(robots, /User-agent: \*\nAllow: \//);
+  assert.match(robots, /Sitemap: https:\/\/www\.sozemokstay\.com\/sitemap\.xml/);
+});

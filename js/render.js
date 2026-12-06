@@ -2,9 +2,10 @@
 (function (root) {
   'use strict';
 
-  var core = root.SozemokCore;
-  var icon = root.SozemokIcons.icon;
-  var LANG_NAMES = root.SozemokI18n.LANG_NAMES;
+  var isNode = typeof module !== 'undefined' && module.exports;
+  var core = isNode ? require('./core.js') : root.SozemokCore;
+  var icon = (isNode ? require('./icons.js') : root.SozemokIcons).icon;
+  var LANG_NAMES = (isNode ? require('./i18n.js') : root.SozemokI18n).LANG_NAMES;
   var esc = core.escapeHtml;
   var SPEC_ICONS = { guests: 'guests', bedrooms: 'bedroom', beds: 'bed', baths: 'bath' };
   var MAX_STARS = 5;
@@ -216,11 +217,31 @@
     '</div>';
   }
 
-  root.SozemokRender = {
+  function faq(site, lang) {
+    return site.faq.map(function (item) {
+      return '<details class="faq__item"><summary>' + esc(core.pickText(item.q, lang)) + '</summary>' +
+        '<p>' + core.linkHandles(core.pickText(item.a, lang)) + '</p></details>';
+    }).join('');
+  }
+
+  /* Links to each language's page; the current one is marked. */
+  function langSwitch(lang, paths) {
+    return Object.keys(paths).map(function (code) {
+      var current = code === lang ? ' aria-current="page"' : '';
+      return '<a href="' + esc(paths[code]) + '" data-lang="' + esc(code) + '" lang="' + esc(code) + '" hreflang="' + esc(code) + '"' + current + '>' + esc(LANG_NAMES[code]) + '</a>';
+    }).join('');
+  }
+
+  var api = {
+    faq: faq,
+    langSwitch: langSwitch,
     stayCard: stayCard,
     features: features,
     notes: notes,
     location: location,
     host: host
   };
+
+  if (isNode) module.exports = api;
+  else root.SozemokRender = api;
 })(this);

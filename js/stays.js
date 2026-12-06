@@ -79,6 +79,23 @@
       { ko: '반려동물 동반 불가', en: 'No pets', 'zh-Hans': '不可携带宠物', 'zh-Hant': '不可攜帶寵物' },
       { ko: '스파는 이용 하루 전까지 메시지로 요청', en: 'Request the spa by message at least 1 day ahead', 'zh-Hans': '水疗请至少提前一天发消息预约', 'zh-Hant': '水療請至少提前一天傳訊息預約' }
     ],
+    /* Frequently asked questions: shown on the page and given to search engines. Facts only. */
+    faq: [
+      { q: { ko: '함덕해수욕장과 공항에서 얼마나 걸리나요?', en: 'How far is it from Hamdeok Beach and the airport?', 'zh-Hans': '离咸德海水浴场和机场有多远？', 'zh-Hant': '離咸德海水浴場和機場有多遠？' },
+        a: { ko: '함덕해수욕장까지 차로 약 5분, 제주국제공항에서는 차로 약 40분 걸려요. 해안도로와 제주올레길도 가까운 조용한 바닷가 마을이에요.', en: 'Hamdeok Beach is about 5 minutes by car, and Jeju International Airport about 40 minutes. It is a quiet seaside village near the coastal road and the Jeju Olle Trail.', 'zh-Hans': '到咸德海水浴场车程约5分钟，从济州国际机场车程约40分钟。这里是靠近海岸公路和济州偶来小路的安静海边村庄。', 'zh-Hant': '到咸德海水浴場車程約5分鐘，從濟州國際機場車程約40分鐘。這裡是靠近海岸公路和濟州偶來小路的安靜海邊村莊。' } },
+      { q: { ko: '몇 명까지 묵을 수 있나요?', en: 'How many guests can stay?', 'zh-Hans': '最多可以住几个人？', 'zh-Hant': '最多可以住幾個人？' },
+        a: { ko: '소제목스테이 #1과 #2는 각각 최대 4명이 머무는 독채예요. 침실 2개, 침대 3개, 욕실 2개가 있어 가족이나 친구끼리 지내기 좋아요.', en: 'Sozemok Stay #1 and #2 are each a private home for up to 4 guests, with 2 bedrooms, 3 beds and 2 bathrooms: ideal for a family or a group of friends.', 'zh-Hans': '小济木民宿 #1 和 #2 都是最多可住4人的独栋，各有2间卧室、3张床和2间卫生间，适合家庭或朋友入住。', 'zh-Hant': '小濟木民宿 #1 和 #2 都是最多可住4人的獨棟，各有2間臥室、3張床和2間衛浴，適合家庭或朋友入住。' } },
+      { q: { ko: '루프탑 스파는 언제 이용할 수 있나요?', en: 'When can I use the rooftop spa?', 'zh-Hans': '屋顶水疗什么时候可以使用？', 'zh-Hant': '屋頂水療什麼時候可以使用？' },
+        a: { ko: '루프탑 스파는 4월부터 10월까지 운영하고, 2박 이상 머무시면 무료예요. 이용 하루 전까지 메시지로 요청해 주세요.', en: 'The rooftop spa runs from April to October and is free for stays of 2 nights or more. Please request it by message at least 1 day ahead.', 'zh-Hans': '屋顶水疗于4月至10月开放，连住2晚以上免费。请至少提前一天发消息预约。', 'zh-Hant': '屋頂水療於4月至10月開放，連住2晚以上免費。請至少提前一天傳訊息預約。' } },
+      { q: { ko: '목공예 체험은 어떻게 할 수 있나요?', en: 'How do I join the woodworking class?', 'zh-Hans': '怎样参加木工体验？', 'zh-Hant': '怎樣參加木工體驗？' },
+        a: { ko: '숙소 바로 옆 소제목공방(@sozemok)에서 \'일상다반 목공예 클래스\'를 운영해요. 유료이며 사전 예약이 필요하니 카카오톡 채널로 문의해 주세요.', en: 'Sozemok Studio (@sozemok), right next to the house, runs the "Ilsang Daban" everyday woodcraft class. It is paid and needs booking ahead, so please ask us on the KakaoTalk channel.', 'zh-Hans': '民宿旁边的小济木木工坊（@sozemok）开设“日常茶饭木工课”。课程收费，需要提前预约，请通过 KakaoTalk 频道咨询。', 'zh-Hant': '民宿旁邊的小濟木木工坊（@sozemok）開設「日常茶飯木工課」。課程收費，需要提前預約，請透過 KakaoTalk 頻道諮詢。' } },
+      { q: { ko: '주차와 전기차 충전이 되나요?', en: 'Is there parking and EV charging?', 'zh-Hans': '可以停车和给电动车充电吗？', 'zh-Hant': '可以停車和幫電動車充電嗎？' },
+        a: { ko: '건물 안 주차장에 무료로 주차할 수 있어요. 전기차 충전기도 2대 있고, 2박 이상 머무시면 밤 10시 이후 무료로 충전할 수 있어요.', en: 'Yes. Parking on the premises is free, and there are 2 EV chargers, free to use after 10 pm for stays of 2 nights or more.', 'zh-Hans': '可以。院内停车场可免费停车，另有2个电动车充电桩，连住2晚以上时晚上10点后可免费充电。', 'zh-Hant': '可以。院內停車場可免費停車，另有2座電動車充電樁，連住2晚以上時晚上10點後可免費充電。' } },
+      { q: { ko: '반려동물과 함께 가거나 흡연할 수 있나요?', en: 'Are pets or smoking allowed?', 'zh-Hans': '可以带宠物或吸烟吗？', 'zh-Hant': '可以帶寵物或吸菸嗎？' },
+        a: { ko: '반려동물은 함께할 수 없고, 실내와 마당, 루프탑 모두 금연이에요.', en: 'No. Pets are not allowed, and smoking is not allowed anywhere, including the yard and rooftop.', 'zh-Hans': '不可以。不可携带宠物，室内、庭院和屋顶全面禁烟。', 'zh-Hant': '不可以。不可攜帶寵物，室內、庭院和屋頂全面禁菸。' } },
+      { q: { ko: '예약과 문의는 어떻게 하나요?', en: 'How do I book or ask a question?', 'zh-Hans': '怎样预订或咨询？', 'zh-Hant': '怎樣預訂或諮詢？' },
+        a: { ko: '예약은 에어비앤비에서 할 수 있어요. 궁금한 점은 카카오톡 채널이나 에어비앤비 메시지로 편하게 물어보세요. 영어로도 소통할 수 있어요.', en: 'Book on Airbnb. For questions, message us on the KakaoTalk channel or through Airbnb. We speak English too.', 'zh-Hans': '请在爱彼迎（Airbnb）预订。如有疑问，欢迎通过 KakaoTalk 频道或 Airbnb 消息联系我们，也可以用英语沟通。', 'zh-Hant': '請在 Airbnb 預訂。如有疑問，歡迎透過 KakaoTalk 頻道或 Airbnb 訊息聯絡我們，也可以用英語溝通。' } }
+    ],
     location: {
       label: '소제목스테이',
       query: '제주 함덕 소제목스테이',

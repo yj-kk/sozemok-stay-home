@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.sozemokstay.com/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sozemokstay.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sozemokstay.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.sozemokstay.com/zh-hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sozemokstay.com/zh-hant/"/>
+  </url>
+  <url>
+    <loc>https://www.sozemokstay.com/en/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sozemokstay.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sozemokstay.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.sozemokstay.com/zh-hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sozemokstay.com/zh-hant/"/>
+  </url>
+  <url>
+    <loc>https://www.sozemokstay.com/zh-hans/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sozemokstay.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sozemokstay.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.sozemokstay.com/zh-hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sozemokstay.com/zh-hant/"/>
+  </url>
+  <url>
+    <loc>https://www.sozemokstay.com/zh-hant/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sozemokstay.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sozemokstay.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.sozemokstay.com/zh-hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sozemokstay.com/zh-hant/"/>
+  </url>
+</urlset>

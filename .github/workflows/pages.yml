@@ -35,22 +35,26 @@ jobs:
         continue-on-error: true # keep the last good data if Airbnb cannot be read
         run: npm run update-listings
 
-      - name: Save refreshed data
-        if: github.event_name != 'push'
-        run: |
-          if git diff --quiet js/live-data.js; then exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: refresh Airbnb ratings and reviews" js/live-data.js
-          git push
+      - name: Build pages
+        run: npm run build
 
       - name: Test
         run: npm test
 
+      - name: Save refreshed data and pages
+        if: github.event_name != 'push'
+        run: |
+          git add js/live-data.js index.html en zh-hans zh-hant sitemap.xml robots.txt
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh Airbnb ratings and reviews"
+          git push
+
       - name: Collect site files
         run: |
           mkdir _site
-          cp -R index.html CNAME css js _site/
+          cp -R index.html en zh-hans zh-hant sitemap.xml robots.txt CNAME css js _site/
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

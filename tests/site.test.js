@@ -206,7 +206,11 @@ test('the Airbnb booking and all-reviews buttons carry the Airbnb mark', () => {
 });
 
 test('link previews default to the Korean title and description in the page source', () => {
-  const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '../index.html'), 'utf8');
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const pages = require('../scripts/lib/pages.js');
+  const template = fs.readFileSync(path.join(__dirname, '../templates/page.html'), 'utf8');
+  const html = pages.renderPage({ lang: 'ko', template, site: SITE, staysData: STAYS, live: require('../js/live-data.js').LIVE });
   const meta = (prop) => (html.match(new RegExp('<meta property="' + prop + '" content="([^"]*)"')) || [])[1];
   assert.equal(meta('og:title'), MESSAGES.ko['meta.title']);
   assert.equal(meta('og:description'), MESSAGES.ko['meta.description']);

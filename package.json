@@ -3,8 +3,9 @@
   "private": true,
   "description": "Sozemok Stay homepage: static, four languages, no build step.",
   "scripts": {
-    "test": "node --test --experimental-test-coverage tests/site.test.js tests/reviews.test.js",
+    "build": "node scripts/build-pages.mjs",
+    "test": "node --test --experimental-test-coverage tests/site.test.js tests/reviews.test.js tests/pages.test.js",
     "update-listings": "node scripts/update-listings.mjs",
-    "start": "python3 -m http.server 8080"
+    "start": "node scripts/build-pages.mjs && python3 -m http.server 8080"
   }
 }
