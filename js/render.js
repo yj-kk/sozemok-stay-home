@@ -106,9 +106,8 @@
     return '<article class="stay" id="' + esc(stay.id) + '">' +
       gallery(stay, t) +
       '<div class="stay__body">' +
-        '<div class="stay__head"><h3>' + esc(stayName(stay, t)) +
-          '<span class="stay__tagline">' + esc(t('stay.tagline')) + '</span></h3>' +
-          ratingBadge(stay) + '</div>' +
+        '<div class="stay__head">' + ratingBadge(stay) + '<h3>' + esc(stayName(stay, t)) +
+          '<span class="stay__tagline">' + esc(t('stay.tagline')) + '</span></h3></div>' +
         '<p class="stay__area">' + esc(t('stay.area')) + '</p>' +
         specs(stay, t) +
         '<p class="stay__summary">' + esc(core.pickText(stay.summary, lang)) + '</p>' +

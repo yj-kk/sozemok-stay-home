@@ -144,10 +144,11 @@ html[lang="en"] .brand__latin { display: none; }
 .gallery__dot.is-active { background: #fff; }
 
 .stay__body { display: flex; flex-direction: column; gap: 14px; }
-.stay__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+/* The rating floats top right so the tagline under the name can use the full width. */
+.stay__head { display: flow-root; }
 .stay__head h3 { font-size: 1.4rem; letter-spacing: -0.02em; }
-.stay__tagline { display: block; margin-top: 4px; font-size: 0.95rem; font-weight: 500; letter-spacing: 0; color: var(--ink-soft); }
-.stay__rating { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; flex-shrink: 0; white-space: nowrap; }
+.stay__tagline { display: block; margin-top: 4px; font-size: 1.1rem; font-weight: 500; letter-spacing: 0; color: #484848; }
+.stay__rating { float: right; display: inline-flex; align-items: center; gap: 4px; margin-left: 12px; line-height: 1.75rem; font-weight: 600; white-space: nowrap; }
 .stay__rating .icon { width: 14px; height: 14px; }
 .stay__rating span { font-weight: 400; color: var(--ink-soft); }
 .stay__area { color: var(--ink-soft); margin-top: -10px; }
