@@ -107,7 +107,8 @@ async function readListing(cdp, roomId, locale) {
   const url = `https://www.airbnb.com/rooms/${roomId}?locale=${locale}`;
   const state = { requestId: null, body: null };
   const watch = async (msg) => {
-    if (msg.method === 'Network.responseReceived' && msg.params.response.url.includes(REVIEWS_QUERY)) state.requestId = msg.params.requestId;
+    if (msg.method === 'Network.responseReceived' && msg.params.response.url.includes(REVIEWS_QUERY) &&
+      reviews.listingIdFromRequestUrl(msg.params.response.url) === roomId) state.requestId = msg.params.requestId;
     if (msg.method === 'Network.loadingFinished' && msg.params.requestId === state.requestId) {
       state.body = (await cdp.send('Network.getResponseBody', { requestId: state.requestId })).body;
     }
@@ -132,9 +133,19 @@ async function readStay(cdp, stay) {
     console.log(`  ${stay.name} [${locale}] ${byLocale[lang].length} reviews`);
   }
   if (!aggregate) throw new Error(`${stay.name}: rating not found on the listing page`);
-  const pool = byLocale.en.map(reviews.normalizeReview);
-  if (pool.length === 0) throw new Error(`${stay.name}: Airbnb returned no reviews`);
-  return { ...aggregate, reviews: reviews.localize(reviews.selectReviews(pool), byLocale) };
+  if (byLocale.en.length === 0) throw new Error(`${stay.name}: Airbnb returned no reviews`);
+  return { aggregate, byLocale };
+}
+
+/* Picks each stay's reviews only from reviews no other stay was also served. */
+function buildLiveStays(readings) {
+  const pools = reviews.dropSharedReviews(Object.fromEntries(Object.entries(readings)
+    .map(([id, reading]) => [id, reading.byLocale.en.map(reviews.normalizeReview)])));
+  return Object.fromEntries(Object.entries(readings).map(([id, { aggregate, byLocale }]) => {
+    const selected = reviews.selectReviews(pools[id]);
+    if (selected.length === 0) throw new Error(`${id}: no reviews left that belong only to this stay`);
+    return [id, { ...aggregate, reviews: reviews.localize(selected, byLocale) }];
+  }));
 }
 
 function writeLiveData(stays) {
@@ -155,11 +166,14 @@ async function main() {
   const cdp = await connect(chrome.wsUrl);
   try {
     await cdp.send('Network.enable');
-    const result = {};
+    const readings = {};
     for (const stay of STAYS) {
       console.log(`Reading ${stay.name} (${stay.roomId})`);
-      result[stay.id] = await readStay(cdp, stay);
-      console.log(`  rating ${result[stay.id].rating}, ${result[stay.id].reviewCount} reviews, showing ${result[stay.id].reviews.length}`);
+      readings[stay.id] = await readStay(cdp, stay);
+    }
+    const result = buildLiveStays(readings);
+    for (const [id, live] of Object.entries(result)) {
+      console.log(`${id}: rating ${live.rating}, ${live.reviewCount} reviews, showing ${live.reviews.map((r) => r.author).join(', ')}`);
     }
     writeLiveData(result);
     console.log(`Wrote ${OUTPUT}`);

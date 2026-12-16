@@ -106,3 +106,28 @@ test('parseAggregateRating reads rating and review count from structured data', 
   assert.deepEqual(reviews.parseAggregateRating([jsonLd]), { rating: 4.99, reviewCount: 379 });
   assert.equal(reviews.parseAggregateRating(['not json', '{}']), null);
 });
+
+test('listingIdFromRequestUrl reads the room id the review request was made for', () => {
+  const id = Buffer.from('StayListing:663234591122607413').toString('base64');
+  const url = `https://www.airbnb.com/api/v3/StaysPdpReviewsQuery/abc?operationName=StaysPdpReviewsQuery&variables=${encodeURIComponent(JSON.stringify({ id, pdpReviewsRequest: {} }))}`;
+  assert.equal(reviews.listingIdFromRequestUrl(url), '663234591122607413');
+  assert.equal(reviews.listingIdFromRequestUrl('https://www.airbnb.com/api/v3/StaysPdpReviewsQuery/abc'), null);
+  assert.equal(reviews.listingIdFromRequestUrl('not a url'), null);
+});
+
+test('dropSharedReviews keeps only reviews that belong to one stay', () => {
+  const pools = {
+    a: [{ id: '1' }, { id: '2' }, { id: '3' }],
+    b: [{ id: '3' }, { id: '4' }]
+  };
+  const result = reviews.dropSharedReviews(pools);
+  assert.deepEqual(result.a.map((r) => r.id), ['1', '2']);
+  assert.deepEqual(result.b.map((r) => r.id), ['4']);
+  assert.equal(pools.a.length, 3, 'input is not mutated');
+});
+
+test('dropSharedReviews leaves nothing when both stays got the same combined list', () => {
+  const shared = [{ id: '1' }, { id: '2' }];
+  const result = reviews.dropSharedReviews({ a: shared, b: shared });
+  assert.deepEqual(result, { a: [], b: [] });
+});

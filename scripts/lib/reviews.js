@@ -88,6 +88,29 @@ function localize(selected, byLocale) {
   });
 }
 
+/* The room id a StaysPdpReviewsQuery request asked for (its id is base64 "StayListing:<room>"), or null. */
+function listingIdFromRequestUrl(url) {
+  try {
+    const variables = JSON.parse(new URL(url).searchParams.get('variables'));
+    const decoded = Buffer.from(String(variables.id), 'base64').toString('utf8');
+    const match = /^StayListing:(\d+)$/.exec(decoded);
+    return match ? match[1] : null;
+  } catch (err) {
+    return null;
+  }
+}
+
+/* poolsByStay: { stayId: [reviews] }. A review belongs to one listing, so any id seen under more
+ * than one stay means Airbnb sent a mixed list: drop it everywhere. Returns new arrays. */
+function dropSharedReviews(poolsByStay) {
+  const seen = new Map();
+  for (const pool of Object.values(poolsByStay)) {
+    for (const id of new Set(pool.map((r) => String(r.id)))) seen.set(id, (seen.get(id) || 0) + 1);
+  }
+  return Object.fromEntries(Object.entries(poolsByStay)
+    .map(([stayId, pool]) => [stayId, pool.filter((r) => seen.get(String(r.id)) === 1)]));
+}
+
 function parseAggregateRating(jsonLdBlocks) {
   for (const block of jsonLdBlocks) {
     let data;
@@ -109,5 +132,7 @@ module.exports = {
   normalizeReview,
   selectReviews,
   localize,
+  listingIdFromRequestUrl,
+  dropSharedReviews,
   parseAggregateRating
 };
