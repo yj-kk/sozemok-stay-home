@@ -164,7 +164,9 @@ html[lang="en"] .brand__latin { display: none; }
 }
 .favorite__score { display: flex; align-items: center; gap: 2px; }
 .favorite__score strong { font-size: 1.6rem; letter-spacing: -0.03em; }
-.laurel { width: 26px; height: 34px; stroke-width: 1.3; }
+.laurel { width: 26px; height: 34px; stroke-width: 1.3; color: #e0a91b; }
+/* Gold laurel like Airbnb's guest favorite mark: the stem stays a line, the leaves are filled. */
+.laurel path + path { fill: currentColor; }
 .laurel--right { transform: scaleX(-1); }
 .favorite__label { display: flex; flex-direction: column; line-height: 1.3; }
 .favorite__label span, .favorite__count span { font-size: .8rem; color: var(--ink-soft); }
