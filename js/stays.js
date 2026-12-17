@@ -120,7 +120,7 @@
       number: 1,
       airbnbUrl: 'https://www.airbnb.co.kr/h/sozemok1',
       roomId: '663234591122607413',
-      topPercent: 10,
+      topPercent: 5,
       specs: { guests: 4, bedrooms: 2, beds: 3, baths: 2 },
       photos: photos([
         'b1bb36fb-c862-436f-a6d0-b0fe6ee4c7f7.jpg',
