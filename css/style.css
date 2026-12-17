@@ -81,6 +81,7 @@ html[lang="en"] .brand__latin { display: none; }
 }
 .btn:active { transform: scale(.98); }
 .btn .icon { width: 18px; height: 18px; }
+.btn .icon--app { width: 22px; height: 22px; }
 .btn--brand { background: var(--brand-gradient); color: #fff; }
 .btn--brand:hover { box-shadow: var(--shadow); }
 .btn--dark { background: var(--ink); color: #fff; }

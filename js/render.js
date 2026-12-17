@@ -211,7 +211,7 @@
       '<p class="muted">' + esc(t('contact.lead')) + '</p>' +
       '<div class="contact-buttons">' +
         externalLink(site.kakaoChannel, 'btn btn--kakao', icon('chat') + esc(t('contact.kakao'))) +
-        externalLink('https://www.instagram.com/' + site.instagram + '/', 'btn btn--dark', icon('instagram') + esc(t('contact.instagram')) + ' <span class="handle">@' + esc(site.instagram) + '</span>') +
+        externalLink('https://www.instagram.com/' + site.instagram + '/', 'btn btn--dark', icon('instagramApp', 'icon--app') + esc(t('contact.instagram')) + ' <span class="handle">@' + esc(site.instagram) + '</span>') +
       '</div>' +
     '</div>';
   }
