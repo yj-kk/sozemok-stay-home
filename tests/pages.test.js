@@ -104,3 +104,26 @@ test('sitemap lists every page with its language alternates, and robots.txt poin
   assert.match(robots, /User-agent: \*\nAllow: \//);
   assert.match(robots, /Sitemap: https:\/\/www\.sozemokstay\.com\/sitemap\.xml/);
 });
+
+test('versionAssets adds a version to known style and script links only', () => {
+  const html = '<link rel="stylesheet" href="/css/style.css"><script src="/js/app.js"></script><script src="/js/other.js"></script><a href="/en/">en</a>';
+  const out = pages.versionAssets(html, { '/css/style.css': 'abc123', '/js/app.js': 'def456' });
+  assert.match(out, /href="\/css\/style\.css\?v=abc123"/);
+  assert.match(out, /src="\/js\/app\.js\?v=def456"/);
+  assert.match(out, /src="\/js\/other\.js"/);
+  assert.match(out, /href="\/en\/"/);
+});
+
+test('renderPage versions the page assets when given versions', () => {
+  const html = pages.renderPage({ lang: 'ko', template: TEMPLATE, site: SITE, staysData: STAYS, live: LIVE,
+    assetVersions: { '/css/style.css': 'v1', '/js/core.js': 'v2', '/js/i18n.js': 'v3', '/js/app.js': 'v4' } });
+  assert.match(html, /href="\/css\/style\.css\?v=v1"/);
+  assert.match(html, /src="\/js\/app\.js\?v=v4"/);
+});
+
+test('assetVersion is a short fingerprint that changes with the content', () => {
+  const a = pages.assetVersion('body { color: red; }');
+  assert.match(a, /^[0-9a-f]{10}$/);
+  assert.equal(a, pages.assetVersion('body { color: red; }'));
+  assert.notEqual(a, pages.assetVersion('body { color: blue; }'));
+});

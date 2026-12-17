@@ -1,6 +1,7 @@
 /* Pure helpers that turn the page template and site data into one static page per language. No I/O. */
 'use strict';
 
+const { createHash } = require('node:crypto');
 const core = require('../../js/core.js');
 const i18n = require('../../js/i18n.js');
 const render = require('../../js/render.js');
@@ -9,6 +10,8 @@ const SITE_URL = 'https://www.sozemokstay.com';
 const PAGE_PATHS = { ko: '/', en: '/en/', 'zh-Hans': '/zh-hans/', 'zh-Hant': '/zh-hant/' };
 const OG_LOCALES = { ko: 'ko_KR', en: 'en_US', 'zh-Hans': 'zh_CN', 'zh-Hant': 'zh_TW' };
 const OG_IMAGE_WIDTH = 1200;
+const ASSET_VERSION_LENGTH = 10;
+const ASSET_LINK = /(href|src)="(\/(?:css|js)\/[^"?]+)"/g;
 const TOKEN = /\{\{(?:(t|links):)?([\w.-]+)\}\}/g;
 const esc = core.escapeHtml;
 
@@ -131,7 +134,7 @@ function heroRating(stays) {
 }
 
 /* Builds the full HTML of one language's page. */
-function renderPage({ lang, template, site, staysData, live }) {
+function renderPage({ lang, template, site, staysData, live, assetVersions = {} }) {
   const t = translator(lang);
   const stays = staysData.map((stay) => core.mergeLive(stay, live));
   const values = {
@@ -152,7 +155,18 @@ function renderPage({ lang, template, site, staysData, live }) {
     year: esc(site.year),
     license: esc(core.pickText(site.license, lang))
   };
-  return fillTemplate(template, values, t);
+  return versionAssets(fillTemplate(template, values, t), assetVersions);
+}
+
+/* Short fingerprint of a file's content: it changes only when the file does. */
+function assetVersion(content) {
+  return createHash('sha256').update(content).digest('hex').slice(0, ASSET_VERSION_LENGTH);
+}
+
+/* Adds ?v=<version> to /css and /js links that have a version, so browsers fetch them again after a change. */
+function versionAssets(html, versions) {
+  return html.replace(ASSET_LINK, (match, attr, path) =>
+    (versions[path] ? `${attr}="${path}?v=${versions[path]}"` : match));
 }
 
 /* Where each page is written, relative to the site root. */
@@ -192,6 +206,8 @@ module.exports = {
   fillTemplate,
   structuredData,
   renderPage,
+  assetVersion,
+  versionAssets,
   pageFile,
   pageUrl,
   sitemap,

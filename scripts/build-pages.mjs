@@ -18,6 +18,9 @@ const { LANGS } = require(join(ROOT, 'js/i18n.js'));
 const { SITE, STAYS } = require(join(ROOT, 'js/stays.js'));
 const { LIVE } = require(join(ROOT, 'js/live-data.js'));
 
+/* Style and script files the page loads; each link gets a version from the file's content. */
+const VERSIONED_ASSETS = ['/css/style.css', '/js/core.js', '/js/i18n.js', '/js/app.js'];
+
 function writeFile(relativePath, content) {
   const target = join(ROOT, relativePath);
   mkdirSync(dirname(target), { recursive: true });
@@ -27,8 +30,10 @@ function writeFile(relativePath, content) {
 
 function main() {
   const template = readFileSync(join(ROOT, 'templates/page.html'), 'utf8');
+  const assetVersions = Object.fromEntries(VERSIONED_ASSETS
+    .map((path) => [path, pages.assetVersion(readFileSync(join(ROOT, path.slice(1))))]));
   for (const lang of LANGS) {
-    writeFile(pages.pageFile(lang), pages.renderPage({ lang, template, site: SITE, staysData: STAYS, live: LIVE }));
+    writeFile(pages.pageFile(lang), pages.renderPage({ lang, template, site: SITE, staysData: STAYS, live: LIVE, assetVersions }));
   }
   const lastmod = String(LIVE.updatedAt || new Date().toISOString()).slice(0, 10);
   writeFile('sitemap.xml', pages.sitemap(lastmod));
