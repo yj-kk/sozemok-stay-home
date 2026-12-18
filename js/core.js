@@ -93,6 +93,12 @@
     return 'https://www.airbnb.com/rooms/' + stay.roomId + '?locale=' + locale;
   }
 
+  /* The message an Airbnb button sends to the click log sheet (tools/click-log/Code.gs), or null. */
+  function clickMessage(data, lang) {
+    if (!data || !data.stay || !data.track) return null;
+    return JSON.stringify({ stay: String(data.stay), lang: lang, button: data.track });
+  }
+
   var INTL_LOCALES = { ko: 'ko-KR', en: 'en-US', 'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-TW' };
 
   /* '2026-11' -> '2026년 11월' / 'November 2026' / '2026年11月'. Unparseable input is returned as is. */
@@ -113,6 +119,7 @@
   var api = {
     linkHandles: linkHandles,
     airbnbLink: airbnbLink,
+    clickMessage: clickMessage,
     formatMonth: formatMonth,
     translationNote: translationNote,
     mergeLive: mergeLive,

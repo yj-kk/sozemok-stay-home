@@ -17,6 +17,8 @@
     instagram: 'sozemok_stay',
     studioInstagram: 'sozemok',
     kakaoChannel: 'https://pf.kakao.com/_QbExhxj',
+    /* Web app address of the Google Sheet that counts clicks to Airbnb (tools/click-log). Empty: nothing is sent. */
+    clickLogUrl: 'https://script.google.com/macros/s/AKfycbzRcWP-DI4JP75ZS4CvopWQflNIpaRVyF2Ur-78FFa8iBSR2bm3I4nn8LqlwhLgRX9E/exec',
     year: 2026,
     license: { ko: '농어촌민박 · 조천읍 제875호', en: 'Licensed rural guesthouse · Jocheon-eup No. 875', 'zh-Hans': '农渔村民宿 · 朝天邑第875号', 'zh-Hant': '農漁村民宿 · 朝天邑第875號' },
     host: {

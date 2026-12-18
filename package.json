@@ -4,7 +4,7 @@
   "description": "Sozemok Stay homepage: static, four languages, no build step.",
   "scripts": {
     "build": "node scripts/build-pages.mjs",
-    "test": "node --test --experimental-test-coverage tests/site.test.js tests/reviews.test.js tests/pages.test.js",
+    "test": "node --test --experimental-test-coverage tests/site.test.js tests/reviews.test.js tests/pages.test.js tests/click-log.test.js",
     "update-listings": "node scripts/update-listings.mjs",
     "start": "node scripts/build-pages.mjs && python3 -m http.server 8080"
   }

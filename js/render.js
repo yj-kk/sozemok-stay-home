@@ -14,8 +14,10 @@
     return esc(core.format(t(key), values));
   }
 
-  function externalLink(href, className, inner) {
-    return '<a class="' + className + '" href="' + esc(href) + '" target="_blank" rel="noopener">' + inner + '</a>';
+  /* track: optional { button, stay } so app.js can count clicks to Airbnb. */
+  function externalLink(href, className, inner, track) {
+    var data = track ? ' data-track="' + esc(track.button) + '" data-stay="' + esc(track.stay) + '"' : '';
+    return '<a class="' + className + '" href="' + esc(href) + '" target="_blank" rel="noopener"' + data + '>' + inner + '</a>';
   }
 
   function stars(rating) {
@@ -112,9 +114,9 @@
         specs(stay, t) +
         '<p class="stay__summary">' + esc(core.pickText(stay.summary, lang)) + '</p>' +
         (stay.rating != null ? favoriteBlock(stay, t) : '') +
-        externalLink(link, 'btn btn--brand btn--block', icon('airbnb') + esc(t('stay.book'))) +
+        externalLink(link, 'btn btn--brand btn--block', icon('airbnb') + esc(t('stay.book')), { button: 'book', stay: stay.number }) +
         reviewsBlock(stay, lang, t, updatedAt) +
-        externalLink(link, 'btn btn--outline btn--block', icon('airbnb') + fill(t, 'reviews.all', { n: stay.reviewCount != null ? stay.reviewCount : '' })) +
+        externalLink(link, 'btn btn--outline btn--block', icon('airbnb') + fill(t, 'reviews.all', { n: stay.reviewCount != null ? stay.reviewCount : '' }), { button: 'reviews', stay: stay.number }) +
       '</div>' +
     '</article>';
   }

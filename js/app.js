@@ -106,6 +106,17 @@
     });
   }
 
+  /* Counts a click to Airbnb in the Google Sheet. sendBeacon survives the page opening Airbnb and never blocks the link. */
+  function logClick(link) {
+    var url = document.documentElement.getAttribute('data-click-log');
+    var message = core.clickMessage({ stay: link.getAttribute('data-stay'), track: link.getAttribute('data-track') }, lang);
+    if (!url || !message) return;
+    try {
+      if (root.navigator.sendBeacon && root.navigator.sendBeacon(url, message)) return;
+      root.fetch(url, { method: 'POST', body: message, mode: 'no-cors', keepalive: true }).catch(function () {});
+    } catch (err) { /* counting must never get in the way of booking */ }
+  }
+
   /* Language links are ordinary links; remembering the choice keeps later visits in that language. */
   function chooseLang(link) {
     storeLang(link.getAttribute('data-lang'));
@@ -113,6 +124,7 @@
 
   var CLICK_HANDLERS = [
     ['[data-lang]', chooseLang],
+    ['[data-track]', logClick],
     ['[data-gallery-step]', stepGallery],
     ['[data-more]', toggleReview],
     ['[data-copy]', copyAddress]

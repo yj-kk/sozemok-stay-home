@@ -139,6 +139,7 @@ function renderPage({ lang, template, site, staysData, live, assetVersions = {} 
   const stays = staysData.map((stay) => core.mergeLive(stay, live));
   const values = {
     lang,
+    clickLogUrl: esc(site.clickLogUrl || ''),
     head: headHtml(lang, t, site, stays),
     langSwitch: render.langSwitch(lang, PAGE_PATHS),
     heroPhoto1: esc(stays[0].photos[0]),

@@ -32,7 +32,7 @@ test('every language gets its own page path', () => {
 test('each page is fully rendered in its language with no leftover tokens', () => {
   for (const lang of LANGS) {
     const html = build(lang);
-    assert.match(html, new RegExp(`<html lang="${lang}" data-page-lang="${lang}">`));
+    assert.match(html, new RegExp(`<html lang="${lang}" data-page-lang="${lang}" data-click-log="[^"]*">`));
     assert.doesNotMatch(html, /\{\{[^}]*\}\}/, `${lang} has an unfilled token`);
     assert.ok(html.includes('class="stay"'), `${lang} has stay cards in the HTML`);
     assert.ok(html.includes('class="faq__item"'), `${lang} has the FAQ in the HTML`);
