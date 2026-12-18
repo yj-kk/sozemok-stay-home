@@ -15,7 +15,7 @@
     ko: {
       'brand.name': '소제목',
       'brand.suffix': '스테이',
-      'meta.title': '소제목스테이｜프라이빗 마당・루프탑 스파・목공예 체험',
+      'meta.title': '소제목스테이 Sozemok Stay｜프라이빗 마당・루프탑 스파・목공예 체험',
       'meta.description': '함덕해수욕장 5분, 마당과 루프탑 스파가 있는 제주 4인 독채 소제목스테이 #1 · #2. 에어비앤비에서 예약하세요.',
       'nav.stays': '숙소',
       'nav.features': '편의시설',
