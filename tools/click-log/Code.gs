@@ -68,7 +68,8 @@ function setup() {
   summary.getRange('E1').setValue('버튼별 · 숙소별 (전체 기간)');
   summary.getRange('E2').setFormula('=IFERROR(QUERY(' + range + ',"select D, count(A) where A is not null group by D pivot B label D \'버튼\'",0),"")');
   summary.getRange('I1').setValue('날짜별 · 언어별 (최근 30일)');
-  summary.getRange('I2').setFormula('=IFERROR(QUERY(' + range + ',"select toDate(A), count(A) where A >= date \'"&TEXT(TODAY()-30,"yyyy-mm-dd")&"\' group by toDate(A) pivot C order by toDate(A) desc label toDate(A) \'날짜\'",0),"")');
+  summary.getRange('I2').setFormula('=IFERROR(QUERY(' + range + ',"select toDate(A), count(A) where A >= date \'"&TEXT(TODAY()-30,"yyyy-mm-dd")&"\' group by toDate(A) pivot C order by toDate(A) desc label toDate(A) \'날짜\' format toDate(A) \'yyyy-mm-dd\'",0),"")');
+  summary.getRange('I:I').setNumberFormat('yyyy-mm-dd');
   summary.getRange('A1:I1').setFontWeight('bold');
   summary.setFrozenRows(2);
 
