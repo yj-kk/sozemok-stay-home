@@ -29,6 +29,10 @@
         <p class="eyebrow">{{c.eyebrow}}</p>
         <h1>{{c.heading}}</h1>
         <p class="lead">{{lead}}</p>
+        <div class="course-summary">
+          <h2>{{c.summary}}</h2>
+          <ul>{{summary}}</ul>
+        </div>
         <nav class="jump" aria-label="{{g.jump}}">{{jumpLinks}}</nav>
         <p class="muted small">{{c.note}} · {{updated}}</p>
       </div>
@@ -41,6 +45,13 @@
         <div class="section__head"><h2>{{c.tips}}</h2></div>
         <ul class="places places--tips">{{tips}}</ul>
         <a class="btn btn--outline" href="{{guideHref}}">{{c.all}}</a>
+      </div>
+    </section>
+
+    <section class="section section--line" id="faq">
+      <div class="container">
+        <div class="section__head"><h2>{{g.faq.title}}</h2></div>
+        <div class="faq">{{faq}}</div>
       </div>
     </section>
 

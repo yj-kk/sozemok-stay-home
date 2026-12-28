@@ -8,7 +8,7 @@ const path = require('node:path');
 const course = require('../scripts/lib/course.js');
 const guide = require('../scripts/lib/guide.js');
 const pages = require('../scripts/lib/pages.js');
-const { EXTRA_PLACES, WHEN, COURSE_DAYS, COURSE_TIPS, COURSE_TEXT } = require('../data/course.js');
+const { EXTRA_PLACES, WHEN, COURSE_DAYS, COURSE_TIPS, COURSE_FAQ, COURSE_TEXT } = require('../data/course.js');
 const { LANGS } = require('../js/i18n.js');
 const { LIVE } = require('../js/live-data.js');
 const { STAYS, SITE } = require('../js/stays.js');
@@ -20,7 +20,7 @@ const STOPS = STEPS.flatMap((step) => step.places || []);
 
 test('every course text exists in every language', () => {
   const texts = [...Object.values(COURSE_TEXT), ...Object.values(WHEN), ...COURSE_DAYS.map((day) => day.title),
-    ...STEPS.filter((step) => step.stay).map((step) => step.stay), ...COURSE_TIPS.flatMap((tip) => [tip.title, tip.text]),
+    ...STEPS.filter((step) => step.stay).map((step) => step.stay), ...COURSE_TIPS.flatMap((tip) => [tip.title, tip.text]), ...COURSE_FAQ.flatMap((item) => [item.q, item.a]),
     ...EXTRA_PLACES.flatMap((place) => [place.name, place.text])];
   for (const text of texts) for (const lang of LANGS) assert.ok(text[lang], `${text.ko} ${lang}`);
 });
@@ -34,6 +34,19 @@ test('course pages show three days, every stop with its maps, and the stay', () 
     assert.ok(html.includes(`rel="canonical" href="${pages.pageUrl(lang, pages.COURSE_PATHS)}"`));
     assert.doesNotMatch(html, /\{\{|undefined|\{[a-h]\}|null/);
   }
+});
+
+test('a day-by-day summary and the questions are on the page, in its structured data and in llms.txt', () => {
+  for (const lang of LANGS) {
+    const html = build(lang);
+    assert.equal(html.match(/<div class="course-summary">[\s\S]*?<\/div>/)[0].match(/<li>/g).length, COURSE_DAYS.length);
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph'];
+    const faq = graph.find((node) => node['@type'] === 'FAQPage').mainEntity;
+    assert.equal(faq.length, COURSE_FAQ.length);
+    assert.doesNotMatch(JSON.stringify(faq), /\{[a-h]\}/);
+    assert.ok(graph.some((node) => node['@type'] === 'Article' && node.dateModified));
+  }
+  for (const item of COURSE_FAQ) assert.ok(course.llmsLines().join('\n').includes(item.q.en));
 });
 
 test('structured data lists the stops of the trip', () => {

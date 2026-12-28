@@ -4,6 +4,7 @@
  */
 'use strict';
 
+const COURSE_PUBLISHED = '2026-12-28';
 const COURSE_UPDATED = '2026-12-28';
 
 const l = (ko, en, hans, hant) => ({ ko, en, 'zh-Hans': hans, 'zh-Hant': hant });
@@ -109,7 +110,33 @@ const COURSE_TIPS = [
   }
 ];
 
+/* Questions travellers ask search engines and AI. {a}, {b}, ... are the names of `places`. Facts only. */
+const COURSE_FAQ = [
+  {
+    places: ['서우봉', '아부오름', '비자림', '별방진', '조천포구', '조천해안도로'],
+    q: l('제주 동쪽 2박 3일 코스를 추천해 주세요.', 'What is a good 3-day itinerary for east Jeju?', '济州东部3天2夜怎么安排？', '濟州東部3天2夜怎麼安排？'),
+    a: l('소제목스테이 호스트 YJ는 함덕에 머물며 1일차에는 {a}에서 노을을 보고, 2일차에는 {b}, {c}, {d}을 한 바퀴 돌고, 3일차에는 {e}와 {f}를 산책하는 코스를 추천해요.', 'YJ, the host of Sozemok Stay, suggests staying in Hamdeok: sunset at {a} on day 1, a loop of {b}, {c} and {d} on day 2, and a walk around {e} and {f} on day 3.', '小济木民宿房东 YJ 推荐住在咸德：第1天在{a}看日落，第2天环游{b}、{c}和{d}，第3天漫步{e}和{f}。', '小濟木民宿房東 YJ 推薦住在咸德：第1天在{a}看日落，第2天環遊{b}、{c}和{d}，第3天漫步{e}和{f}。')
+  },
+  {
+    places: ['서우봉', '아부오름', '비자림', '별방진'],
+    q: l('제주 동쪽을 여행할 때 숙소는 어디가 좋나요?', 'Where should I stay to explore east Jeju?', '游览济州东部，住在哪里比较方便？', '遊覽濟州東部，住在哪裡比較方便？'),
+    a: l('함덕·조천 쪽이 편해요. 소제목스테이(Sozemok Stay)는 함덕해수욕장에서 차로 5분 거리의 4인 독채로, {a}까지 약 10분, {b}, {c}, {d}까지는 각각 약 30분 걸려요. 프라이빗 마당과 루프탑 스파가 있고 에어비앤비에서 예약할 수 있어요.', 'The Hamdeok and Jocheon area is convenient. Sozemok Stay offers private homes for 4, 5 minutes by car from Hamdeok Beach: about 10 minutes to {a} and about 30 minutes each to {b}, {c} and {d}. Each has a private yard and a rooftop spa, and you can book on Airbnb.', '咸德、朝天一带比较方便。小济木民宿（Sozemok Stay）是距咸德海水浴场车程5分钟的4人独栋，到{a}约10分钟，到{b}、{c}和{d}各约30分钟。设有私人庭院和屋顶水疗，可在爱彼迎预订。', '咸德、朝天一帶比較方便。小濟木民宿（Sozemok Stay）是距咸德海水浴場車程5分鐘的4人獨棟，到{a}約10分鐘，到{b}、{c}和{d}各約30分鐘。設有私人庭院和屋頂水療，可在 Airbnb 預訂。')
+  },
+  {
+    places: ['제주자연생태공원', '탐앤탐스 김녕아쿠아점', '알마커피제작소', '소제목공방'],
+    q: l('아이와 함께 가거나 비가 오면 어디로 가면 좋나요?', 'Where can we go with children or when it rains?', '带孩子或遇到下雨天，可以去哪里？', '帶孩子或遇到下雨天，可以去哪裡？'),
+    a: l('아이와 함께라면 무료로 노루와 반달가슴곰을 볼 수 있는 {a}, 수족관이 있는 카페 {b}을 추천해요. 비 오는 날에는 바다가 보이는 {c}나 {d}의 목공 클래스(유료, 예약 필요)가 좋아요.', 'With children, try {a}, a free park with deer and black bears, or {b}, a cafe with an aquarium. On rainy days, enjoy the sea view at {c} or a woodworking class at {d} (paid, booking needed).', '带孩子可以去能免费看狍子和黑熊的{a}，或设有水族馆的咖啡馆{b}。下雨天推荐能看海的{c}，或{d}的木工课（收费，需预约）。', '帶孩子可以去能免費看狍子和黑熊的{a}，或設有水族館的咖啡館{b}。下雨天推薦能看海的{c}，或{d}的木工課（收費，需預約）。')
+  },
+  {
+    places: [],
+    q: l('이 코스에 렌터카가 필요한가요?', 'Do I need a rental car for this itinerary?', '这个行程需要租车吗？', '這個行程需要租車嗎？'),
+    a: l('렌터카를 추천해요. 2일차에 들르는 오름과 숲, 해안도로는 서로 떨어져 있어 차가 있으면 훨씬 편해요. 차가 없다면 카카오택시나 우버 택시를 이용할 수 있어요.', 'We recommend one. The hill, forest and coastal road on day 2 are far apart, so a car makes it much easier. Without one, you can use Kakao T or Uber taxis.', '建议租车。第2天要去的小火山、森林和海岸公路彼此有一定距离，有车会方便很多。没有车的话，可以用 Kakao T 或 Uber 叫出租车。', '建議租車。第2天要去的小火山、森林和海岸公路彼此有一定距離，有車會方便很多。沒有車的話，可以用 Kakao T 或 Uber 叫計程車。')
+  }
+];
+
 const COURSE_TEXT = {
+  summary: l('한눈에 보는 일정', 'The itinerary at a glance', '行程一览', '行程一覽'),
+  orWord: l('또는', 'or', '或', '或'),
   title: l('제주 동쪽 2박 3일 코스｜함덕에서 출발하는 오름·바다 여행 - 소제목스테이', 'East Jeju 3-Day Itinerary from Hamdeok | Sozemok Stay', '济州东部3天2夜行程｜从咸德出发的小火山与大海之旅 - 小济木民宿', '濟州東部3天2夜行程｜從咸德出發的小火山與大海之旅 - 小濟木民宿'),
   description: l('제주 함덕 독채 숙소 소제목스테이의 호스트 YJ가 추천하는 제주 동쪽 2박 3일 여행 코스. 서우봉 노을, 아부오름, 비자림, 조천포구와 로컬 맛집을 날짜별로 묶고 네이버·카카오·구글 지도 링크를 넣었어요.', 'A 3-day east Jeju itinerary by the host of Sozemok Stay in Hamdeok: Seoubong sunset, Abu Oreum, Bijarim Forest, Jocheon Port and local food, with map links.', '咸德独栋民宿“小济木民宿”房东 YJ 推荐的济州东部3天2夜行程：犀牛峰日落、阿父岳、榧子林、朝天浦口和当地美食，按天整理，并附 Naver、Kakao 和谷歌地图链接。', '咸德獨棟民宿「小濟木民宿」房東 YJ 推薦的濟州東部3天2夜行程：犀牛峰日落、阿父岳、榧子林、朝天浦口和當地美食，按天整理，並附 Naver、Kakao 和 Google 地圖連結。'),
   eyebrow: l('호스트 YJ의 추천 코스', 'Host YJ’s itinerary', '房东 YJ 的推荐行程', '房東 YJ 的推薦行程'),
@@ -124,4 +151,4 @@ const COURSE_TEXT = {
   link: l('제주 동쪽 2박 3일 코스 보기', 'See the 3-day east Jeju itinerary', '查看济州东部3天2夜行程', '查看濟州東部3天2夜行程')
 };
 
-module.exports = { COURSE_UPDATED, EXTRA_PLACES, WHEN, COURSE_DAYS, COURSE_TIPS, COURSE_TEXT };
+module.exports = { COURSE_PUBLISHED, COURSE_UPDATED, EXTRA_PLACES, WHEN, COURSE_DAYS, COURSE_TIPS, COURSE_FAQ, COURSE_TEXT };
