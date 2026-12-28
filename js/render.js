@@ -132,9 +132,14 @@
     return site.notes.map(function (n) { return '<li>' + esc(core.pickText(n, lang)) + '</li>'; }).join('');
   }
 
+  /* The map service's own app icon, drawn in css/style.css. */
+  function mapIcon(key) {
+    return '<span class="map-icon map-icon--' + key + '" aria-hidden="true"></span>';
+  }
+
   function mapButtons(links, t) {
     return ['naver', 'kakao', 'google'].map(function (key) {
-      return externalLink(links[key], 'btn btn--outline btn--small', esc(t('map.' + key)) + icon('external'));
+      return externalLink(links[key], 'btn btn--outline btn--small', mapIcon(key) + esc(t('map.' + key)) + icon('external'));
     }).join('');
   }
 
@@ -236,6 +241,8 @@
   var api = {
     faq: faq,
     langSwitch: langSwitch,
+    mapIcon: mapIcon,
+    externalLink: externalLink,
     stayCard: stayCard,
     features: features,
     notes: notes,

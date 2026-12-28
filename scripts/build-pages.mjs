@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /*
- * Writes one static page per language from templates/page.html, plus sitemap.xml and robots.txt.
+ * Writes the home page (templates/page.html) and guide page (templates/guide.html) of each language, plus sitemap.xml,
+ * robots.txt and llms.txt.
  *
  *   npm run build
  *
- * Run it after changing js/stays.js, js/i18n.js or the template; the GitHub workflow runs it on every publish.
+ * Run it after changing js/stays.js, js/i18n.js, data/ or a template; the GitHub workflow runs it on every publish.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -14,6 +15,9 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pages = require('./lib/pages.js');
+const guide = require('./lib/guide.js');
+const { GUIDE_UPDATED } = require(join(ROOT, 'data/places.js'));
+const core = require(join(ROOT, 'js/core.js'));
 const { LANGS } = require(join(ROOT, 'js/i18n.js'));
 const { SITE, STAYS } = require(join(ROOT, 'js/stays.js'));
 const { LIVE } = require(join(ROOT, 'js/live-data.js'));
@@ -30,14 +34,19 @@ function writeFile(relativePath, content) {
 
 function main() {
   const template = readFileSync(join(ROOT, 'templates/page.html'), 'utf8');
+  const guideTemplate = readFileSync(join(ROOT, 'templates/guide.html'), 'utf8');
   const assetVersions = Object.fromEntries(VERSIONED_ASSETS
     .map((path) => [path, pages.assetVersion(readFileSync(join(ROOT, path.slice(1))))]));
+  const liveStays = STAYS.map((stay) => core.mergeLive(stay, LIVE));
   for (const lang of LANGS) {
-    writeFile(pages.pageFile(lang), pages.renderPage({ lang, template, site: SITE, staysData: STAYS, live: LIVE, assetVersions }));
+    const guidePreview = guide.guidePreview(lang);
+    writeFile(pages.pageFile(lang), pages.renderPage({ lang, template, site: SITE, staysData: STAYS, live: LIVE, guidePreview, assetVersions }));
+    writeFile(pages.pageFile(lang, pages.GUIDE_PATHS), guide.renderGuide({ lang, template: guideTemplate, site: SITE, stays: liveStays, assetVersions }));
   }
   const lastmod = String(LIVE.updatedAt || new Date().toISOString()).slice(0, 10);
-  writeFile('sitemap.xml', pages.sitemap(lastmod));
+  writeFile('sitemap.xml', pages.sitemap(lastmod, GUIDE_UPDATED));
   writeFile('robots.txt', pages.robots());
+  writeFile('llms.txt', guide.llmsText(SITE, STAYS));
 }
 
 try {

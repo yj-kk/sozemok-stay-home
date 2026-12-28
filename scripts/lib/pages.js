@@ -8,6 +8,9 @@ const render = require('../../js/render.js');
 
 const SITE_URL = 'https://www.sozemokstay.com';
 const PAGE_PATHS = { ko: '/', en: '/en/', 'zh-Hans': '/zh-hans/', 'zh-Hant': '/zh-hant/' };
+/* The host's recommended places (scripts/lib/guide.js). */
+const GUIDE_PATHS = { ko: '/guide/', en: '/en/guide/', 'zh-Hans': '/zh-hans/guide/', 'zh-Hant': '/zh-hant/guide/' };
+const LODGING_ID = `${SITE_URL}/#lodging`;
 const OG_LOCALES = { ko: 'ko_KR', en: 'en_US', 'zh-Hans': 'zh_CN', 'zh-Hant': 'zh_TW' };
 const OG_IMAGE_WIDTH = 1200;
 const ASSET_VERSION_LENGTH = 10;
@@ -25,8 +28,17 @@ function translator(lang) {
   };
 }
 
-function pageUrl(lang) {
-  return SITE_URL + PAGE_PATHS[lang];
+function pageUrl(lang, paths = PAGE_PATHS) {
+  return SITE_URL + paths[lang];
+}
+
+function postalAddress(lang, loc) {
+  return {
+    '@type': 'PostalAddress',
+    streetAddress: lang === 'ko' ? loc.address : loc.addressEn,
+    addressRegion: lang === 'ko' ? '제주특별자치도' : 'Jeju-do',
+    addressCountry: 'KR'
+  };
 }
 
 /* Replaces {{name}}, {{t:key}} (escaped message) and {{links:key}} (message with @handles linked). */
@@ -56,23 +68,18 @@ function stayAccommodation(stay, t) {
   };
 }
 
-/* schema.org description of the place and its FAQ, in the page's language. */
-function structuredData(lang, t, site, stays) {
+/* schema.org description of the place, in the page's language. */
+function lodgingData(lang, t, site, stays) {
   const loc = site.location;
-  const lodging = {
+  return {
     '@type': 'LodgingBusiness',
-    '@id': `${SITE_URL}/#lodging`,
+    '@id': LODGING_ID,
     name: t('meta.title').split(/[｜|]/)[0].trim(),
     alternateName: ['Sozemok Stay', '소제목스테이', '小济木民宿', '小濟木民宿'],
     description: t('meta.description'),
     url: pageUrl(lang),
     image: stays.map((stay) => largePhoto(stay.photos[0])),
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: lang === 'ko' ? loc.address : loc.addressEn,
-      addressRegion: lang === 'ko' ? '제주특별자치도' : 'Jeju-do',
-      addressCountry: 'KR'
-    },
+    address: postalAddress(lang, loc),
     geo: { '@type': 'GeoCoordinates', latitude: loc.lat, longitude: loc.lng },
     hasMap: core.mapLinks(loc).google,
     sameAs: stays.map((stay) => stay.airbnbUrl).concat([
@@ -88,17 +95,24 @@ function structuredData(lang, t, site, stays) {
     knowsLanguage: ['ko', 'en'],
     containsPlace: stays.map((stay) => stayAccommodation(stay, t))
   };
-  const faqPage = {
+}
+
+/* items: [{ q, a }] with a text per language. */
+function faqData(lang, items, url) {
+  return {
     '@type': 'FAQPage',
-    '@id': `${pageUrl(lang)}#faq`,
+    '@id': `${url}#faq`,
     inLanguage: lang,
-    mainEntity: site.faq.map((item) => ({
+    mainEntity: items.map((item) => ({
       '@type': 'Question',
       name: core.pickText(item.q, lang),
       acceptedAnswer: { '@type': 'Answer', text: core.pickText(item.a, lang) }
     }))
   };
-  return { '@context': 'https://schema.org', '@graph': [lodging, faqPage] };
+}
+
+function structuredData(lang, t, site, stays) {
+  return { '@context': 'https://schema.org', '@graph': [lodgingData(lang, t, site, stays), faqData(lang, site.faq, pageUrl(lang))] };
 }
 
 /* JSON inside <script> must not contain "</" or it could close the tag early. */
@@ -106,26 +120,26 @@ function jsonForScript(data) {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
-function headHtml(lang, t, site, stays) {
-  const url = pageUrl(lang);
-  const image = largePhoto(stays[0].photos[0]);
-  const alternates = i18n.LANGS.map((code) => `  <link rel="alternate" hreflang="${code}" href="${pageUrl(code)}">`)
-    .concat([`  <link rel="alternate" hreflang="x-default" href="${pageUrl('ko')}">`]);
+/* Title, search, language and sharing tags. paths: where this page lives in each language. */
+function headTags({ lang, paths, title, description, image, data }) {
+  const url = pageUrl(lang, paths);
+  const alternates = i18n.LANGS.map((code) => `  <link rel="alternate" hreflang="${code}" href="${pageUrl(code, paths)}">`)
+    .concat([`  <link rel="alternate" hreflang="x-default" href="${pageUrl('ko', paths)}">`]);
   return [
-    `  <title>${esc(t('meta.title'))}</title>`,
-    `  <meta name="description" content="${esc(t('meta.description'))}">`,
+    `  <title>${esc(title)}</title>`,
+    `  <meta name="description" content="${esc(description)}">`,
     '  <meta name="theme-color" content="#ffffff">',
     `  <link rel="canonical" href="${url}">`,
     ...alternates,
     '  <meta property="og:type" content="website">',
     '  <meta property="og:site_name" content="Sozemok Stay">',
-    `  <meta property="og:title" content="${esc(t('meta.title'))}">`,
-    `  <meta property="og:description" content="${esc(t('meta.description'))}">`,
+    `  <meta property="og:title" content="${esc(title)}">`,
+    `  <meta property="og:description" content="${esc(description)}">`,
     `  <meta property="og:url" content="${url}">`,
     `  <meta property="og:locale" content="${OG_LOCALES[lang]}">`,
-    `  <meta property="og:image" content="${esc(image)}">`,
+    `  <meta property="og:image" content="${esc(largePhoto(image))}">`,
     '  <meta name="twitter:card" content="summary_large_image">',
-    `  <script type="application/ld+json">${jsonForScript(structuredData(lang, t, site, stays))}</script>`
+    `  <script type="application/ld+json">${jsonForScript(data)}</script>`
   ].join('\n');
 }
 
@@ -134,13 +148,22 @@ function heroRating(stays) {
 }
 
 /* Builds the full HTML of one language's page. */
-function renderPage({ lang, template, site, staysData, live, assetVersions = {} }) {
+function renderPage({ lang, template, site, staysData, live, guidePreview = '', assetVersions = {} }) {
   const t = translator(lang);
   const stays = staysData.map((stay) => core.mergeLive(stay, live));
   const values = {
     lang,
     clickLogUrl: esc(site.clickLogUrl || ''),
-    head: headHtml(lang, t, site, stays),
+    head: headTags({
+      lang,
+      paths: PAGE_PATHS,
+      title: t('meta.title'),
+      description: t('meta.description'),
+      image: stays[0].photos[0],
+      data: structuredData(lang, t, site, stays)
+    }),
+    guideHref: GUIDE_PATHS[lang],
+    guidePreview,
     langSwitch: render.langSwitch(lang, PAGE_PATHS),
     heroPhoto1: esc(stays[0].photos[0]),
     heroPhoto2: esc(stays[1].photos[0]),
@@ -171,19 +194,25 @@ function versionAssets(html, versions) {
 }
 
 /* Where each page is written, relative to the site root. */
-function pageFile(lang) {
-  return PAGE_PATHS[lang].slice(1) + 'index.html';
+function pageFile(lang, paths = PAGE_PATHS) {
+  return paths[lang].slice(1) + 'index.html';
 }
 
-function sitemap(lastmod) {
-  const alternates = i18n.LANGS.map((code) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${pageUrl(code)}"/>`).join('\n');
-  const urls = i18n.LANGS.map((lang) => [
+function sitemapUrls(paths, lastmod) {
+  const alternates = i18n.LANGS.map((code) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${pageUrl(code, paths)}"/>`).join('\n');
+  return i18n.LANGS.map((lang) => [
     '  <url>',
-    `    <loc>${pageUrl(lang)}</loc>`,
+    `    <loc>${pageUrl(lang, paths)}</loc>`,
     `    <lastmod>${lastmod}</lastmod>`,
     alternates,
     '  </url>'
   ].join('\n')).join('\n');
+}
+
+/* guideLastmod: when the recommended places last changed; without it only the home pages are listed. */
+function sitemap(lastmod, guideLastmod) {
+  const urls = [sitemapUrls(PAGE_PATHS, lastmod)]
+    .concat(guideLastmod ? [sitemapUrls(GUIDE_PATHS, guideLastmod)] : []).join('\n');
   return '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
     urls + '\n</urlset>\n';
@@ -203,6 +232,11 @@ function robots() {
 module.exports = {
   SITE_URL,
   PAGE_PATHS,
+  GUIDE_PATHS,
+  LODGING_ID,
+  lodgingData,
+  faqData,
+  headTags,
   translator,
   fillTemplate,
   structuredData,
