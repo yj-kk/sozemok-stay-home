@@ -86,6 +86,17 @@ test('fillTemplate escapes messages and refuses unknown tokens', () => {
   assert.throws(() => pages.fillTemplate('{{missing}}', {}, t), /missing/);
 });
 
+test('check-in times and beds are given to search engines and match the stays', () => {
+  const html = build('ko');
+  const [lodging] = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph'];
+  assert.equal(lodging.checkinTime, '16:00');
+  assert.equal(lodging.checkoutTime, '10:00');
+  for (const [i, stay] of STAYS.entries()) {
+    const beds = lodging.containsPlace[i].bed;
+    assert.equal(beds.reduce((sum, bed) => sum + bed.numberOfBeds, 0), stay.specs.beds);
+  }
+});
+
 test('every FAQ entry is answered in every language', () => {
   assert.ok(SITE.faq.length >= 5);
   for (const item of SITE.faq) {

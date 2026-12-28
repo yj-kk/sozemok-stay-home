@@ -138,6 +138,7 @@ function llmsText(site, stays) {
     `- [${pages.translator(code)('meta.title')}](${pages.pageUrl(code)})`,
     `- [${wording(code)('title')}](${pages.pageUrl(code, pages.GUIDE_PATHS)})`
   ]);
+  const faqLines = site.faq.map((item) => `- **${core.pickText(item.q, lang)}** ${core.pickText(item.a, lang)}`);
   const placeLines = PLACE_GROUPS.flatMap((group) => ['', `### ${g(`${group.id}.title`)}`, '', ...group.places.map((place) =>
     `- ${place.name.en} (${place.name.ko}), ${place.area.en}, ${travelTime(place.minutes, g)}: ${place.text.en}`)]);
   return [
@@ -145,6 +146,7 @@ function llmsText(site, stays) {
     `> ${t('meta.description')}`, '',
     `Website: ${pages.SITE_URL}/ · Address: ${site.location.addressEn}`, '',
     '## Stays', '', ...stayLines, '',
+    '## Questions and answers', '', ...faqLines, '',
     '## Pages', '', ...pageLines, '',
     `## ${ALL_PLACES.length} places recommended by the host of Sozemok Stay`, '',
     `Travel times start from Sozemok Stay. Updated ${GUIDE_UPDATED}. Source: ${pages.pageUrl(lang, pages.GUIDE_PATHS)}`,

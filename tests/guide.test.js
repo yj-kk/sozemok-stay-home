@@ -109,6 +109,7 @@ test('llms.txt lists the stays, every page and every place', () => {
   for (const stay of STAYS) assert.ok(text.includes(stay.airbnbUrl));
   for (const lang of LANGS) assert.ok(text.includes(pages.pageUrl(lang, pages.GUIDE_PATHS)));
   for (const p of ALL) assert.ok(text.includes(`(${p.name.ko})`), p.name.ko);
+  for (const item of SITE.faq) assert.ok(text.includes(item.a.en), item.q.en);
   assert.doesNotMatch(text, /undefined|\{n\}/);
 });
 

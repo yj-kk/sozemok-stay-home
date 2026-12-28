@@ -55,7 +55,7 @@ function largePhoto(url) {
   return url.replace(/im_w=\d+/, `im_w=${OG_IMAGE_WIDTH}`);
 }
 
-function stayAccommodation(stay, t) {
+function stayAccommodation(stay, t, beds) {
   return {
     '@type': 'Accommodation',
     name: core.format(t('stay.name'), { n: stay.number }),
@@ -64,7 +64,7 @@ function stayAccommodation(stay, t) {
     occupancy: { '@type': 'QuantitativeValue', maxValue: stay.specs.guests },
     numberOfBedrooms: stay.specs.bedrooms,
     numberOfBathroomsTotal: stay.specs.baths,
-    bed: { '@type': 'BedDetails', numberOfBeds: stay.specs.beds }
+    bed: beds.map((bed) => ({ '@type': 'BedDetails', typeOfBed: bed.type, numberOfBeds: bed.count }))
   };
 }
 
@@ -91,9 +91,11 @@ function lodgingData(lang, t, site, stays) {
       name: core.pickText(feature.title, lang),
       value: true
     })),
+    checkinTime: site.checkin,
+    checkoutTime: site.checkout,
     petsAllowed: false,
     knowsLanguage: ['ko', 'en'],
-    containsPlace: stays.map((stay) => stayAccommodation(stay, t))
+    containsPlace: stays.map((stay) => stayAccommodation(stay, t, site.beds))
   };
 }
 
