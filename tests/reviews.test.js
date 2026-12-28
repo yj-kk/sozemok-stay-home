@@ -97,7 +97,7 @@ test('localize builds text for every site language from per-locale responses', (
     'zh-Hant': []
   };
   const [r] = reviews.localize(base, byLocale);
-  assert.deepEqual(r.text, { ko: '좋아요', en: 'Nice', 'zh-Hans': '很好', 'zh-Hant': '좋아요' });
+  assert.deepEqual(r.text, { ko: '좋아요', en: 'Nice', 'zh-Hans': '很好', 'zh-Hant': '很好' });
   assert.equal(r.original, undefined);
 });
 
@@ -130,4 +130,34 @@ test('dropSharedReviews leaves nothing when both stays got the same combined lis
   const shared = [{ id: '1' }, { id: '2' }];
   const result = reviews.dropSharedReviews({ a: shared, b: shared });
   assert.deepEqual(result, { a: [], b: [] });
+});
+
+test('withSavedReviews keeps a shown review that today\'s list left out, with its saved translations', () => {
+  const lib = require('../scripts/lib/reviews.js');
+  const long = 'A lovely stay in Jeju. '.repeat(20);
+  const saved = [
+    { id: '1', createdAt: '2026-12-16', rating: 5, originalLang: 'en', author: 'Tsz', text: { ko: '한', en: long, 'zh-Hans': '简', 'zh-Hant': '繁' } },
+    { id: '2', createdAt: '2026-12-12', rating: 5, originalLang: 'en', author: 'Old copy', text: { ko: '', en: long, 'zh-Hans': '', 'zh-Hant': '' } }
+  ];
+  const pool = [{ id: '2', createdAt: '2026-12-12', rating: 5, originalLang: 'en', author: 'Fresh', original: long }];
+
+  const merged = lib.withSavedReviews(pool, saved);
+  const shown = lib.localize(lib.selectReviews(merged), {});
+
+  assert.deepEqual(shown.map((r) => r.author), ['Tsz', 'Fresh']);
+  assert.deepEqual(shown[0].text, saved[0].text);
+  assert.equal('original' in shown[0], false);
+  assert.equal(pool.length, 1);
+  assert.deepEqual(lib.withSavedReviews(pool, undefined), pool);
+});
+
+test('localize uses the other Chinese script when Airbnb has no translation for one of them', () => {
+  const review = { id: '1', originalLang: 'en', author: 'Tsz', original: 'Lovely' };
+  const translated = rawReview({ comments: 'Lovely', localizedReview: { comments: '很棒的房東' } });
+  const untranslated = rawReview({ comments: 'Lovely' });
+
+  const [result] = reviews.localize([review], { ko: [untranslated], 'zh-Hans': [untranslated], 'zh-Hant': [translated] });
+
+  assert.equal(result.text['zh-Hans'], '很棒的房東');
+  assert.equal(result.text.ko, 'Lovely');
 });

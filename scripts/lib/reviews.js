@@ -7,6 +7,7 @@ const MIN_LINES = 5;
 const MAX_REVIEWS = 3;
 /* About how many narrow characters fit on one line of a review on the desktop card. */
 const LINE_WIDTH = 72;
+const OTHER_CHINESE = { 'zh-Hans': 'zh-Hant', 'zh-Hant': 'zh-Hans' };
 const TRADITIONAL = /^zh-(tw|hk|mo|hant)/i;
 const WIDE_CHAR = /[ᄀ-ᇿ⺀-鿿가-힯豈-﫿＀-￯]/;
 
@@ -70,20 +71,33 @@ function selectReviews(pool, options) {
     .slice(0, max);
 }
 
-function localizedText(raw) {
-  const localized = raw && raw.localizedReview && raw.localizedReview.comments;
-  return cleanComment(localized || (raw && raw.comments));
+/* Airbnb's translation of one review for a site language, or '' when it has none (yet). */
+function translation(byLocale, lang, id) {
+  const match = (byLocale[lang] || []).find((raw) => String(raw.id) === id);
+  return cleanComment(match && match.localizedReview && match.localizedReview.comments);
 }
 
-/* byLocale: { siteLang: [raw reviews as served in that language] }. Falls back to the original text. */
+/* Airbnb serves a different part of the review list each time, so a review already on the site can be
+ * missing from today's list. Adds those saved reviews (with their texts) to the pool. Returns a new array. */
+function withSavedReviews(pool, saved) {
+  const served = new Set(pool.map((r) => String(r.id)));
+  const missing = (saved || []).filter((r) => !served.has(String(r.id)))
+    .map((r) => ({ ...r, original: r.text[r.originalLang] || r.text.en }));
+  return [...pool, ...missing];
+}
+
+/* byLocale: { siteLang: [raw reviews as served in that language] }. Without a translation, uses the saved one,
+ * then the other Chinese script's, then the original text. */
 function localize(selected, byLocale) {
   return selected.map((review) => {
+    const { original, text: savedText = {}, ...rest } = review;
     const text = {};
     for (const lang of SITE_LANGS) {
-      const match = (byLocale[lang] || []).find((raw) => String(raw.id) === review.id);
-      text[lang] = lang === review.originalLang || !match ? review.original : localizedText(match);
+      const saved = savedText[lang] === original ? '' : savedText[lang];
+      text[lang] = lang === review.originalLang ? original
+        : translation(byLocale, lang, review.id) || saved ||
+          translation(byLocale, OTHER_CHINESE[lang], review.id) || original;
     }
-    const { original, ...rest } = review;
     return { ...rest, text };
   });
 }
@@ -131,6 +145,7 @@ module.exports = {
   extractReviews,
   normalizeReview,
   selectReviews,
+  withSavedReviews,
   localize,
   listingIdFromRequestUrl,
   dropSharedReviews,

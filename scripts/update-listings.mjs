@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { STAYS } = require(join(ROOT, 'js/stays.js'));
+const { LIVE: SAVED } = require(join(ROOT, 'js/live-data.js'));
 const reviews = require('./lib/reviews.js');
 
 const OUTPUT = join(ROOT, 'js/live-data.js');
@@ -137,10 +138,11 @@ async function readStay(cdp, stay) {
   return { aggregate, byLocale };
 }
 
-/* Picks each stay's reviews only from reviews no other stay was also served. */
+/* Picks each stay's newest reviews from today's list and those already on the site, leaving out any that
+ * another stay was also served. */
 function buildLiveStays(readings) {
   const pools = reviews.dropSharedReviews(Object.fromEntries(Object.entries(readings)
-    .map(([id, reading]) => [id, reading.byLocale.en.map(reviews.normalizeReview)])));
+    .map(([id, reading]) => [id, reviews.withSavedReviews(reading.byLocale.en.map(reviews.normalizeReview), (SAVED.stays[id] || {}).reviews)])));
   return Object.fromEntries(Object.entries(readings).map(([id, { aggregate, byLocale }]) => {
     const selected = reviews.selectReviews(pools[id]);
     if (selected.length === 0) throw new Error(`${id}: no reviews left that belong only to this stay`);
