@@ -10,6 +10,8 @@ const SITE_URL = 'https://www.sozemokstay.com';
 const PAGE_PATHS = { ko: '/', en: '/en/', 'zh-Hans': '/zh-hans/', 'zh-Hant': '/zh-hant/' };
 /* The host's recommended places (scripts/lib/guide.js). */
 const GUIDE_PATHS = { ko: '/guide/', en: '/en/guide/', 'zh-Hans': '/zh-hans/guide/', 'zh-Hant': '/zh-hant/guide/' };
+/* The host's 3-day course (scripts/lib/course.js). */
+const COURSE_PATHS = Object.fromEntries(Object.entries(GUIDE_PATHS).map(([lang, path]) => [lang, `${path}east-jeju-3-days/`]));
 const LODGING_ID = `${SITE_URL}/#lodging`;
 const OG_LOCALES = { ko: 'ko_KR', en: 'en_US', 'zh-Hans': 'zh_CN', 'zh-Hant': 'zh_TW' };
 const OG_IMAGE_WIDTH = 1200;
@@ -211,10 +213,11 @@ function sitemapUrls(paths, lastmod) {
   ].join('\n')).join('\n');
 }
 
-/* guideLastmod: when the recommended places last changed; without it only the home pages are listed. */
-function sitemap(lastmod, guideLastmod) {
+/* guideLastmod, courseLastmod: when those pages last changed; pages without a date are left out. */
+function sitemap(lastmod, guideLastmod, courseLastmod) {
   const urls = [sitemapUrls(PAGE_PATHS, lastmod)]
-    .concat(guideLastmod ? [sitemapUrls(GUIDE_PATHS, guideLastmod)] : []).join('\n');
+    .concat(guideLastmod ? [sitemapUrls(GUIDE_PATHS, guideLastmod)] : [])
+    .concat(courseLastmod ? [sitemapUrls(COURSE_PATHS, courseLastmod)] : []).join('\n');
   return '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
     urls + '\n</urlset>\n';
@@ -235,6 +238,7 @@ module.exports = {
   SITE_URL,
   PAGE_PATHS,
   GUIDE_PATHS,
+  COURSE_PATHS,
   LODGING_ID,
   lodgingData,
   faqData,

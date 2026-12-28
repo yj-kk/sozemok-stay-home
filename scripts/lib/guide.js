@@ -8,6 +8,7 @@ const render = require('../../js/render.js');
 const { PLACE_GROUPS, GUIDE_UPDATED } = require('../../data/places.js');
 const { GUIDE_TEXT } = require('../../data/guide-text.js');
 const { GUIDE_FAQ } = require('../../data/guide-faq.js');
+const { COURSE_TEXT } = require('../../data/course.js');
 const pages = require('./pages.js');
 
 const esc = core.escapeHtml;
@@ -50,7 +51,7 @@ function placeCard(place, lang, g, headingTag) {
   const links = MAPS.map((map) => placeLink(maps[map], g(map), g('mapOf', { name, map: g(map) }), render.mapIcon(map)));
   if (place.booking) links.push(placeLink(place.booking, g('booking'), `${name} ${g('booking')}`));
   return `<li class="place"><div class="place__head"><${headingTag}>${esc(name)}${korean}</${headingTag}>${tag}</div>` +
-    `<p class="place__meta">${icon('pin')}<span>${esc(place.area[lang])} · ${esc(travelTime(place.minutes, g))}</span></p>` +
+    `<p class="place__meta">${icon('pin')}<span>${esc([place.area[lang]].concat(place.minutes == null ? [] : travelTime(place.minutes, g)).join(' · '))}</span></p>` +
     `<p class="place__text">${esc(place.text[lang])}</p>` +
     `<p class="place__maps">${links.join('')}</p></li>`;
 }
@@ -61,13 +62,17 @@ function groupSection(group, lang, g) {
     `<ul class="places">${group.places.map((place) => placeCard(place, lang, g, 'h3')).join('')}</ul></div></section>`;
 }
 
+function courseLink(lang) {
+  return `<a class="btn btn--guide" href="${pages.COURSE_PATHS[lang]}">${icon('pin')}${esc(COURSE_TEXT.link[lang])}</a>`;
+}
+
 /* The nearest favourites, shown in the home page's location section. */
 function guidePreview(lang) {
   const g = wording(lang);
   const cards = ALL_PLACES.filter((place) => place.featured).map((place) => placeCard(place, lang, g, 'h4')).join('');
   return `<div class="guide-preview"><h3>${esc(g('preview.title'))}</h3><p class="muted">${esc(g('preview.lead'))}</p>` +
     `<ul class="places">${cards}</ul>` +
-    `<a class="btn btn--outline" href="${pages.GUIDE_PATHS[lang]}">${esc(g('preview.all'))}</a></div>`;
+    `<div class="guide-preview__links"><a class="btn btn--outline" href="${pages.GUIDE_PATHS[lang]}">${esc(g('preview.all'))}</a>${courseLink(lang)}</div></div>`;
 }
 
 function structuredData(lang, t, g, site, stays) {
@@ -109,10 +114,14 @@ function structuredData(lang, t, g, site, stays) {
   return { '@context': 'https://schema.org', '@graph': [page, breadcrumb, list, pages.faqData(lang, GUIDE_FAQ, url), pages.lodgingData(lang, t, site, stays)] };
 }
 
-/* The introduction, with the stay's name linked to the home page. */
-function linkedLead(lang, g) {
+/* Links the first mention of the stay's name to the home page; html is already escaped. */
+function linkStayName(html, lang, g) {
   const name = esc(g('home'));
-  return esc(g('lead')).replace(name, `<a href="${pages.PAGE_PATHS[lang]}">${name}</a>`);
+  return html.replace(name, `<a href="${pages.PAGE_PATHS[lang]}">${name}</a>`);
+}
+
+function siteLink(lang) {
+  return `<a href="${pages.PAGE_PATHS[lang]}">${esc(new URL(pages.SITE_URL).host)}</a>`;
 }
 
 /* Each stay's name, size and rating, with its Airbnb button. Clicks are counted like on the home page. */
@@ -127,8 +136,8 @@ function stayLinks(lang, t, stays) {
   }).join('');
 }
 
-/* Plain-text summary of the site for AI assistants (llmstxt.org), in English with Korean names. */
-function llmsText(site, stays) {
+/* Plain-text summary of the site for AI assistants (llmstxt.org), in English with Korean names. extraLines: more sections. */
+function llmsText(site, stays, extraLines = []) {
   const lang = 'en';
   const t = pages.translator(lang);
   const g = wording(lang);
@@ -148,6 +157,7 @@ function llmsText(site, stays) {
     '## Stays', '', ...stayLines, '',
     '## Questions and answers', '', ...faqLines, '',
     '## Pages', '', ...pageLines, '',
+    ...(extraLines.length ? [...extraLines, ''] : []),
     `## ${ALL_PLACES.length} places recommended by the host of Sozemok Stay`, '',
     `Travel times start from Sozemok Stay. Updated ${GUIDE_UPDATED}. Source: ${pages.pageUrl(lang, pages.GUIDE_PATHS)}`,
     ...placeLines, ''
@@ -174,9 +184,10 @@ function renderGuide({ lang, template, site, stays, assetVersions = {} }) {
     homeHref: pages.PAGE_PATHS[lang],
     guideHref: pages.GUIDE_PATHS[lang],
     clickLogUrl: esc(site.clickLogUrl || ''),
-    lead: linkedLead(lang, g),
+    lead: linkStayName(esc(g('lead')), lang, g),
+    courseLink: courseLink(lang),
     faq: render.faq({ faq: GUIDE_FAQ }, lang),
-    siteLink: `<a href="${pages.PAGE_PATHS[lang]}">${esc(new URL(pages.SITE_URL).host)}</a>`,
+    siteLink: siteLink(lang),
     langSwitch: render.langSwitch(lang, pages.GUIDE_PATHS),
     jumpLinks: PLACE_GROUPS.map((group) => `<a class="pill" href="#${group.id}">${esc(g(`${group.id}.short`))} ${group.places.length}</a>`).join(''),
     groups: PLACE_GROUPS.map((group) => groupSection(group, lang, g)).join('\n'),
@@ -187,4 +198,4 @@ function renderGuide({ lang, template, site, stays, assetVersions = {} }) {
   return pages.versionAssets(pages.fillTemplate(template, values, t), assetVersions);
 }
 
-module.exports = { placeMapLinks, guidePreview, renderGuide, llmsText };
+module.exports = { wording, placeMapLinks, placeCard, linkStayName, siteLink, stayLinks, guidePreview, renderGuide, llmsText };

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /*
- * Writes the home page (templates/page.html) and guide page (templates/guide.html) of each language, plus sitemap.xml,
- * robots.txt and llms.txt.
+ * Writes the home page (templates/page.html) guide page (templates/guide.html) and course page (templates/course.html)
+ * of each language, plus sitemap.xml, robots.txt and llms.txt.
  *
  *   npm run build
  *
@@ -16,6 +16,8 @@ const require = createRequire(import.meta.url);
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pages = require('./lib/pages.js');
 const guide = require('./lib/guide.js');
+const course = require('./lib/course.js');
+const { COURSE_UPDATED } = require(join(ROOT, 'data/course.js'));
 const { GUIDE_UPDATED } = require(join(ROOT, 'data/places.js'));
 const core = require(join(ROOT, 'js/core.js'));
 const { LANGS } = require(join(ROOT, 'js/i18n.js'));
@@ -35,6 +37,7 @@ function writeFile(relativePath, content) {
 function main() {
   const template = readFileSync(join(ROOT, 'templates/page.html'), 'utf8');
   const guideTemplate = readFileSync(join(ROOT, 'templates/guide.html'), 'utf8');
+  const courseTemplate = readFileSync(join(ROOT, 'templates/course.html'), 'utf8');
   const assetVersions = Object.fromEntries(VERSIONED_ASSETS
     .map((path) => [path, pages.assetVersion(readFileSync(join(ROOT, path.slice(1))))]));
   const liveStays = STAYS.map((stay) => core.mergeLive(stay, LIVE));
@@ -42,11 +45,12 @@ function main() {
     const guidePreview = guide.guidePreview(lang);
     writeFile(pages.pageFile(lang), pages.renderPage({ lang, template, site: SITE, staysData: STAYS, live: LIVE, guidePreview, assetVersions }));
     writeFile(pages.pageFile(lang, pages.GUIDE_PATHS), guide.renderGuide({ lang, template: guideTemplate, site: SITE, stays: liveStays, assetVersions }));
+    writeFile(pages.pageFile(lang, pages.COURSE_PATHS), course.renderCourse({ lang, template: courseTemplate, site: SITE, stays: liveStays, assetVersions }));
   }
   const lastmod = String(LIVE.updatedAt || new Date().toISOString()).slice(0, 10);
-  writeFile('sitemap.xml', pages.sitemap(lastmod, GUIDE_UPDATED));
+  writeFile('sitemap.xml', pages.sitemap(lastmod, GUIDE_UPDATED, COURSE_UPDATED));
   writeFile('robots.txt', pages.robots());
-  writeFile('llms.txt', guide.llmsText(SITE, STAYS));
+  writeFile('llms.txt', guide.llmsText(SITE, STAYS, course.llmsLines()));
 }
 
 try {

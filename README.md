@@ -34,6 +34,7 @@
 - 지도 링크는 `제주 + 한국어 이름`으로 검색합니다. 잘 안 찾아지면 `map`에 검색어(주소 등)를, 한 지도만 다르면 `search: { google: '…' }`(또는 `kakao`, `naver`)에 적으세요.
 - 고친 뒤 `GUIDE_UPDATED` 날짜를 바꾸고 `npm run build` 하세요. 페이지 문구는 `data/guide-text.js`에 있습니다.
 
+- 2박 3일 코스(`/guide/east-jeju-3-days/`)는 `data/course.js`에 있습니다. 장소 이름은 `data/places.js`와 똑같이 적어야 하며, 다르면 빌드가 멈춥니다.
 - 추천 장소 페이지의 자주 묻는 질문은 `data/guide-faq.js`에 있습니다. 답변에 나오는 장소를 목록에서 빼면 테스트가 알려줍니다.
 - `llms.txt`는 AI 도우미가 읽기 쉬운 사이트 요약입니다. 빌드할 때 숙소·추천 장소로 자동 생성됩니다.
 

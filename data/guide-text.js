@@ -24,7 +24,7 @@ const GUIDE_TEXT = {
     'preview.title': '호스트 YJ의 추천 장소', 'preview.lead': '직접 다녀온 곳 중에서 숙소와 가까운 곳이에요.', 'preview.all': '추천 장소 {n}곳 모두 보기'
   },
   en: {
-    title: 'Hamdeok & Jocheon, Jeju: {n} Local Places to Eat and Visit | Sozemok Stay',
+    title: '{n} Places to Eat & Visit near Hamdeok, Jeju | Sozemok Stay',
     description: 'Restaurants, cafes, volcanic hills and museums near Hamdeok Beach, Jeju: {n} places picked by the host of Sozemok Stay, with travel times and Naver, Kakao and Google map links.',
     eyebrow: 'Picked by YJ, your Superhost',
     heading: '{n} places to eat and visit\naround Hamdeok, Jeju',

@@ -74,7 +74,7 @@
   function avatar(item) {
     var initial = esc(item.author.charAt(0));
     if (!item.avatar) return '<span class="avatar" aria-hidden="true">' + initial + '</span>';
-    return '<span class="avatar" aria-hidden="true"><img src="' + esc(item.avatar + '?im_w=96') + '" alt="" loading="lazy" data-initial="' + initial + '"></span>';
+    return '<span class="avatar" aria-hidden="true"><img src="' + esc(item.avatar + '?im_w=96') + '" alt="' + esc(item.author) + '" loading="lazy" data-initial="' + initial + '"></span>';
   }
 
   function review(item, lang, t) {

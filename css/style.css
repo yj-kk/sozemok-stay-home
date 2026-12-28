@@ -280,7 +280,7 @@ html[lang="en"] .brand__latin { display: none; }
 .guide-hero { padding: 40px 0 48px; }
 .guide-hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: -0.03em; white-space: pre-line; }
 .guide-hero .lead { max-width: 760px; }
-.crumbs { display: flex; gap: 8px; margin-bottom: 28px; font-size: .875rem; color: var(--ink-soft); }
+.crumbs { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-bottom: 28px; font-size: .875rem; color: var(--ink-soft); }
 .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 20px; }
 .jump a { padding: 10px 16px; text-decoration: none; }
 .jump a:hover { border-color: var(--ink); }
@@ -299,6 +299,16 @@ html[lang="en"] .brand__latin { display: none; }
 .guide-preview { margin-top: 48px; }
 .guide-preview h3 { font-size: 1.3rem; margin-bottom: 4px; }
 .guide-preview .places { margin: 20px 0 24px; }
+.guide-preview__links { display: flex; flex-wrap: wrap; gap: 12px; }
+.guide-hero__course { margin-bottom: 20px; }
+.course-steps { margin: 0; padding: 0; list-style: none; }
+.course-step { display: grid; grid-template-columns: 130px 1fr; gap: 24px; padding: 20px 0; border-top: 1px solid var(--line); }
+.course-step:first-child { border-top: 0; padding-top: 0; }
+.course-step__when { font-weight: 700; color: #c2083a; }
+.course-step__or { margin-bottom: 10px; font-size: .875rem; color: var(--ink-soft); }
+.course-step__stay { padding: 20px; border-radius: var(--radius); background: var(--bg-soft); }
+.course-step .places, .places--tips { grid-template-columns: repeat(2, 1fr); }
+.places--tips { margin-bottom: 24px; }
 .guide-stay { padding: 40px; border-radius: var(--radius-lg); background: var(--bg-soft); }
 .guide-stay p { margin: 8px 0 20px; color: var(--ink-soft); }
 .guide-stay a:not(.btn), .guide-hero .lead a { font-weight: 600; text-underline-offset: 3px; }
@@ -337,6 +347,8 @@ html[lang="en"] .brand__latin { display: none; }
   .section--line .container { padding-top: 48px; }
   .features { grid-template-columns: 1fr; gap: 20px; }
   .places { grid-template-columns: 1fr; gap: 12px; }
+  .course-step { grid-template-columns: 1fr; gap: 10px; }
+  .course-step .places, .places--tips { grid-template-columns: 1fr; }
   .guide-hero { padding: 24px 0 40px; }
   .guide-stay { padding: 28px 20px; }
   .notes ul { grid-template-columns: 1fr; }
