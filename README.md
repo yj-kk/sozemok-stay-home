@@ -31,7 +31,8 @@
 - `/guide/` · `/en/guide/` · `/zh-hans/guide/` · `/zh-hant/guide/` 페이지와 홈 "위치" 아래의 미리보기에 쓰입니다. 노션과 자동으로 연동되지 않습니다.
 - 장소를 추가·삭제할 때는 종류별 목록(`FOOD`, `CAFES`, `NATURE`, `SIGHTS`)에서 **가까운 순서**로 넣고, 이름과 소개는 `[한국어, 영어, 간체, 번체]` 순서로 적습니다.
 - `minutes`는 숙소에서 걸리는 시간, `tag`는 `local`·`hot`·`value`, `featured: true`는 홈 미리보기에 표시할 곳입니다.
-- 지도 링크는 `제주 + 한국어 이름`으로 검색합니다. 잘 안 찾아지면 `map`에 검색어(주소 등)를, 한 지도만 다르면 `search: { google: '…' }`(또는 `kakao`, `naver`)에 적으세요.
+- 사진은 원본을 `photos/`에 넣고(깃에 올라가지 않음) `swift scripts/place-photo.swift 원본 img/places/이름.jpg 0.3`으로 줄인 뒤, 장소에 `photo: { file, alt }`를 적으세요. 직접 찍었거나 허락받은 사진만 쓰세요.
+- 지도 링크는 `제주 + 한국어 이름`으로 검색합니다. 잘 안 찾아지면 `map`에 검색어(주소 등)를, 한 지도만 다르면 `search: { google: '…' }`(또는 `kakao`, `naver`)에 적으세요. 페이지 안에 펼쳐지는 지도(구글)에 위치가 여러 개 나오면 `search: { embed: '…' }`에 주소를 적으세요.
 - 고친 뒤 `GUIDE_UPDATED` 날짜를 바꾸고 `npm run build` 하세요. 페이지 문구는 `data/guide-text.js`에 있습니다.
 
 - 2박 3일 코스(`/guide/east-jeju-3-days/`)는 `data/course.js`에 있습니다. 장소 이름은 `data/places.js`와 똑같이 적어야 하며, 다르면 빌드가 멈춥니다.

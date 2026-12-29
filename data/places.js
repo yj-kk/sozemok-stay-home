@@ -1,11 +1,13 @@
 /*
  * The host's own recommendations around Sozemok Stay, shown on the guide pages (/guide/ and so on).
- * Used only at build time. No photos, prices, opening hours or phone numbers: the map links have those.
+ * Used only at build time. No prices, opening hours or phone numbers: the map links have those.
  *
  * minutes: rough travel time from the stay. tag: local | hot | value. featured: also shown on the home page.
  * name / text: [ko, en, zh-Hans, zh-Hant]; a missing Chinese name falls back to the English one.
+ * photo: { file in img/places, alt: [ko, en, zh-Hans, zh-Hant] } optional; only photos the host took or may use.
  * map: search words for the map links, when the Korean name alone is not enough.
  * search: { google / kakao / naver } search words for one map only, when it lists the place under another name.
+ *         { embed } search words for the map shown in the page, when Google finds several spots for the usual words.
  */
 'use strict';
 
@@ -32,15 +34,18 @@ const AREAS = {
 
 const FOOD = [
   { area: 'jocheon', minutes: 1, tag: 'local', featured: true, address: '제주시 조천읍 조천북6길 62',
+    photo: { file: 'hamdeok-golmok.jpg', alt: ['함덕골목의 해장국', 'Hangover soup at Hamdeok Golmok', 'Hamdeok Golmok 的醒酒汤', 'Hamdeok Golmok 的醒酒湯'] },
     name: ['함덕골목', 'Hamdeok Golmok'],
     text: ['소제목스테이에서 1분 거리의 해장국 맛집. 줄 서서 먹는 곳이에요.', 'Hangover soup one minute from Sozemok Stay. Locals line up for it.', '距小济木民宿1分钟的醒酒汤名店，常常要排队。', '距小濟木民宿1分鐘的醒酒湯名店，常常要排隊。'] },
   { area: 'jocheon', minutes: 4, tag: 'local', address: '제주시 조천읍 조천북1길 35-6',
     name: ['조천수산', 'Jocheon Susan'],
     text: ['조천 포구 앞 포장 전문 횟집. 자연산은 어선에서 바로 가져와요.', 'Takeaway raw fish by Jocheon Port. Wild catch comes straight off the boats.', '朝天码头前的外带生鱼片店，野生海鲜直接来自渔船。', '朝天碼頭前的外帶生魚片店，野生海鮮直接來自漁船。'] },
   { area: 'jocheon', minutes: 5, tag: 'hot', featured: true, address: '제주시 조천읍 조함해안로 356',
+    photo: { file: 'mooger-burger.jpg', alt: ['무거버거의 수제버거', 'A burger at Mooger Burger', 'Mooger Burger 的手工汉堡', 'Mooger Burger 的手工漢堡'] },
     name: ['무거버거', 'Mooger Burger'],
     text: ['바다가 보이는 수제버거집. 마늘·당근·시금치버거가 있고, 넷플릭스 「먹보와 털보」에도 나왔어요.', 'Burgers with a sea view: garlic, carrot or spinach. Featured in Netflix’s “The Hungry and the Hairy”.', '海景手工汉堡店，有大蒜、胡萝卜和菠菜汉堡，也曾在 Netflix 节目中出现。', '海景手工漢堡店，有大蒜、胡蘿蔔和菠菜漢堡，也曾在 Netflix 節目中出現。'] },
   { area: 'jocheon', minutes: 5, tag: 'local', featured: true, address: '제주시 조천읍 함덕5길 36',
+    photo: { file: 'jomnyeo-haenyeochon.jpg', alt: ['좀녀해녀촌의 물회', 'Cold raw seafood soup (mulhoe) at Jomnyeo Haenyeochon', 'Jomnyeo Haenyeochon 的冷拌生鲜汤（물회）', 'Jomnyeo Haenyeochon 的冷拌生鮮湯（물회）'] },
     name: ['좀녀해녀촌', 'Jomnyeo Haenyeochon'],
     text: ['함덕해수욕장 근처 어촌계 직영 식당. 바다를 보며 해녀한상을 3~4명이 나눠 먹기 좋고, 날것이 부담되면 익혀 달라고 하세요.', 'Run by the fishing village near Hamdeok Beach. The haenyeo (women divers’) set suits 3–4 people with a sea view; ask them to cook the seafood if you don’t eat it raw.', '咸德海水浴场附近由渔村直营的餐厅。海女套餐适合3~4人边看海边分享，不吃生食可请店家煮熟。', '咸德海水浴場附近由漁村直營的餐廳。海女套餐適合3~4人邊看海邊分享，不吃生食可請店家煮熟。'] },
   { area: 'jocheon', minutes: 5, tag: 'value', address: '제주시 조천읍 조함해안로 526', search: { kakao: '제주 함덕 루스트플레이스' },
@@ -55,7 +60,7 @@ const FOOD = [
   { area: 'jocheon', minutes: 8, tag: 'hot', address: '제주시 조천읍 함덕로 40',
     name: ['숙성도 함덕점', 'Sukseongdo Hamdeok'],
     text: ['함덕해수욕장 앞 숙성 흑돼지 맛집. 기다리는 손님이 많아 예약을 추천해요.', 'Aged black pork by Hamdeok Beach. It gets busy, so book ahead.', '咸德海水浴场前的熟成黑猪肉名店，人气很高，建议提前预约。', '咸德海水浴場前的熟成黑豬肉名店，人氣很高，建議提前預約。'] },
-  { area: 'jocheon', minutes: 8, tag: 'local', address: '제주시 조천읍 함덕14길 3', search: { kakao: '제주 표선제주닭집' },
+  { area: 'jocheon', minutes: 8, tag: 'local', address: '제주시 조천읍 함덕14길 3', search: { kakao: '제주 표선제주닭집', embed: '제주시 조천읍 함덕14길 3' },
     name: ['표선제주닭집 함덕점', 'Pyoseon Jeju Dakjip Hamdeok'],
     text: ['함덕해수욕장 근처 치킨집. 시장치킨은 양이 넉넉해요.', 'Fried chicken near Hamdeok Beach. The market-style chicken is a generous portion.', '咸德海水浴场附近的炸鸡店，市场炸鸡分量十足。', '咸德海水浴場附近的炸雞店，市場炸雞份量十足。'] },
   { area: 'jocheon', minutes: 8, tag: 'local', address: '제주시 조천읍 신북로 544',
@@ -92,12 +97,14 @@ const FOOD = [
 
 const CAFES = [
   { area: 'jocheon', minutes: 5, tag: 'local', featured: true, address: '제주시 조천읍 조천3길 27',
+    photo: { file: 'siinui-jip.jpg', alt: ['시인의집 앞 조천 바다', 'The sea at Jocheon in front of Siinui Jip', 'Siinui Jip 前的朝天大海', 'Siinui Jip 前的朝天大海'] },
     name: ['시인의집', 'Siinui Jip (Poet’s House)'],
     text: ['조천 바다가 보이는 조용한 북카페. 날씨 좋은 날 폴딩도어가 열리면 바로 앞 바다를 느끼며 커피와 책을 즐길 수 있어요.', 'A quiet book cafe facing Jocheon’s sea. On fine days the folding doors open and you read right by the water.', '面朝朝天大海的安静书店咖啡馆。天气好时打开折叠门，可以伴着海风喝咖啡、看书。', '面朝朝天大海的安靜書店咖啡館。天氣好時打開折疊門，可以伴著海風喝咖啡、看書。'] },
   { area: 'jocheon', minutes: 5, tag: 'value', address: '제주시 조천읍 조함해안로 450',
     name: ['빽다방 함덕점', 'Paik’s Coffee Hamdeok'],
     text: ['부담 없는 가격에 함덕해수욕장과 서우봉을 볼 수 있어요.', 'Low prices with a view of Hamdeok Beach and Seoubong.', '价格实惠，还能欣赏咸德海水浴场和犀牛峰的美景。', '價格實惠，還能欣賞咸德海水浴場和犀牛峰的美景。'] },
   { area: 'jocheon', minutes: 8, tag: 'hot', featured: true, address: '제주시 조천읍 조함해안로 519-10',
+    photo: { file: 'delmoondo.jpg', alt: ['델문도 근처 함덕해수욕장의 밤', 'Hamdeok Beach at night, near Delmoondo', 'Delmoondo 附近的咸德海水浴场夜景', 'Delmoondo 附近的咸德海水浴場夜景'] },
     name: ['델문도', 'Delmoondo'],
     text: ['함덕해수욕장 해변 바로 위에 자리한 인기 카페예요.', 'The popular cafe set right on Hamdeok Beach.', '就坐落在咸德海滩上的人气咖啡馆。', '就坐落在咸德海灘上的人氣咖啡館。'] },
   { area: 'samyang', minutes: 15, tag: 'hot', address: '제주시 선사로8길 13-6',
@@ -124,13 +131,14 @@ const NATURE = [
   { area: 'jocheon', minutes: 1, address: '제주시 조천읍 신흥리 776', map: '제주시 조천읍 신흥리 776',
     name: ['돌고래 포인트 (조천)', 'Dolphin-watching spot (Jocheon)', '观海豚点（朝天）', '觀海豚點（朝天）'],
     text: ['조천 관곶에서 올레길 안쪽으로 걸어 들어가요. 운이 좋으면 돌고래를 만날 수 있어요.', 'Walk in along the Olle trail from Gwangot in Jocheon. With luck you’ll see dolphins.', '从朝天冠串沿偶来小路往里走，运气好就能看到海豚。', '從朝天冠串沿偶來小路往裡走，運氣好就能看到海豚。'] },
-  { area: 'jocheon', minutes: 10, featured: true, address: '제주시 조천읍 함덕리 250-2',
+  { area: 'jocheon', minutes: 10, featured: true, address: '제주시 조천읍 함덕리 250-2', search: { embed: '서우봉 제주시 조천읍 함덕리 250-2' },
+    photo: { file: 'seoubong.jpg', alt: ['서우봉 유채꽃 너머로 보이는 함덕 바다', 'The sea at Hamdeok beyond canola flowers on Seoubong', '犀牛峰油菜花后的咸德大海', '犀牛峰油菜花後的咸德大海'] },
     name: ['서우봉', 'Seoubong', '犀牛峰', '犀牛峰'],
     text: ['해 질 무렵 함덕해수욕장의 석양을 보며 산책하기 좋은 오름이에요.', 'A gentle hill for a walk at dusk, watching the sun set over Hamdeok Beach.', '适合傍晚散步、欣赏咸德海水浴场日落的小火山丘。', '適合傍晚散步、欣賞咸德海水浴場日落的小火山丘。'] },
-  { area: 'jejusi', minutes: 22, address: '제주시 별도봉길 7',
+  { area: 'jejusi', minutes: 22, address: '제주시 별도봉길 7', search: { embed: '별도봉 제주시 화북일동' },
     name: ['별도봉', 'Byeoldobong', '别刀峰', '別刀峰'],
     text: ['호스트가 고등학생 때 도시락을 들고 올라가 점심을 먹던 곳. 사라봉까지 이어지는 산책 코스를 추천해요.', 'Your host climbed it with a lunch box in high school. Take the path that continues to Sarabong.', '房东高中时常带便当上山吃午餐的地方，推荐一路走到沙罗峰的步道。', '房東高中時常帶便當上山吃午餐的地方，推薦一路走到沙羅峰的步道。'] },
-  { area: 'jejusi', minutes: 24, address: '제주시 사라봉길 41',
+  { area: 'jejusi', minutes: 24, address: '제주시 사라봉길 41', search: { embed: '사라봉공원' },
     name: ['사라봉', 'Sarabong', '沙罗峰', '沙羅峰'],
     text: ['해 질 무렵 석양을 보러 가기 좋은 곳이에요.', 'Go at dusk for the sunset.', '推荐傍晚去看日落。', '推薦傍晚去看日落。'] },
   { area: 'gyorae', minutes: 24, address: '제주시 조천읍 남조로 1793',
@@ -157,10 +165,10 @@ const NATURE = [
   { area: 'gujwa', minutes: 40, address: '제주시 구좌읍 종달리 4650',
     name: ['용눈이오름', 'Yongnuni Oreum', '龙眼岳', '龍眼岳'],
     text: ['제주를 대표하는 오름 가운데 하나. 1시간 안에 쉽게 다녀올 수 있어요.', 'One of Jeju’s signature volcanic cones: easy, under an hour.', '济州代表性的小火山之一，1小时内可轻松走完。', '濟州代表性的小火山之一，1小時內可輕鬆走完。'] },
-  { area: 'seongsan', minutes: 40, address: '서귀포시 성산읍 고성리 224-1',
+  { area: 'seongsan', minutes: 40, address: '서귀포시 성산읍 고성리 224-1', search: { embed: '서귀포시 성산읍 고성리 224-1' },
     name: ['광치기해변', 'Gwangchigi Beach', '广峙其海滩', '廣峙其海灘'],
     text: ['성산일출봉을 바라보며 걷기 좋은 바닷가예요.', 'A beach walk facing Seongsan Ilchulbong.', '可边散步边眺望城山日出峰的海滩。', '可邊散步邊眺望城山日出峰的海灘。'] },
-  { area: 'seongsan', minutes: 40, address: '서귀포시 성산읍 일주동로 5417',
+  { area: 'seongsan', minutes: 40, address: '서귀포시 성산읍 일주동로 5417', search: { embed: '신풍목장' },
     name: ['신풍목장', 'Sinpung Ranch', '新丰牧场', '新豐牧場'],
     text: ['12~2월이면 바닷가 목장에 귤껍질을 말리는 풍경이 펼쳐져요. 올레길로 걷기 좋지만 바람이 차니 따뜻하게 입으세요.', 'From December to February, tangerine peel dries across this seaside ranch on the Olle trail. It’s windy, so dress warmly.', '12月至2月，海边牧场上会铺满晾晒的橘皮。适合沿偶来小路散步，但风大，请穿暖。', '12月至2月，海邊牧場上會鋪滿晾曬的橘皮。適合沿偶來小路散步，但風大，請穿暖。'] },
   { area: 'seogwipo', minutes: 50, address: '서귀포시 색달동 2889-1',
@@ -194,7 +202,7 @@ const SIGHTS = [
   { area: 'seogwipo', minutes: 60, address: '서귀포시 안덕면 산록남로762번길 113',
     name: ['방주교회', 'Bangju Church', '方舟教会', '方舟教會'],
     text: ['건축가 이타미 준이 설계한 교회. 사진 찍기 좋은 곳이에요.', 'A church designed by architect Itami Jun, and a lovely photo spot.', '由建筑师伊丹润设计的教堂，很适合拍照。', '由建築師伊丹潤設計的教堂，很適合拍照。'] },
-  { area: 'hangyeong', minutes: 60, address: '제주시 한경면 저지14길 35',
+  { area: 'hangyeong', minutes: 60, address: '제주시 한경면 저지14길 35', search: { embed: '제주현대미술관' },
     name: ['제주현대미술관', 'Jeju Museum of Contemporary Art', '济州现代美术馆', '濟州現代美術館'],
     text: ['문화예술공공수장고와 김창열미술관이 가까이 있어 한 번에 둘러보기 좋아요.', 'The Public Art Storage and the Kim Tschang-Yeul museum are close by, so see all three together.', '公共艺术收藏库和金昌烈美术馆就在附近，可一次参观。', '公共藝術收藏庫和金昌烈美術館就在附近，可一次參觀。'] },
   { area: 'hangyeong', minutes: 60, address: '제주시 한경면 저지12길 84-2',
@@ -210,7 +218,7 @@ function byLang(list) {
 }
 
 function place(raw) {
-  return { ...raw, name: byLang(raw.name), text: byLang(raw.text), area: byLang(AREAS[raw.area]) };
+  return { ...raw, name: byLang(raw.name), text: byLang(raw.text), area: byLang(AREAS[raw.area]), ...(raw.photo ? { photo: { ...raw.photo, alt: byLang(raw.photo.alt) } } : {}) };
 }
 
 const PLACE_GROUPS = [

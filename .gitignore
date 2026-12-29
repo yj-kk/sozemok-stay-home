@@ -3,3 +3,6 @@ node_modules/
 .claude/
 coverage/
 _site/
+
+# Original place photos (may hold GPS data); only resized copies are published
+/photos/

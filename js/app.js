@@ -117,6 +117,17 @@
     } catch (err) { /* counting must never get in the way of booking */ }
   }
 
+  /* The map is fetched only when a visitor opens it. "toggle" does not bubble, so it is caught on the way down. */
+  function loadMap(event) {
+    var frame = event.target.open && event.target.querySelector('[data-map]');
+    if (!frame || frame.firstChild) return;
+    var map = document.createElement('iframe');
+    map.src = frame.getAttribute('data-map');
+    map.title = frame.getAttribute('data-title');
+    map.referrerPolicy = 'no-referrer-when-downgrade';
+    frame.appendChild(map);
+  }
+
   /* Language links are ordinary links; remembering the choice keeps later visits in that language. */
   function chooseLang(link) {
     storeLang(link.getAttribute('data-lang'));
@@ -142,6 +153,7 @@
     bindGalleries();
     bindAvatarFallbacks();
     document.addEventListener('click', onClick);
+    document.addEventListener('toggle', loadMap, true);
     root.addEventListener('resize', revealMoreButtons);
     root.requestAnimationFrame(revealMoreButtons);
   }

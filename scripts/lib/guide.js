@@ -14,6 +14,9 @@ const pages = require('./pages.js');
 const esc = core.escapeHtml;
 const HOUR = 60;
 const MAPS = ['naver', 'kakao', 'google'];
+const EMBED_LOCALES = { ko: 'ko', en: 'en', 'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-TW' };
+const EMBED_ZOOM = 15;
+const PHOTO_SIZE = { width: 900, height: 600 }; // what scripts/place-photo.swift writes
 const ALL_PLACES = PLACE_GROUPS.flatMap((group) => group.places);
 
 function wording(lang) {
@@ -25,8 +28,18 @@ function wording(lang) {
 }
 
 /* Korean search words work best on every map, whatever language the page is in. */
+function searchWords(place, map) {
+  return (place.search && place.search[map]) || place.map || `제주 ${place.name.ko}`;
+}
+
+/* The map shown inside the page. Of the three, only Google's needs no key. */
+function placeMapEmbed(place, lang) {
+  const words = (place.search && place.search.embed) || searchWords(place, 'google');
+  return `https://www.google.com/maps?q=${encodeURIComponent(words)}&hl=${EMBED_LOCALES[lang]}&z=${EMBED_ZOOM}&output=embed`;
+}
+
 function placeMapLinks(place) {
-  const words = (map) => encodeURIComponent((place.search && place.search[map]) || place.map || `제주 ${place.name.ko}`);
+  const words = (map) => encodeURIComponent(searchWords(place, map));
   return {
     naver: `https://map.naver.com/p/search/${words('naver')}`,
     kakao: `https://map.kakao.com/link/search/${words('kakao')}`,
@@ -43,17 +56,41 @@ function placeLink(href, label, ariaLabel, iconHtml = '') {
   return `<a href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(ariaLabel)}">${iconHtml}${esc(label)}</a>`;
 }
 
-function placeCard(place, lang, g, headingTag) {
+function photoPath(place) {
+  return `/img/places/${place.photo.file}`;
+}
+
+/* Describes the photo and, when the travel time is known, how close the place is to the stay. */
+function photoAlt(place, lang, g) {
+  const photo = place.photo.alt[lang];
+  return place.minutes ? g('photo.near', { photo, n: place.minutes }) : photo;
+}
+
+function placePhoto(place, lang, g) {
+  if (!place.photo) return '';
+  return `<img class="place__photo" src="${esc(photoPath(place))}" alt="${esc(photoAlt(place, lang, g))}" ` +
+    `width="${PHOTO_SIZE.width}" height="${PHOTO_SIZE.height}" loading="lazy" decoding="async">`;
+}
+
+/* Opens under the place; js/app.js loads the map the first time. Links that leave the page are only inside. */
+function placeMap(place, lang, g) {
   const name = place.name[lang];
   const maps = placeMapLinks(place);
+  const links = MAPS.map((map) => placeLink(maps[map], g(map), g('mapOf', { name, map: g(map) }), render.mapIcon(map)));
+  return `<details class="place__map"><summary aria-label="${esc(`${name} ${g('map.open')}`)}">${icon('pin')}${esc(g('map.open'))}</summary>` +
+    `<div class="place__frame" data-map="${esc(placeMapEmbed(place, lang))}" data-title="${esc(`${name} ${g('google')}`)}"></div>` +
+    `<p class="place__apps">${esc(g('map.apps'))}</p><p class="place__links">${links.join('')}</p></details>`;
+}
+
+function placeCard(place, lang, g, headingTag) {
+  const name = place.name[lang];
   const korean = name === place.name.ko ? '' : `<span class="place__ko" lang="ko">${esc(place.name.ko)}</span>`;
   const tag = place.tag ? `<span class="place__tag place__tag--${place.tag}">${esc(g(`tag.${place.tag}`))}</span>` : '';
-  const links = MAPS.map((map) => placeLink(maps[map], g(map), g('mapOf', { name, map: g(map) }), render.mapIcon(map)));
-  if (place.booking) links.push(placeLink(place.booking, g('booking'), `${name} ${g('booking')}`));
-  return `<li class="place"><div class="place__head"><${headingTag}>${esc(name)}${korean}</${headingTag}>${tag}</div>` +
+  const booking = place.booking ? `<p class="place__links">${placeLink(place.booking, g('booking'), `${name} ${g('booking')}`)}</p>` : '';
+  return `<li class="place">${placePhoto(place, lang, g)}<div class="place__head"><${headingTag}>${esc(name)}${korean}</${headingTag}>${tag}</div>` +
     `<p class="place__meta">${icon('pin')}<span>${esc([place.area[lang]].concat(place.minutes == null ? [] : travelTime(place.minutes, g)).join(' · '))}</span></p>` +
     `<p class="place__text">${esc(place.text[lang])}</p>` +
-    `<p class="place__maps">${links.join('')}</p></li>`;
+    `${booking}${placeMap(place, lang, g)}</li>`;
 }
 
 function groupSection(group, lang, g) {
@@ -101,6 +138,7 @@ function structuredData(lang, t, g, site, stays) {
     name: place.name[lang],
     ...(place.name[lang] === place.name.ko ? {} : { alternateName: place.name.ko }),
     description: place.text[lang],
+    ...(place.photo ? { image: pages.SITE_URL.replace(/\/$/, '') + photoPath(place) } : {}),
     address: { '@type': 'PostalAddress', streetAddress: place.address, addressRegion: '제주특별자치도', addressCountry: 'KR' },
     hasMap: placeMapLinks(place).google
   })));
@@ -198,4 +236,4 @@ function renderGuide({ lang, template, site, stays, assetVersions = {} }) {
   return pages.versionAssets(pages.fillTemplate(template, values, t), assetVersions);
 }
 
-module.exports = { wording, placeMapLinks, placeCard, linkStayName, siteLink, stayLinks, guidePreview, renderGuide, llmsText };
+module.exports = { wording, placeMapLinks, placeMapEmbed, photoAlt, placeCard, linkStayName, siteLink, stayLinks, guidePreview, renderGuide, llmsText };
