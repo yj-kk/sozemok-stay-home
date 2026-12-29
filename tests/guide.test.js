@@ -73,7 +73,7 @@ test('place photos exist, are light, carry no camera or GPS data, and have a des
   const path = require('node:path');
   const withPhoto = ALL.filter((place) => place.photo);
   assert.ok(withPhoto.length > 0);
-  for (const place of withPhoto) {
+  for (const place of withPhoto.concat(require('../data/course.js').EXTRA_PLACES.filter((extra) => extra.photo))) {
     const file = fs.readFileSync(path.join(__dirname, '../img/places', place.photo.file));
     assert.ok(file.length < 300 * 1024, `${place.photo.file} is too large`);
     const text = file.toString('latin1');

@@ -5,7 +5,7 @@
 'use strict';
 
 const COURSE_PUBLISHED = '2026-12-28';
-const COURSE_UPDATED = '2026-12-28';
+const COURSE_UPDATED = '2026-12-29';
 
 const l = (ko, en, hans, hant) => ({ ko, en, 'zh-Hans': hans, 'zh-Hant': hant });
 
@@ -19,6 +19,7 @@ const EXTRA_PLACES = [
     address: '제주시 조천읍 조천북1길 11-13',
     map: '조천포구',
     search: { kakao: '조천항', google: '제주 조천항' },
+    photo: { file: 'jocheon-port.jpg', alt: l('노을 지는 조천포구와 고깃배', 'Fishing boats at Jocheon Port at sunset', '夕阳下的朝天浦口与渔船', '夕陽下的朝天浦口與漁船') },
     name: l('조천포구', 'Jocheon Port', '朝天浦口', '朝天浦口'),
     text: l('고깃배가 드나드는 조용한 포구예요. 바다 냄새를 맡으며 천천히 걸어 보세요.', 'A quiet fishing port. Take a slow walk with the smell of the sea.', '渔船进出的安静小港。闻着海的味道，慢慢散步吧。', '漁船進出的安靜小港。聞著海的味道，慢慢散步吧。')
   },

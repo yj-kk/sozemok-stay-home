@@ -14,7 +14,7 @@
 const LANG_ORDER = ['ko', 'en', 'zh-Hans', 'zh-Hant'];
 
 /* Shown as "last checked" on the page and in the sitemap. Update it when the list changes. */
-const GUIDE_UPDATED = '2026-12-28';
+const GUIDE_UPDATED = '2026-12-29';
 
 const AREAS = {
   jocheon: ['조천·함덕', 'Jocheon · Hamdeok', '朝天·咸德', '朝天·咸德'],
@@ -55,6 +55,7 @@ const FOOD = [
     name: ['회춘', 'Hoechun'],
     text: ['옛 구옥의 분위기가 남아 있는 깔끔한 한정식집이에요.', 'A neat Korean set-meal restaurant in an old local house.', '保留老屋韵味的清爽韩定食餐厅。', '保留老屋韻味的清爽韓定食餐廳。'] },
   { area: 'jocheon', minutes: 7, tag: 'local', address: '제주시 조천읍 함대로 57',
+    photo: { file: 'hamdeok-chollae-bapsang.jpg', alt: ['함덕촐래밥상의 각재기국', 'Horse mackerel soup at Hamdeok Chollae Bapsang', 'Hamdeok Chollae Bapsang 的竹荚鱼汤', 'Hamdeok Chollae Bapsang 的竹筴魚湯'] },
     name: ['함덕촐래밥상', 'Hamdeok Chollae Bapsang'],
     text: ['맛과 가성비를 모두 잡은 제주 로컬 식당. 각재기국에 고등어구이와 제육볶음이 함께 나오고, 멜튀김은 별미예요.', 'Tasty, good-value Jeju home cooking: horse mackerel soup with grilled mackerel and spicy pork. Try the fried anchovies.', '美味又实惠的济州本地餐厅：竹荚鱼汤配烤青花鱼和辣炒猪肉，炸鳀鱼也值得一试。', '美味又實惠的濟州在地餐廳：竹筴魚湯配烤鯖魚和辣炒豬肉，炸鯷魚也值得一試。'] },
   { area: 'jocheon', minutes: 8, tag: 'hot', address: '제주시 조천읍 함덕로 40',
@@ -70,9 +71,11 @@ const FOOD = [
     name: ['산방식당 함덕점', 'Sanbang Sikdang Hamdeok'],
     text: ['제주에서 시작한 밀면 전문점. 물밀면과 비빔밀면이 있어요.', 'Jeju’s own wheat noodle chain: cold noodles in broth or with spicy sauce.', '济州本地的小麦冷面专门店，有汤冷面和拌冷面。', '濟州在地的小麥冷麵專門店，有湯冷麵和拌冷麵。'] },
   { area: 'dongbok', minutes: 15, tag: 'local', address: '제주시 구좌읍 동복로 57-10', search: { google: '제주 동복로57 게장정식' },
+    photo: { file: 'dongbok-ro-57.jpg', alt: ['동복로57의 동복정식 상차림', 'The Dongbok set at Dongbok-ro 57', 'Dongbok-ro 57 的东福定食', 'Dongbok-ro 57 的東福定食'] },
     name: ['동복로57', 'Dongbok-ro 57'],
     text: ['우럭튀김과 깔끔한 반찬, 보말미역국이 나오는 동복정식이 맛있어요.', 'The Dongbok set is great: fried rockfish, neat side dishes and seaweed soup with sea snails.', '东福定食很好吃，有炸平鲉鱼、清爽小菜和海螺海带汤。', '東福定食很好吃，有炸平鮋魚、清爽小菜和海螺海帶湯。'] },
   { area: 'dongbok', minutes: 15, tag: 'hot', address: '제주시 구좌읍 구좌해안로 64',
+    photo: { file: 'gommak-sikdang.jpg', alt: ['곰막식당의 회국수', 'Raw-fish noodles at Gommak Sikdang', 'Gommak Sikdang 的生鱼片拌面', 'Gommak Sikdang 的生魚片拌麵'] },
     name: ['곰막식당', 'Gommak Sikdang'],
     text: ['동복해안도로 옆 회국수 맛집. 석양이 멋져요.', 'Raw-fish noodles beside the Dongbok coastal road, with a lovely sunset.', '东福海岸公路旁的生鱼片拌面名店，夕阳很美。', '東福海岸公路旁的生魚片拌麵名店，夕陽很美。'] },
   { area: 'samyang', minutes: 15, tag: 'local', address: '제주시 선사로8길 22',
@@ -136,6 +139,7 @@ const NATURE = [
     name: ['서우봉', 'Seoubong', '犀牛峰', '犀牛峰'],
     text: ['해 질 무렵 함덕해수욕장의 석양을 보며 산책하기 좋은 오름이에요.', 'A gentle hill for a walk at dusk, watching the sun set over Hamdeok Beach.', '适合傍晚散步、欣赏咸德海水浴场日落的小火山丘。', '適合傍晚散步、欣賞咸德海水浴場日落的小火山丘。'] },
   { area: 'jejusi', minutes: 22, address: '제주시 별도봉길 7', search: { embed: '별도봉 제주시 화북일동' },
+    photo: { file: 'byeoldobong.jpg', alt: ['바닷가에서 바라본 별도봉 쪽 노을', 'Sunset over the sea, looking toward Byeoldobong', '从海边眺望别刀峰方向的日落', '從海邊眺望別刀峰方向的日落'] },
     name: ['별도봉', 'Byeoldobong', '别刀峰', '別刀峰'],
     text: ['호스트가 고등학생 때 도시락을 들고 올라가 점심을 먹던 곳. 사라봉까지 이어지는 산책 코스를 추천해요.', 'Your host climbed it with a lunch box in high school. Take the path that continues to Sarabong.', '房东高中时常带便当上山吃午餐的地方，推荐一路走到沙罗峰的步道。', '房東高中時常帶便當上山吃午餐的地方，推薦一路走到沙羅峰的步道。'] },
   { area: 'jejusi', minutes: 24, address: '제주시 사라봉길 41', search: { embed: '사라봉공원' },

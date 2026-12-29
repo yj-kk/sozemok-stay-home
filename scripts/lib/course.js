@@ -70,7 +70,7 @@ function structuredData(lang, t, g, site, stays) {
       itemListElement: stops.map((place, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        item: { '@type': 'Place', name: place.name[lang], description: place.text[lang], hasMap: guide.placeMapLinks(place).google }
+        item: { '@type': 'Place', name: place.name[lang], description: place.text[lang], ...guide.photoData(place), hasMap: guide.placeMapLinks(place).google }
       }))
     }
   };

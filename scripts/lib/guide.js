@@ -60,6 +60,11 @@ function photoPath(place) {
   return `/img/places/${place.photo.file}`;
 }
 
+/* The photo's address for search engines. */
+function photoData(place) {
+  return place.photo ? { image: pages.SITE_URL + photoPath(place) } : {};
+}
+
 /* Describes the photo and, when the travel time is known, how close the place is to the stay. */
 function photoAlt(place, lang, g) {
   const photo = place.photo.alt[lang];
@@ -138,7 +143,7 @@ function structuredData(lang, t, g, site, stays) {
     name: place.name[lang],
     ...(place.name[lang] === place.name.ko ? {} : { alternateName: place.name.ko }),
     description: place.text[lang],
-    ...(place.photo ? { image: pages.SITE_URL.replace(/\/$/, '') + photoPath(place) } : {}),
+    ...photoData(place),
     address: { '@type': 'PostalAddress', streetAddress: place.address, addressRegion: '제주특별자치도', addressCountry: 'KR' },
     hasMap: placeMapLinks(place).google
   })));
@@ -236,4 +241,4 @@ function renderGuide({ lang, template, site, stays, assetVersions = {} }) {
   return pages.versionAssets(pages.fillTemplate(template, values, t), assetVersions);
 }
 
-module.exports = { wording, placeMapLinks, placeMapEmbed, photoAlt, placeCard, linkStayName, siteLink, stayLinks, guidePreview, renderGuide, llmsText };
+module.exports = { wording, placeMapLinks, placeMapEmbed, photoAlt, photoData, placeCard, linkStayName, siteLink, stayLinks, guidePreview, renderGuide, llmsText };
