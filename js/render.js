@@ -114,7 +114,7 @@
         specs(stay, t) +
         '<p class="stay__summary">' + esc(core.pickText(stay.summary, lang)) + '</p>' +
         (stay.rating != null ? favoriteBlock(stay, t) : '') +
-        externalLink(link, 'btn btn--brand btn--block', icon('airbnb') + esc(t('stay.book')), { button: 'book', stay: stay.number }) +
+        externalLink(link, 'btn btn--brand btn--block', icon('airbnb') + fill(t, 'stay.book', { n: stay.number }), { button: 'book', stay: stay.number }) +
         reviewsBlock(stay, lang, t, updatedAt) +
         externalLink(link, 'btn btn--outline btn--block', icon('airbnb') + fill(t, 'reviews.all', { n: stay.reviewCount != null ? stay.reviewCount : '' }), { button: 'reviews', stay: stay.number }) +
       '</div>' +
@@ -226,7 +226,7 @@
   function faq(site, lang) {
     return site.faq.map(function (item) {
       return '<details class="faq__item"><summary>' + esc(core.pickText(item.q, lang)) + '</summary>' +
-        '<p>' + core.linkHandles(core.pickText(item.a, lang)) + '</p></details>';
+        '<p>' + core.linkText(core.pickText(item.a, lang)) + '</p></details>';
     }).join('');
   }
 

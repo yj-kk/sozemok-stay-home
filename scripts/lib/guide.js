@@ -132,7 +132,7 @@ function stayLinks(lang, t, stays) {
     const rating = stay.rating == null ? [] : [`★ ${stay.rating.toFixed(2)} (${stay.reviewCount})`];
     return `<li class="guide-stay__item"><h3><a href="${pages.PAGE_PATHS[lang]}#${esc(stay.id)}">${esc(name)}</a></h3>` +
       `<p>${esc([...rating, ...facts].join(' · '))}</p>` +
-      render.externalLink(core.airbnbLink(stay, lang), 'btn btn--brand', icon('airbnb') + esc(t('stay.book')), { button: 'book', stay: stay.number }) + '</li>';
+      render.externalLink(core.airbnbLink(stay, lang), 'btn btn--brand', icon('airbnb') + esc(core.format(t('stay.book'), { n: stay.number })), { button: 'book', stay: stay.number }) + '</li>';
   }).join('');
 }
 
@@ -141,8 +141,8 @@ function llmsText(site, stays, extraLines = []) {
   const lang = 'en';
   const t = pages.translator(lang);
   const g = wording(lang);
-  const stayLines = stays.map((stay) => `- [${core.format(t('stay.name'), { n: stay.number })}](${stay.airbnbUrl}): ` +
-    `${core.pickText(stay.summary, lang)} Up to ${stay.specs.guests} guests. Book on Airbnb.`);
+  const stayLines = stays.map((stay) => `- [${core.format(t('stay.name'), { n: stay.number })}](${core.airbnbPage(stay)}): ` +
+    `${core.pickText(stay.summary, lang)} Up to ${stay.specs.guests} guests. Book Sozemok Stay #${stay.number} on Airbnb: ${core.airbnbPage(stay)}`);
   const pageLines = LANGS.flatMap((code) => [
     `- [${pages.translator(code)('meta.title')}](${pages.pageUrl(code)})`,
     `- [${wording(code)('title')}](${pages.pageUrl(code, pages.GUIDE_PATHS)})`

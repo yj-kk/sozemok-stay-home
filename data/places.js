@@ -178,7 +178,7 @@ const SIGHTS = [
   { area: 'jocheon', minutes: 0, tag: 'local', address: '제주시 조천읍 조흥길 87-41',
     booking: 'https://m.booking.naver.com/booking/6/bizes/823502/items/4858218',
     name: ['소제목공방', 'Sozemok Studio', '小济木木工坊', '小濟木木工坊'],
-    text: ['차와 함께하는 프라이빗 목공 클래스. 다반이나 젓가락, 접시를 만들어요. 예약이 필요해요.', 'A private woodworking class with tea. Make a tea tray, chopsticks or a plate. Booking needed.', '配茶享用的私人木工课，可制作茶盘、筷子或盘子，需预约。', '配茶享用的私人木工課，可製作茶盤、筷子或盤子，需預約。'] },
+    text: ['차와 함께하는 프라이빗 목공 클래스. 다반이나 젓가락, 접시를 만들어요. 예약이 필요해요. 숙소(87-43) 바로 옆 조흥길 87-41에 있어요.', 'A private woodworking class with tea. Make a tea tray, chopsticks or a plate. Booking needed. It is at 87-41 Joheung-gil, next door to the stay (87-43).', '配茶享用的私人木工课，可制作茶盘、筷子或盘子，需预约。位于朝兴路87-41号，就在民宿（87-43号）隔壁。', '配茶享用的私人木工課，可製作茶盤、筷子或盤子，需預約。位於朝興路87-41號，就在民宿（87-43號）隔壁。'] },
   { area: 'seongsan', minutes: 30, address: '서귀포시 성산읍 금백조로 446',
     name: ['제주자연생태공원', 'Jeju Natural Ecological Park', '济州自然生态公园', '濟州自然生態公園'],
     text: ['어린 자녀와 가기 좋은 무료 공원. 노루와 반달가슴곰이 살아요.', 'A free park for young children, home to roe deer and Asiatic black bears.', '适合带小朋友去的免费公园，有狍子和亚洲黑熊。', '適合帶小朋友去的免費公園，有麅鹿和亞洲黑熊。'] },

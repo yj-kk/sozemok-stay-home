@@ -97,6 +97,26 @@ test('check-in times and beds are given to search engines and match the stays', 
   }
 });
 
+test('each stay is tied to its own indexed Airbnb page in every language', () => {
+  for (const lang of LANGS) {
+    const html = build(lang);
+    const [lodging, faq] = jsonLd(html)['@graph'];
+    for (const [i, stay] of STAYS.entries()) {
+      const page = `https://www.airbnb.com/rooms/${stay.roomId}`;
+      assert.equal(lodging.containsPlace[i].url, page);
+      assert.ok(html.includes(`<a class="link" href="${page}"`), `${lang} FAQ links to #${stay.number}`);
+      assert.ok(JSON.stringify(faq).includes(`#${stay.number}`) && JSON.stringify(faq).includes(`(${page})`));
+      assert.match(html, new RegExp(`data-track="book" data-stay="${stay.number}">.*?#${stay.number}[^<]*</a>`));
+    }
+  }
+});
+
+test('the stay is at 87-43; 87-41 is only ever named as the studio next door', () => {
+  assert.match(SITE.location.address, /87-43$/);
+  assert.match(SITE.location.addressEn, /^87-43 /);
+  for (const lang of LANGS) assert.ok(jsonLd(build(lang))['@graph'][0].address.streetAddress.includes('87-43'));
+});
+
 test('every FAQ entry is answered in every language', () => {
   assert.ok(SITE.faq.length >= 5);
   for (const item of SITE.faq) {

@@ -84,13 +84,18 @@
     return Object.assign({ reviews: [] }, stay, latest || {});
   }
 
-  var AIRBNB_LOCALES = { en: 'en', 'zh-Hans': 'zh', 'zh-Hant': 'zh-TW' };
+  /* Airbnb's own address of a listing: the one search engines index. Airbnb hides addresses with ?locale= from them. */
+  function airbnbPage(stay) {
+    return stay.roomId ? 'https://www.airbnb.com/rooms/' + stay.roomId : stay.airbnbUrl;
+  }
 
-  /* Korean visitors get the host's own short link; others open the listing in their language. */
+  var AIRBNB_LOCALES = { 'zh-Hans': 'zh', 'zh-Hant': 'zh-TW' };
+
+  /* Korean visitors get the host's own short link, English ones the indexed page; Chinese ones open it in their language. */
   function airbnbLink(stay, lang) {
+    if (lang === 'ko' || !stay.roomId) return stay.airbnbUrl;
     var locale = AIRBNB_LOCALES[lang];
-    if (!locale || !stay.roomId) return stay.airbnbUrl;
-    return 'https://www.airbnb.com/rooms/' + stay.roomId + '?locale=' + locale;
+    return airbnbPage(stay) + (locale ? '?locale=' + locale : '');
   }
 
   /* The message an Airbnb button sends to the click log sheet (tools/click-log/Code.gs), or null. */
@@ -116,7 +121,22 @@
     });
   }
 
+  var TEXT_LINK = /\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g;
+
+  /* Like linkHandles, and also turns [label](https://...) into a link. */
+  function linkText(text) {
+    return linkHandles(text).replace(TEXT_LINK, '<a class="link" href="$2" target="_blank" rel="noopener">$1</a>');
+  }
+
+  /* The same text without markup: 'label (https://...)'. */
+  function plainText(text) {
+    return String(text).replace(TEXT_LINK, '$1 ($2)');
+  }
+
   var api = {
+    airbnbPage: airbnbPage,
+    linkText: linkText,
+    plainText: plainText,
     linkHandles: linkHandles,
     airbnbLink: airbnbLink,
     clickMessage: clickMessage,

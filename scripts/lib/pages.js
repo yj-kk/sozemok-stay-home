@@ -57,11 +57,13 @@ function largePhoto(url) {
   return url.replace(/im_w=\d+/, `im_w=${OG_IMAGE_WIDTH}`);
 }
 
-function stayAccommodation(stay, t, beds) {
+function stayAccommodation(stay, t, lang, { beds, location: loc }) {
   return {
     '@type': 'Accommodation',
     name: core.format(t('stay.name'), { n: stay.number }),
-    url: stay.airbnbUrl,
+    url: core.airbnbPage(stay),
+    sameAs: [stay.airbnbUrl],
+    address: postalAddress(lang, loc),
     image: stay.photos.map(largePhoto),
     occupancy: { '@type': 'QuantitativeValue', maxValue: stay.specs.guests },
     numberOfBedrooms: stay.specs.bedrooms,
@@ -84,7 +86,7 @@ function lodgingData(lang, t, site, stays) {
     address: postalAddress(lang, loc),
     geo: { '@type': 'GeoCoordinates', latitude: loc.lat, longitude: loc.lng },
     hasMap: core.mapLinks(loc).google,
-    sameAs: stays.map((stay) => stay.airbnbUrl).concat([
+    sameAs: stays.flatMap((stay) => [core.airbnbPage(stay), stay.airbnbUrl]).concat([
       `https://www.instagram.com/${site.instagram}/`,
       site.kakaoChannel
     ]),
@@ -97,7 +99,7 @@ function lodgingData(lang, t, site, stays) {
     checkoutTime: site.checkout,
     petsAllowed: false,
     knowsLanguage: ['ko', 'en'],
-    containsPlace: stays.map((stay) => stayAccommodation(stay, t, site.beds))
+    containsPlace: stays.map((stay) => stayAccommodation(stay, t, lang, site))
   };
 }
 
@@ -110,7 +112,7 @@ function faqData(lang, items, url) {
     mainEntity: items.map((item) => ({
       '@type': 'Question',
       name: core.pickText(item.q, lang),
-      acceptedAnswer: { '@type': 'Answer', text: core.pickText(item.a, lang) }
+      acceptedAnswer: { '@type': 'Answer', text: core.plainText(core.pickText(item.a, lang)) }
     }))
   };
 }

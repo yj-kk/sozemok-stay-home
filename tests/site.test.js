@@ -149,7 +149,7 @@ test('every feature has an icon and text in every language', () => {
 test('airbnbLink opens the listing in the visitor\'s language', () => {
   const stay = { airbnbUrl: 'https://www.airbnb.co.kr/h/x', roomId: '123' };
   assert.equal(core.airbnbLink(stay, 'ko'), 'https://www.airbnb.co.kr/h/x');
-  assert.equal(core.airbnbLink(stay, 'en'), 'https://www.airbnb.com/rooms/123?locale=en');
+  assert.equal(core.airbnbLink(stay, 'en'), 'https://www.airbnb.com/rooms/123');
   assert.equal(core.airbnbLink(stay, 'zh-Hans'), 'https://www.airbnb.com/rooms/123?locale=zh');
   assert.equal(core.airbnbLink(stay, 'zh-Hant'), 'https://www.airbnb.com/rooms/123?locale=zh-TW');
   assert.equal(core.airbnbLink({ airbnbUrl: 'https://www.airbnb.co.kr/h/x' }, 'en'), 'https://www.airbnb.co.kr/h/x');
@@ -201,7 +201,7 @@ test('the Airbnb booking and all-reviews buttons carry the Airbnb mark', () => {
   const icons = require('../js/icons.js').ICONS;
   assert.ok(icons.airbnb, 'missing airbnb icon');
   const source = require('node:fs').readFileSync(require('node:path').join(__dirname, '../js/render.js'), 'utf8');
-  assert.match(source, /icon\('airbnb'\) \+ esc\(t\('stay\.book'\)\)/);
+  assert.match(source, /icon\('airbnb'\) \+ fill\(t, 'stay\.book'/);
   assert.match(source, /icon\('airbnb'\) \+ fill\(t, 'reviews\.all'/);
 });
 
@@ -240,6 +240,15 @@ test('the host section carries the full Airbnb host profile in every language', 
   }
   assert.ok(host.bio.ko.includes('일상다반 목공예 클래스'));
   assert.ok(host.bio.ko.includes('25개 넘는 해외 도시'));
+});
+
+test('linkText links [label](https://...) safely and plainText spells the address out', () => {
+  const text = '<b> [#1 page](https://www.airbnb.com/rooms/1) @sozemok';
+  const html = core.linkText(text);
+  assert.ok(html.startsWith('&lt;b&gt; <a class="link" href="https://www.airbnb.com/rooms/1"'));
+  assert.ok(html.includes('>#1 page</a>') && html.includes('instagram.com/sozemok/'));
+  assert.equal(core.plainText(text), '<b> #1 page (https://www.airbnb.com/rooms/1) @sozemok');
+  assert.ok(!core.linkText('[x](javascript:alert(1))').includes('<a'));
 });
 
 test('linkHandles escapes text and turns @handles into Instagram links', () => {
