@@ -108,6 +108,21 @@
     return '<p class="stay__link">' + externalLink(stay.shortUrl, 'link', esc(stay.shortUrl.replace('https://', '')), { button: 'book', stay: stay.number }) + '</p>';
   }
 
+  /* Small side-by-side cards, so that phone visitors see both stays before scrolling (hidden on wide screens). */
+  function compareStays(stays, lang, t) {
+    return '<ul class="compare">' + stays.map(function (stay) {
+      var name = stayName(stay, t);
+      return '<li class="compare__item">' +
+        '<a class="compare__more" href="#' + esc(stay.id) + '">' +
+          '<img src="' + esc(stay.photos[0]) + '" alt="' + esc(name) + '" loading="lazy">' +
+          ratingBadge(stay) +
+          '<strong>' + esc(core.pickText(stay.theme, lang)) + '</strong>' +
+        '</a>' +
+        externalLink(core.airbnbLink(stay, lang), 'btn btn--brand btn--block btn--small', icon('airbnb') + '<span>' + fill(t, 'stay.bookShort', { n: stay.number }) + '</span>', { button: 'book', stay: stay.number }) +
+      '</li>';
+    }).join('') + '</ul>';
+  }
+
   function stayCard(stay, lang, t, updatedAt) {
     var link = core.airbnbLink(stay, lang);
     return '<article class="stay" id="' + esc(stay.id) + '">' +
@@ -117,6 +132,7 @@
           '<span class="stay__tagline">' + esc(t('stay.tagline')) + '</span></h3></div>' +
         '<p class="stay__area">' + esc(t('stay.area')) + '</p>' +
         specs(stay, t) +
+        '<p class="stay__theme">' + esc(core.pickText(stay.theme, lang)) + '</p>' +
         '<p class="stay__summary">' + esc(core.pickText(stay.summary, lang)) + '</p>' +
         (stay.rating != null ? favoriteBlock(stay, t) : '') +
         externalLink(link, 'btn btn--brand btn--block', icon('airbnb') + fill(t, 'stay.book', { n: stay.number }), { button: 'book', stay: stay.number }) +
@@ -249,6 +265,7 @@
     langSwitch: langSwitch,
     mapIcon: mapIcon,
     externalLink: externalLink,
+    compareStays: compareStays,
     stayCard: stayCard,
     reviewsBlock: reviewsBlock,
     shortLink: shortLink,

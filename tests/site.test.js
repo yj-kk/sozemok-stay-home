@@ -72,6 +72,7 @@ test('there are two stays with unique ids and complete multilingual text', () =>
     assert.ok(Number.isInteger(stay.number), `${stay.id} has no number`);
     for (const lang of LANGS) {
       assert.ok(stay.summary[lang], `${stay.id} summary missing ${lang}`);
+      assert.ok(stay.theme[lang].includes(`#${stay.number}`), `${stay.id} theme missing ${lang}`);
     }
   }
 });

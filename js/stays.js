@@ -90,19 +90,19 @@
       { q: { ko: '함덕해수욕장과 공항에서 얼마나 걸리나요?', en: 'How far is it from Hamdeok Beach and the airport?', 'zh-Hans': '离咸德海水浴场和机场有多远？', 'zh-Hant': '離咸德海水浴場和機場有多遠？' },
         a: { ko: '함덕해수욕장까지 차로 약 5분, 제주국제공항에서는 차로 약 40분 걸려요. 해안도로와 제주올레길도 가까운 조용한 바닷가 마을이에요.', en: 'Hamdeok Beach is about 5 minutes by car, and Jeju International Airport about 40 minutes. It is a quiet seaside village near the coastal road and the Jeju Olle Trail.', 'zh-Hans': '到咸德海水浴场车程约5分钟，从济州国际机场车程约40分钟。这里是靠近海岸公路和济州偶来小路的安静海边村庄。', 'zh-Hant': '到咸德海水浴場車程約5分鐘，從濟州國際機場車程約40分鐘。這裡是靠近海岸公路和濟州偶來小路的安靜海邊村莊。' } },
       { q: { ko: '소제목스테이 주소는 어디인가요?', en: 'What is the address of Sozemok Stay?', 'zh-Hans': '小济木民宿的地址是什么？', 'zh-Hant': '小濟木民宿的地址是什麼？' },
-        a: { ko: '숙소인 소제목스테이 #1과 #2의 주소는 제주특별자치도 제주시 조천읍 조흥길 87-43이에요. 조흥길 87-41은 바로 옆 소제목공방(목공 작업실)의 주소이니, 숙소를 찾아오실 때는 87-43으로 와 주세요.', en: 'Sozemok Stay #1 and #2 are at 87-43 Joheung-gil, Jocheon-eup, Jeju-si, Jeju-do, Korea. 87-41 Joheung-gil is the woodworking studio next door (Sozemok Studio), so please use 87-43 to find the stay.', 'zh-Hans': '小济木民宿 #1 和 #2 的地址是济州市朝天邑朝兴路87-43号（제주시 조천읍 조흥길 87-43）。87-41号是隔壁小济木木工坊的地址，前往民宿时请使用87-43号。', 'zh-Hant': '小濟木民宿 #1 和 #2 的地址是濟州市朝天邑朝興路87-43號（제주시 조천읍 조흥길 87-43）。87-41號是隔壁小濟木木工坊的地址，前往民宿時請使用87-43號。' } },
+        a: { ko: '숙소인 소제목스테이 #1과 소제목스테이 #2의 주소는 제주특별자치도 제주시 조천읍 조흥길 87-43이에요. 조흥길 87-41은 바로 옆 소제목공방(목공 작업실)의 주소이니, 숙소를 찾아오실 때는 87-43으로 와 주세요.', en: 'Sozemok Stay #1 and Sozemok Stay #2 are at 87-43 Joheung-gil, Jocheon-eup, Jeju-si, Jeju-do, Korea. 87-41 Joheung-gil is the woodworking studio next door (Sozemok Studio), so please use 87-43 to find the stay.', 'zh-Hans': '小济木民宿 #1 和小济木民宿 #2 的地址是济州市朝天邑朝兴路87-43号（제주시 조천읍 조흥길 87-43）。87-41号是隔壁小济木木工坊的地址，前往民宿时请使用87-43号。', 'zh-Hant': '小濟木民宿 #1 和小濟木民宿 #2 的地址是濟州市朝天邑朝興路87-43號（제주시 조천읍 조흥길 87-43）。87-41號是隔壁小濟木木工坊的地址，前往民宿時請使用87-43號。' } },
       { q: { ko: '몇 명까지 묵을 수 있나요?', en: 'How many guests can stay?', 'zh-Hans': '最多可以住几个人？', 'zh-Hant': '最多可以住幾個人？' },
-        a: { ko: '소제목스테이 #1과 #2는 각각 최대 4명이 머무는 독채예요. 침실 2개, 침대 3개, 욕실 2개가 있어 가족이나 친구끼리 지내기 좋아요.', en: 'Sozemok Stay #1 and #2 are each a private home for up to 4 guests, with 2 bedrooms, 3 beds and 2 bathrooms: ideal for a family or a group of friends.', 'zh-Hans': '小济木民宿 #1 和 #2 都是最多可住4人的独栋，各有2间卧室、3张床和2间卫生间，适合家庭或朋友入住。', 'zh-Hant': '小濟木民宿 #1 和 #2 都是最多可住4人的獨棟，各有2間臥室、3張床和2間衛浴，適合家庭或朋友入住。' } },
+        a: { ko: '소제목스테이 #1과 소제목스테이 #2는 각각 최대 4명이 머무는 독채예요. 침실 2개, 침대 3개, 욕실 2개가 있어 가족이나 친구끼리 지내기 좋아요.', en: 'Sozemok Stay #1 and Sozemok Stay #2 are each a private home for up to 4 guests, with 2 bedrooms, 3 beds and 2 bathrooms: ideal for a family or a group of friends.', 'zh-Hans': '小济木民宿 #1 和小济木民宿 #2 都是最多可住4人的独栋，各有2间卧室、3张床和2间卫生间，适合家庭或朋友入住。', 'zh-Hant': '小濟木民宿 #1 和小濟木民宿 #2 都是最多可住4人的獨棟，各有2間臥室、3張床和2間衛浴，適合家庭或朋友入住。' } },
       { q: { ko: '체크인과 체크아웃은 몇 시인가요?', en: 'What time are check-in and check-out?', 'zh-Hans': '入住和退房时间是几点？', 'zh-Hant': '入住和退房時間是幾點？' },
         a: { ko: '체크인은 오후 4시, 체크아웃은 오전 10시예요. 얼리 체크인과 레이트 체크아웃은 숙소 상황에 따라 무료로 제공이 가능하니 미리 문의해 주세요.', en: 'Check-in is at 4 pm and check-out is at 10 am. Early check-in and late check-out may be offered free of charge, depending on availability, so please ask us in advance.', 'zh-Hans': '入住时间为下午4点，退房时间为上午10点。视民宿当天情况，可免费提早入住或延迟退房，请提前咨询。', 'zh-Hant': '入住時間為下午4點，退房時間為上午10點。視民宿當天情況，可免費提早入住或延後退房，請提前詢問。' } },
       { q: { ko: '층별 구조는 어떻게 되어 있나요?', en: 'What is on each floor?', 'zh-Hans': '各楼层是怎样的布局？', 'zh-Hant': '各樓層是怎樣的格局？' },
         a: { ko: '1층에는 120인치 4K 빔프로젝터로 영화를 볼 수 있는 거실과 주방, 욕실이 있어요. 2층에는 서로 분리된 침실 2개와 욕실이 있고, 루프탑에는 4월부터 10월까지 운영하는 야외 스파가 있어요. 스파는 2박 이상 머무시면 무료예요.', en: 'The 1st (ground) floor has a living room with a 120-inch 4K projector for movies, a kitchen and a bathroom. The 2nd floor has 2 separate bedrooms and another bathroom. The rooftop has an outdoor spa, open from April to October and free for stays of 2 nights or more.', 'zh-Hans': '1楼有可用120英寸4K投影仪看电影的客厅、厨房和卫生间。2楼有2间彼此独立的卧室和1间卫生间。屋顶设有户外水疗，4月至10月开放，连住2晚以上免费。', 'zh-Hant': '1樓有可用120吋4K投影機看電影的客廳、廚房和衛浴。2樓有2間彼此獨立的臥室和1間衛浴。屋頂設有戶外水療，4月至10月開放，連住2晚以上免費。' } },
       { q: { ko: '침실과 침대는 어떻게 되어 있나요?', en: 'What are the bedrooms and beds like?', 'zh-Hans': '卧室和床是怎样安排的？', 'zh-Hant': '臥室和床是怎樣安排的？' },
-        a: { ko: '#1과 #2 모두 침실 2개가 서로 떨어져 있어요. 침실 1에는 퀸 침대 1개, 침실 2에는 슈퍼싱글 침대 2개가 있고, 욕실도 2개라 여럿이 써도 편해요.', en: 'In both #1 and #2, the 2 bedrooms are separate from each other. Bedroom 1 has 1 queen bed and bedroom 2 has 2 super single beds. With 2 bathrooms, it is comfortable for a group.', 'zh-Hans': '#1 和 #2 的2间卧室都彼此独立。卧室1有1张大床（Queen），卧室2有2张加大单人床（Super Single）。另有2间卫生间，多人入住也很方便。', 'zh-Hant': '#1 和 #2 的2間臥室都彼此獨立。臥室1有1張雙人加大床（Queen），臥室2有2張加大單人床（Super Single）。另有2間衛浴，多人入住也很方便。' } },
+        a: { ko: '소제목스테이 #1과 소제목스테이 #2 모두 침실 2개가 서로 떨어져 있어요. 침실 1에는 퀸 침대 1개, 침실 2에는 슈퍼싱글 침대 2개가 있고, 욕실도 2개라 여럿이 써도 편해요.', en: 'In both Sozemok Stay #1 and Sozemok Stay #2, the 2 bedrooms are separate from each other. Bedroom 1 has 1 queen bed and bedroom 2 has 2 super single beds. With 2 bathrooms, it is comfortable for a group.', 'zh-Hans': '小济木民宿 #1 和小济木民宿 #2 的2间卧室都彼此独立。卧室1有1张大床（Queen），卧室2有2张加大单人床（Super Single）。另有2间卫生间，多人入住也很方便。', 'zh-Hant': '小濟木民宿 #1 和小濟木民宿 #2 的2間臥室都彼此獨立。臥室1有1張雙人加大床（Queen），臥室2有2張加大單人床（Super Single）。另有2間衛浴，多人入住也很方便。' } },
       { q: { ko: '아이나 부모님과 함께 머물기 좋은가요?', en: 'Is it good for families with children or parents?', 'zh-Hans': '适合带孩子或父母入住吗？', 'zh-Hant': '適合帶孩子或父母入住嗎？' },
         a: { ko: '네, 가족 여행이나 부모님과 함께하는 여행에 잘 맞아요. 침실 2개가 나뉘어 있고 욕실이 2개라 세대가 함께 지내기 편하고, 아기 의자도 준비해 드려요. 침실은 2층에 있어 계단을 이용하셔야 해요.', en: 'Yes, it suits family trips and trips with your parents. Two separate bedrooms and 2 bathrooms give everyone their own space, and we provide a high chair. Please note that the bedrooms are upstairs on the 2nd floor.', 'zh-Hans': '适合，无论是家庭旅行还是陪父母出游。2间卧室彼此独立，并有2间卫生间，几代人同住也很舒适，我们还提供儿童餐椅。请注意，卧室在2楼，需要走楼梯。', 'zh-Hant': '適合，無論是家庭旅行還是陪父母出遊。2間臥室彼此獨立，並有2間衛浴，幾代人同住也很舒適，我們還提供兒童餐椅。請注意，臥室在2樓，需要走樓梯。' } },
       { q: { ko: '8명 대가족이나 두 가족이 함께 묵을 수 있나요?', en: 'Can a group of 8 or two families stay together?', 'zh-Hans': '8人大家庭或两家人可以一起入住吗？', 'zh-Hant': '8人大家庭或兩家人可以一起入住嗎？' },
-        a: { ko: '네, 소제목스테이 #1과 #2를 동시에 예약하시면 최대 8명이 함께 머물 수 있어요. 두 숙소는 같은 곳에 있고, 에어비앤비에서 각각 예약해 주세요.', en: 'Yes. Book Sozemok Stay #1 and #2 for the same dates and up to 8 people can stay together. The two homes are in the same place; please book each one on Airbnb.', 'zh-Hans': '可以。同时预订小济木民宿 #1 和 #2，最多8人可以一起入住。两栋位于同一处，请在爱彼迎分别预订。', 'zh-Hant': '可以。同時預訂小濟木民宿 #1 和 #2，最多8人可以一起入住。兩棟位於同一處，請在 Airbnb 分別預訂。' } },
+        a: { ko: '네, 소제목스테이 #1과 소제목스테이 #2를 동시에 예약하시면 최대 8명이 함께 머물 수 있어요. 두 숙소는 같은 곳에 있고, 에어비앤비에서 각각 예약해 주세요.', en: 'Yes. Book Sozemok Stay #1 and Sozemok Stay #2 for the same dates and up to 8 people can stay together. The two homes are in the same place; please book each one on Airbnb.', 'zh-Hans': '可以。同时预订小济木民宿 #1 和小济木民宿 #2，最多8人可以一起入住。两栋位于同一处，请在爱彼迎分别预订。', 'zh-Hant': '可以。同時預訂小濟木民宿 #1 和小濟木民宿 #2，最多8人可以一起入住。兩棟位於同一處，請在 Airbnb 分別預訂。' } },
       { q: { ko: '숙소에서 세탁할 수 있나요?', en: 'Can I do laundry at the stay?', 'zh-Hans': '民宿里可以洗衣服吗？', 'zh-Hant': '民宿裡可以洗衣服嗎？' },
         a: { ko: '네, 세탁기와 빨래를 널 수 있는 건조대가 있어요.', en: 'Yes, there is a washing machine and a drying rack for hanging your laundry.', 'zh-Hans': '可以，民宿备有洗衣机和晾衣架。', 'zh-Hant': '可以，民宿備有洗衣機和曬衣架。' } },
       { q: { ko: '렌터카 없이도 갈 수 있나요?', en: 'Can I stay without renting a car?', 'zh-Hans': '不租车也可以入住吗？', 'zh-Hant': '不租車也可以入住嗎？' },
@@ -116,7 +116,7 @@
       { q: { ko: '반려동물과 함께 가거나 흡연할 수 있나요?', en: 'Are pets or smoking allowed?', 'zh-Hans': '可以带宠物或吸烟吗？', 'zh-Hant': '可以帶寵物或吸菸嗎？' },
         a: { ko: '반려동물은 함께할 수 없고, 실내와 마당, 루프탑 모두 금연이에요.', en: 'No. Pets are not allowed, and smoking is not allowed anywhere, including the yard and rooftop.', 'zh-Hans': '不可以。不可携带宠物，室内、庭院和屋顶全面禁烟。', 'zh-Hant': '不可以。不可攜帶寵物，室內、庭院和屋頂全面禁菸。' } },
       { q: { ko: '예약과 문의는 어떻게 하나요?', en: 'How do I book or ask a question?', 'zh-Hans': '怎样预订或咨询？', 'zh-Hant': '怎樣預訂或諮詢？' },
-        a: { ko: '예약은 에어비앤비에서 숙소별로 할 수 있어요. [소제목스테이 #1 예약 페이지](https://www.airbnb.com/rooms/663234591122607413), [소제목스테이 #2 예약 페이지](https://www.airbnb.com/rooms/663340773809645952). 짧은 주소는 #1 [www.airbnb.com/h/sozemok1](https://www.airbnb.com/h/sozemok1), #2 [www.airbnb.com/h/sozemok2](https://www.airbnb.com/h/sozemok2)예요. 궁금한 점은 카카오톡 채널이나 에어비앤비 메시지로 편하게 물어보세요. 영어로도 소통할 수 있어요.', en: 'Each home has its own Airbnb page: [Book Sozemok Stay #1](https://www.airbnb.com/rooms/663234591122607413) and [Book Sozemok Stay #2](https://www.airbnb.com/rooms/663340773809645952). Short addresses: #1 [www.airbnb.com/h/sozemok1](https://www.airbnb.com/h/sozemok1), #2 [www.airbnb.com/h/sozemok2](https://www.airbnb.com/h/sozemok2). For questions, message us on the KakaoTalk channel or through Airbnb. We speak English too.', 'zh-Hans': '请在爱彼迎（Airbnb）分别预订：[小济木民宿 #1 预订页面](https://www.airbnb.com/rooms/663234591122607413)、[小济木民宿 #2 预订页面](https://www.airbnb.com/rooms/663340773809645952)。短网址：#1 [www.airbnb.com/h/sozemok1](https://www.airbnb.com/h/sozemok1)，#2 [www.airbnb.com/h/sozemok2](https://www.airbnb.com/h/sozemok2)。如有疑问，欢迎通过 KakaoTalk 频道或 Airbnb 消息联系我们，也可以用英语沟通。', 'zh-Hant': '請在 Airbnb 分別預訂：[小濟木民宿 #1 預訂頁面](https://www.airbnb.com/rooms/663234591122607413)、[小濟木民宿 #2 預訂頁面](https://www.airbnb.com/rooms/663340773809645952)。短網址：#1 [www.airbnb.com/h/sozemok1](https://www.airbnb.com/h/sozemok1)，#2 [www.airbnb.com/h/sozemok2](https://www.airbnb.com/h/sozemok2)。如有疑問，歡迎透過 KakaoTalk 頻道或 Airbnb 訊息聯絡我們，也可以用英語溝通。' } }
+        a: { ko: '예약은 에어비앤비에서 숙소별로 할 수 있어요. [소제목스테이 #1 예약 페이지](https://www.airbnb.com/rooms/663234591122607413), [소제목스테이 #2 예약 페이지](https://www.airbnb.com/rooms/663340773809645952). 짧은 주소는 소제목스테이 #1 [www.airbnb.com/h/sozemok1](https://www.airbnb.com/h/sozemok1), 소제목스테이 #2 [www.airbnb.com/h/sozemok2](https://www.airbnb.com/h/sozemok2)예요. 궁금한 점은 카카오톡 채널이나 에어비앤비 메시지로 편하게 물어보세요. 영어로도 소통할 수 있어요.', en: 'Each home has its own Airbnb page: [Book Sozemok Stay #1](https://www.airbnb.com/rooms/663234591122607413) and [Book Sozemok Stay #2](https://www.airbnb.com/rooms/663340773809645952). Short addresses: Sozemok Stay #1 [www.airbnb.com/h/sozemok1](https://www.airbnb.com/h/sozemok1), Sozemok Stay #2 [www.airbnb.com/h/sozemok2](https://www.airbnb.com/h/sozemok2). For questions, message us on the KakaoTalk channel or through Airbnb. We speak English too.', 'zh-Hans': '请在爱彼迎（Airbnb）分别预订：[小济木民宿 #1 预订页面](https://www.airbnb.com/rooms/663234591122607413)、[小济木民宿 #2 预订页面](https://www.airbnb.com/rooms/663340773809645952)。短网址：小济木民宿 #1 [www.airbnb.com/h/sozemok1](https://www.airbnb.com/h/sozemok1)，小济木民宿 #2 [www.airbnb.com/h/sozemok2](https://www.airbnb.com/h/sozemok2)。如有疑问，欢迎通过 KakaoTalk 频道或 Airbnb 消息联系我们，也可以用英语沟通。', 'zh-Hant': '請在 Airbnb 分別預訂：[小濟木民宿 #1 預訂頁面](https://www.airbnb.com/rooms/663234591122607413)、[小濟木民宿 #2 預訂頁面](https://www.airbnb.com/rooms/663340773809645952)。短網址：小濟木民宿 #1 [www.airbnb.com/h/sozemok1](https://www.airbnb.com/h/sozemok1)，小濟木民宿 #2 [www.airbnb.com/h/sozemok2](https://www.airbnb.com/h/sozemok2)。如有疑問，歡迎透過 KakaoTalk 頻道或 Airbnb 訊息聯絡我們，也可以用英語溝通。' } }
     ],
     location: {
       label: '소제목스테이',
@@ -152,6 +152,12 @@
         'hosting/Hosting-663234591122607413/original/77618018-57ad-41e8-84dc-3da476cfafd8.jpeg',
         'miso/Hosting-663234591122607413/original/d060020d-ac4f-4284-a37a-ee784f974ee2.jpeg'
       ]),
+      theme: {
+        ko: '넓은 창에 올레길을 담아둔 소제목스테이 #1',
+        en: 'Sozemok Stay #1: Olle Trail views through wide windows',
+        'zh-Hans': '把偶来小路装进宽大窗景的小济木民宿 #1',
+        'zh-Hant': '把偶來小路裝進寬大窗景的小濟木民宿 #1'
+      },
       summary: {
         ko: '정원 뷰와 바다 뷰. 침실 2개·욕실 2개의 2층 독채에 루프탑까지, 가족이나 친구 4명이 머물기 좋아요.',
         en: 'Garden and sea views. A private two-storey home with a rooftop, 2 bedrooms and 2 baths, made for a family or 4 friends.',
@@ -174,11 +180,17 @@
         'c5ab1e5f-5064-4741-8ecc-5271bc6fb8e0.jpg',
         'hosting/Hosting-663340773809645952/original/07b66521-ca7e-4787-bcf5-680a27e434f6.jpeg'
       ]),
+      theme: {
+        ko: '집안 가득 작은 곶자왈을 담아둔 소제목스테이 #2',
+        en: 'Sozemok Stay #2: a little Gotjawal forest that fills the home',
+        'zh-Hans': '把一小片Gotjawal森林装满家中的小济木民宿 #2',
+        'zh-Hant': '把一小片Gotjawal森林裝滿家中的小濟木民宿 #2'
+      },
       summary: {
-        ko: '산 뷰와 바다 뷰. 침실 2개·욕실 2개의 2층 독채에 루프탑까지. #1과 같은 곳에 있어 두 가족이 함께 머물기도 좋아요.',
-        en: 'Mountain and sea views. A private two-storey home with a rooftop, 2 bedrooms and 2 baths. It shares a location with #1, so two families can stay together.',
-        'zh-Hans': '山景与海景。两层独栋加屋顶露台，2间卧室、2间卫生间。与 #1 位于同一处，两家人也可以一起入住。',
-        'zh-Hant': '山景與海景。兩層獨棟加屋頂露台，2間臥室、2間衛浴。與 #1 位於同一處，兩家人也可以一起入住。'
+        ko: '산 뷰와 바다 뷰. 침실 2개·욕실 2개의 2층 독채에 루프탑까지. 소제목스테이 #1과 같은 곳에 있어 두 가족이 함께 머물기도 좋아요.',
+        en: 'Mountain and sea views. A private two-storey home with a rooftop, 2 bedrooms and 2 baths. It shares a location with Sozemok Stay #1, so two families can stay together.',
+        'zh-Hans': '山景与海景。两层独栋加屋顶露台，2间卧室、2间卫生间。与小济木民宿 #1 位于同一处，两家人也可以一起入住。',
+        'zh-Hant': '山景與海景。兩層獨棟加屋頂露台，2間臥室、2間衛浴。與小濟木民宿 #1 位於同一處，兩家人也可以一起入住。'
       },
     }
   ];

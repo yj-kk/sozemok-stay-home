@@ -59,10 +59,10 @@ const GUIDE_FAQ = [
       'zh-Hant': '這些地方附近有獨棟民宿嗎？'
     },
     a: {
-      ko: '이 목록을 만든 호스트가 직접 운영하는 소제목스테이(Sozemok Stay)가 있어요. 함덕해수욕장에서 차로 5분 거리의 4인 독채 두 곳(#1, #2)으로, 프라이빗 마당과 루프탑 스파가 있어요. 자세한 소개는 www.sozemokstay.com, 예약은 에어비앤비에서 할 수 있어요.',
-      en: 'Yes: Sozemok Stay, run by the host who wrote this list. It is two private homes for 4 (#1 and #2), five minutes by car from Hamdeok Beach, with a private yard and a rooftop spa. See www.sozemokstay.com for details and book on Airbnb.',
-      'zh-Hans': '有，就是撰写这份清单的房东经营的小济木民宿（Sozemok Stay）。两栋4人独栋（#1、#2），距咸德海水浴场车程5分钟，设有私人庭院和屋顶水疗。详情见 www.sozemokstay.com，可在爱彼迎预订。',
-      'zh-Hant': '有，就是撰寫這份清單的房東經營的小濟木民宿（Sozemok Stay）。兩棟4人獨棟（#1、#2），距咸德海水浴場車程5分鐘，設有私人庭院和屋頂水療。詳情見 www.sozemokstay.com，可在 Airbnb 預訂。'
+      ko: '이 목록을 만든 호스트가 직접 운영하는 소제목스테이(Sozemok Stay)가 있어요. 함덕해수욕장에서 차로 5분 거리의 4인 독채 두 곳(소제목스테이 #1, 소제목스테이 #2)으로, 프라이빗 마당과 루프탑 스파가 있어요. 자세한 소개는 www.sozemokstay.com, 예약은 에어비앤비에서 할 수 있어요.',
+      en: 'Yes: Sozemok Stay, run by the host who wrote this list. It is two private homes for 4 (Sozemok Stay #1 and Sozemok Stay #2), five minutes by car from Hamdeok Beach, with a private yard and a rooftop spa. See www.sozemokstay.com for details and book on Airbnb.',
+      'zh-Hans': '有，就是撰写这份清单的房东经营的小济木民宿（Sozemok Stay）。两栋4人独栋（小济木民宿 #1、小济木民宿 #2），距咸德海水浴场车程5分钟，设有私人庭院和屋顶水疗。详情见 www.sozemokstay.com，可在爱彼迎预订。',
+      'zh-Hant': '有，就是撰寫這份清單的房東經營的小濟木民宿（Sozemok Stay）。兩棟4人獨棟（小濟木民宿 #1、小濟木民宿 #2），距咸德海水浴場車程5分鐘，設有私人庭院和屋頂水療。詳情見 www.sozemokstay.com，可在 Airbnb 預訂。'
     }
   }
 ];

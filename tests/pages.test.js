@@ -166,3 +166,17 @@ test('the Instagram button uses the colour Instagram app icon', () => {
   assert.match(button, /<radialGradient id="ig-app-gradient"/);
   assert.equal((html.match(/id="ig-app-gradient"/g) || []).length, 1, 'gradient id is unique on the page');
 });
+
+test('phones get both stays side by side', () => {
+  for (const lang of LANGS) {
+    const html = build(lang);
+    const compare = html.match(/<ul class="compare">[\s\S]*?<\/ul>/)[0];
+    assert.ok(html.indexOf(compare) < html.indexOf('class="stay"'), `${lang} compares before the details`);
+    for (const stay of STAYS) {
+      assert.ok(compare.includes(stay.theme[lang]), `${lang} compare shows the theme of #${stay.number}`);
+      assert.ok(compare.includes(`href="#${stay.id}"`));
+      assert.match(compare, new RegExp(`data-track="book" data-stay="${stay.number}"`));
+    }
+    assert.match(html, /<p class="together"><strong>[^<]*#1[^<]*#2[^<]*<\/strong>/);
+  }
+});
