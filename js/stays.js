@@ -116,7 +116,7 @@
       { q: { ko: '반려동물과 함께 가거나 흡연할 수 있나요?', en: 'Are pets or smoking allowed?', 'zh-Hans': '可以带宠物或吸烟吗？', 'zh-Hant': '可以帶寵物或吸菸嗎？' },
         a: { ko: '반려동물은 함께할 수 없고, 실내와 마당, 루프탑 모두 금연이에요.', en: 'No. Pets are not allowed, and smoking is not allowed anywhere, including the yard and rooftop.', 'zh-Hans': '不可以。不可携带宠物，室内、庭院和屋顶全面禁烟。', 'zh-Hant': '不可以。不可攜帶寵物，室內、庭院和屋頂全面禁菸。' } },
       { q: { ko: '예약과 문의는 어떻게 하나요?', en: 'How do I book or ask a question?', 'zh-Hans': '怎样预订或咨询？', 'zh-Hant': '怎樣預訂或諮詢？' },
-        a: { ko: '예약은 에어비앤비에서 숙소별로 할 수 있어요. [소제목스테이 #1 예약 페이지](https://www.airbnb.com/rooms/663234591122607413), [소제목스테이 #2 예약 페이지](https://www.airbnb.com/rooms/663340773809645952). 궁금한 점은 카카오톡 채널이나 에어비앤비 메시지로 편하게 물어보세요. 영어로도 소통할 수 있어요.', en: 'Each home has its own Airbnb page: [Book Sozemok Stay #1](https://www.airbnb.com/rooms/663234591122607413) and [Book Sozemok Stay #2](https://www.airbnb.com/rooms/663340773809645952). For questions, message us on the KakaoTalk channel or through Airbnb. We speak English too.', 'zh-Hans': '请在爱彼迎（Airbnb）分别预订：[小济木民宿 #1 预订页面](https://www.airbnb.com/rooms/663234591122607413)、[小济木民宿 #2 预订页面](https://www.airbnb.com/rooms/663340773809645952)。如有疑问，欢迎通过 KakaoTalk 频道或 Airbnb 消息联系我们，也可以用英语沟通。', 'zh-Hant': '請在 Airbnb 分別預訂：[小濟木民宿 #1 預訂頁面](https://www.airbnb.com/rooms/663234591122607413)、[小濟木民宿 #2 預訂頁面](https://www.airbnb.com/rooms/663340773809645952)。如有疑問，歡迎透過 KakaoTalk 頻道或 Airbnb 訊息聯絡我們，也可以用英語溝通。' } }
+        a: { ko: '예약은 에어비앤비에서 숙소별로 할 수 있어요. [소제목스테이 #1 예약 페이지](https://www.airbnb.com/rooms/663234591122607413), [소제목스테이 #2 예약 페이지](https://www.airbnb.com/rooms/663340773809645952). 짧은 주소는 #1 [www.airbnb.com/h/sozemok1](https://www.airbnb.com/h/sozemok1), #2 [www.airbnb.com/h/sozemok2](https://www.airbnb.com/h/sozemok2)예요. 궁금한 점은 카카오톡 채널이나 에어비앤비 메시지로 편하게 물어보세요. 영어로도 소통할 수 있어요.', en: 'Each home has its own Airbnb page: [Book Sozemok Stay #1](https://www.airbnb.com/rooms/663234591122607413) and [Book Sozemok Stay #2](https://www.airbnb.com/rooms/663340773809645952). Short addresses: #1 [www.airbnb.com/h/sozemok1](https://www.airbnb.com/h/sozemok1), #2 [www.airbnb.com/h/sozemok2](https://www.airbnb.com/h/sozemok2). For questions, message us on the KakaoTalk channel or through Airbnb. We speak English too.', 'zh-Hans': '请在爱彼迎（Airbnb）分别预订：[小济木民宿 #1 预订页面](https://www.airbnb.com/rooms/663234591122607413)、[小济木民宿 #2 预订页面](https://www.airbnb.com/rooms/663340773809645952)。短网址：#1 [www.airbnb.com/h/sozemok1](https://www.airbnb.com/h/sozemok1)，#2 [www.airbnb.com/h/sozemok2](https://www.airbnb.com/h/sozemok2)。如有疑问，欢迎通过 KakaoTalk 频道或 Airbnb 消息联系我们，也可以用英语沟通。', 'zh-Hant': '請在 Airbnb 分別預訂：[小濟木民宿 #1 預訂頁面](https://www.airbnb.com/rooms/663234591122607413)、[小濟木民宿 #2 預訂頁面](https://www.airbnb.com/rooms/663340773809645952)。短網址：#1 [www.airbnb.com/h/sozemok1](https://www.airbnb.com/h/sozemok1)，#2 [www.airbnb.com/h/sozemok2](https://www.airbnb.com/h/sozemok2)。如有疑問，歡迎透過 KakaoTalk 頻道或 Airbnb 訊息聯絡我們，也可以用英語溝通。' } }
     ],
     location: {
       label: '소제목스테이',
@@ -141,6 +141,7 @@
       name: 'sozemok #1',
       number: 1,
       airbnbUrl: 'https://www.airbnb.co.kr/h/sozemok1',
+      shortUrl: 'https://www.airbnb.com/h/sozemok1',
       roomId: '663234591122607413',
       topPercent: 5,
       specs: { guests: 4, bedrooms: 2, beds: 3, baths: 2 },
@@ -163,6 +164,7 @@
       name: 'sozemok #2',
       number: 2,
       airbnbUrl: 'https://www.airbnb.co.kr/h/sozemok2',
+      shortUrl: 'https://www.airbnb.com/h/sozemok2',
       roomId: '663340773809645952',
       topPercent: 5,
       specs: { guests: 4, bedrooms: 2, beds: 3, baths: 2 },

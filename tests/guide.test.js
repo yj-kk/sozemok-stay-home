@@ -155,12 +155,12 @@ test('guide questions mention only listed places and appear on the page and in i
   assert.equal(json['@graph'].find((n) => n['@type'] === 'FAQPage').mainEntity.length, GUIDE_FAQ.length);
   assert.equal((html.match(/class="faq__item"/g) || []).length, GUIDE_FAQ.length);
   const lodging = json['@graph'].find((n) => n['@type'] === 'LodgingBusiness');
-  for (const stay of STAYS) assert.ok(lodging.sameAs.includes(stay.airbnbUrl));
+  for (const stay of STAYS) for (const url of [stay.airbnbUrl, stay.shortUrl]) assert.ok(lodging.sameAs.includes(url));
 });
 
 test('llms.txt lists the stays, every page and every place', () => {
   const text = guide.llmsText(SITE, STAYS);
-  for (const stay of STAYS) assert.ok(text.includes(`Book Sozemok Stay #${stay.number} on Airbnb: https://www.airbnb.com/rooms/${stay.roomId}`));
+  for (const stay of STAYS) assert.ok(text.includes(`Book Sozemok Stay #${stay.number} on Airbnb: https://www.airbnb.com/rooms/${stay.roomId} (short address: ${stay.shortUrl})`));
   for (const lang of LANGS) assert.ok(text.includes(pages.pageUrl(lang, pages.GUIDE_PATHS)));
   for (const p of ALL) assert.ok(text.includes(`(${p.name.ko})`), p.name.ko);
   for (const item of SITE.faq) assert.ok(text.includes(item.a.en), item.q.en);

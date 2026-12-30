@@ -12,6 +12,8 @@ const PAGE_PATHS = { ko: '/', en: '/en/', 'zh-Hans': '/zh-hans/', 'zh-Hant': '/z
 const GUIDE_PATHS = { ko: '/guide/', en: '/en/guide/', 'zh-Hans': '/zh-hans/guide/', 'zh-Hant': '/zh-hant/guide/' };
 /* The host's 3-day course (scripts/lib/course.js). */
 const COURSE_PATHS = Object.fromEntries(Object.entries(GUIDE_PATHS).map(([lang, path]) => [lang, `${path}east-jeju-3-days/`]));
+/* What guests say (scripts/lib/reviews-page.js). */
+const REVIEWS_PATHS = Object.fromEntries(Object.entries(PAGE_PATHS).map(([lang, path]) => [lang, `${path}reviews/`]));
 const LODGING_ID = `${SITE_URL}/#lodging`;
 const OG_LOCALES = { ko: 'ko_KR', en: 'en_US', 'zh-Hans': 'zh_CN', 'zh-Hant': 'zh_TW' };
 const OG_IMAGE_WIDTH = 1200;
@@ -62,7 +64,7 @@ function stayAccommodation(stay, t, lang, { beds, location: loc }) {
     '@type': 'Accommodation',
     name: core.format(t('stay.name'), { n: stay.number }),
     url: core.airbnbPage(stay),
-    sameAs: [stay.airbnbUrl],
+    sameAs: [stay.shortUrl, stay.airbnbUrl],
     address: postalAddress(lang, loc),
     image: stay.photos.map(largePhoto),
     occupancy: { '@type': 'QuantitativeValue', maxValue: stay.specs.guests },
@@ -86,7 +88,7 @@ function lodgingData(lang, t, site, stays) {
     address: postalAddress(lang, loc),
     geo: { '@type': 'GeoCoordinates', latitude: loc.lat, longitude: loc.lng },
     hasMap: core.mapLinks(loc).google,
-    sameAs: stays.flatMap((stay) => [core.airbnbPage(stay), stay.airbnbUrl]).concat([
+    sameAs: stays.flatMap((stay) => [core.airbnbPage(stay), stay.shortUrl, stay.airbnbUrl]).concat([
       `https://www.instagram.com/${site.instagram}/`,
       site.kakaoChannel
     ]),
@@ -154,7 +156,7 @@ function heroRating(stays) {
 }
 
 /* Builds the full HTML of one language's page. */
-function renderPage({ lang, template, site, staysData, live, guidePreview = '', assetVersions = {} }) {
+function renderPage({ lang, template, site, staysData, live, guidePreview = '', reviewsLink = '', assetVersions = {} }) {
   const t = translator(lang);
   const stays = staysData.map((stay) => core.mergeLive(stay, live));
   const values = {
@@ -170,6 +172,7 @@ function renderPage({ lang, template, site, staysData, live, guidePreview = '', 
     }),
     guideHref: GUIDE_PATHS[lang],
     guidePreview,
+    reviewsLink,
     langSwitch: render.langSwitch(lang, PAGE_PATHS),
     heroPhoto1: esc(stays[0].photos[0]),
     heroPhoto2: esc(stays[1].photos[0]),
@@ -215,11 +218,12 @@ function sitemapUrls(paths, lastmod) {
   ].join('\n')).join('\n');
 }
 
-/* guideLastmod, courseLastmod: when those pages last changed; pages without a date are left out. */
-function sitemap(lastmod, guideLastmod, courseLastmod) {
+/* guideLastmod, courseLastmod, reviewsLastmod: when those pages last changed; pages without a date are left out. */
+function sitemap(lastmod, guideLastmod, courseLastmod, reviewsLastmod) {
   const urls = [sitemapUrls(PAGE_PATHS, lastmod)]
     .concat(guideLastmod ? [sitemapUrls(GUIDE_PATHS, guideLastmod)] : [])
-    .concat(courseLastmod ? [sitemapUrls(COURSE_PATHS, courseLastmod)] : []).join('\n');
+    .concat(courseLastmod ? [sitemapUrls(COURSE_PATHS, courseLastmod)] : [])
+    .concat(reviewsLastmod ? [sitemapUrls(REVIEWS_PATHS, reviewsLastmod)] : []).join('\n');
   return '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
     urls + '\n</urlset>\n';
@@ -241,6 +245,7 @@ module.exports = {
   PAGE_PATHS,
   GUIDE_PATHS,
   COURSE_PATHS,
+  REVIEWS_PATHS,
   LODGING_ID,
   lodgingData,
   faqData,

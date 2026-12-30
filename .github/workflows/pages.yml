@@ -44,7 +44,7 @@ jobs:
       - name: Save refreshed data and pages
         if: github.event_name != 'push'
         run: |
-          git add js/live-data.js index.html guide en zh-hans zh-hant sitemap.xml robots.txt llms.txt
+          git add js/live-data.js index.html guide reviews en zh-hans zh-hant sitemap.xml robots.txt llms.txt
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -54,7 +54,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp -R index.html guide en zh-hans zh-hant sitemap.xml robots.txt llms.txt CNAME css js img _site/
+          cp -R index.html guide reviews en zh-hans zh-hant sitemap.xml robots.txt llms.txt CNAME css js img _site/
           cp google*.html naver*.html BingSiteAuth.xml _site/ 2>/dev/null || true # search engine ownership files
 
       - uses: actions/configure-pages@v5

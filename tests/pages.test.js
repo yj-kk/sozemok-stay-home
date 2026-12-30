@@ -159,7 +159,7 @@ test('assetVersion is a short fingerprint that changes with the content', () => 
   assert.notEqual(a, pages.assetVersion('body { color: blue; }'));
 });
 
-test('the Instagram follow button uses the colour Instagram app icon', () => {
+test('the Instagram button uses the colour Instagram app icon', () => {
   const html = build('ko');
   const button = html.match(/<a class="btn btn--dark"[^>]*instagram\.com[\s\S]*?<\/a>/)[0];
   assert.match(button, /class="icon icon--app"/);

@@ -219,7 +219,7 @@ test('link previews default to the Korean title and description in the page sour
 
 test('the top brand name is localized', () => {
   assert.equal(MESSAGES.ko['brand.name'] + MESSAGES.ko['brand.suffix'], '소제목스테이');
-  assert.equal(MESSAGES.en['brand.name'] + MESSAGES.en['brand.suffix'], 'sozemok stay');
+  assert.equal(MESSAGES.en['brand.name'] + MESSAGES.en['brand.suffix'], 'Sozemok Stay');
   assert.ok(MESSAGES['zh-Hans']['brand.name'].includes('小济木'));
   assert.ok(MESSAGES['zh-Hant']['brand.name'].includes('小濟木'));
 });

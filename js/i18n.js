@@ -80,12 +80,12 @@
       'contact.lead': '궁금한 점은 카카오톡 채널이나 에어비앤비 메시지로 편하게 물어보세요. 숙소 소식과 사진은 인스타그램에서 만나보세요.',
       'contact.kakao': '카카오톡 채널로 문의',
       'reviews.updated': '에어비앤비 기준 · {date}',
-      'contact.instagram': '인스타그램 팔로우',
+      'contact.instagram': '인스타그램',
       'footer.rights': '모든 권리 보유.'
     },
     en: {
-      'brand.name': 'sozemok',
-      'brand.suffix': ' stay',
+      'brand.name': 'Sozemok',
+      'brand.suffix': ' Stay',
       'meta.title': 'Sozemok Stay | Private Yard, Rooftop Spa & Woodworking',
       'meta.description': 'Two private homes for 4 in Jeju, 5 minutes from Hamdeok Beach, each with a yard, rooftop spa, 2 bedrooms and 2 baths. Book Sozemok Stay #1 or #2 on Airbnb.',
       'nav.stays': 'Stays',
@@ -151,7 +151,7 @@
       'contact.lead': 'Questions? Message us on our KakaoTalk channel or through Airbnb. Follow us on Instagram for news and photos.',
       'contact.kakao': 'Chat on KakaoTalk',
       'reviews.updated': 'From Airbnb · {date}',
-      'contact.instagram': 'Follow on Instagram',
+      'contact.instagram': 'Instagram',
       'footer.rights': 'All rights reserved.'
     },
     'zh-Hans': {
@@ -222,7 +222,7 @@
       'contact.lead': '如有疑问，欢迎通过 KakaoTalk 频道或爱彼迎消息联系我们。最新动态和照片请关注我们的 Instagram。',
       'contact.kakao': 'KakaoTalk 频道咨询',
       'reviews.updated': '数据来自爱彼迎 · {date}',
-      'contact.instagram': '关注 Instagram',
+      'contact.instagram': 'Instagram',
       'footer.rights': '保留所有权利。'
     },
     'zh-Hant': {
@@ -293,7 +293,7 @@
       'contact.lead': '如有疑問，歡迎透過 KakaoTalk 頻道或 Airbnb 訊息聯絡我們。最新動態與照片請追蹤我們的 Instagram。',
       'contact.kakao': 'KakaoTalk 頻道諮詢',
       'reviews.updated': '資料來自 Airbnb · {date}',
-      'contact.instagram': '追蹤 Instagram',
+      'contact.instagram': 'Instagram',
       'footer.rights': '版權所有。'
     }
   };

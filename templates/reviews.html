@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" data-page-lang="{{lang}}" data-click-log="{{clickLogUrl}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+{{head}}
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff385c'/%3E%3Ctext x='16' y='22' font-size='17' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="{{homeHref}}"><span class="brand__mark" aria-hidden="true">S</span><span><span>{{t:brand.name}}</span><span class="brand__thin">{{t:brand.suffix}}</span></span><span class="brand__latin" lang="en">Sozemok Stay</span></a>
+      <nav class="topnav" aria-label="Main">
+        <a href="{{homeHref}}#stays">{{t:nav.stays}}</a>
+        <a href="{{homeHref}}#features">{{t:nav.features}}</a>
+        <a href="{{guideHref}}">{{t:nav.guide}}</a>
+        <a href="{{homeHref}}#location">{{t:nav.location}}</a>
+        <a href="{{homeHref}}#host">{{t:nav.contact}}</a>
+      </nav>
+      <nav class="lang-switch" id="lang-switch" aria-label="Language">{{langSwitch}}</nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="guide-hero">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="{{homeHref}}">{{g.home}}</a><span aria-hidden="true">›</span><span aria-current="page">{{r.here}}</span></nav>
+        <p class="eyebrow">{{r.eyebrow}}</p>
+        <h1>{{r.heading}}</h1>
+        <p class="lead">{{lead}}</p>
+        <ul class="stats">{{stats}}</ul>
+      </div>
+    </section>
+
+    <section class="section section--line" id="themes">
+      <div class="container">
+        <div class="section__head"><h2>{{r.themes}}</h2><p class="muted">{{r.method}}</p></div>
+        {{themes}}
+      </div>
+    </section>
+
+{{latest}}
+
+    <section class="section section--line" id="faq">
+      <div class="container">
+        <div class="section__head"><h2>{{g.faq.title}}</h2></div>
+        <div class="faq">{{faq}}</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="guide-stay">
+          <h2>{{r.bookTitle}}</h2>
+          <p>{{r.bookText}} {{siteLink}}</p>
+          <ul class="guide-stay__links">{{stayLinks}}</ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© <span id="year">{{year}}</span> Sozemok Stay · 소제목스테이 · <span>{{t:footer.rights}}</span></span>
+      <span id="license">{{license}}</span>
+    </div>
+  </footer>
+
+  <script src="/js/core.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -138,6 +138,7 @@ function renderCourse({ lang, template, site, stays, assetVersions = {} }) {
     days: COURSE_DAYS.map((day, i) => daySection(day, i, lang, g)).join('\n'),
     tips: COURSE_TIPS.map((tip) => `<li class="place"><h3>${esc(tip.title[lang])}</h3><p class="place__text">${esc(withNames(tip.text, tip.places, lang))}</p></li>`).join(''),
     siteLink: guide.siteLink(lang),
+    reviewsLink: guide.reviewsLink(lang, stays),
     stayLinks: guide.stayLinks(lang, t, stays),
     year: esc(site.year),
     license: esc(core.pickText(site.license, lang))

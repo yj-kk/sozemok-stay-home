@@ -130,7 +130,9 @@
 
   /* The same text without markup: 'label (https://...)'. */
   function plainText(text) {
-    return String(text).replace(TEXT_LINK, '$1 ($2)');
+    return String(text).replace(TEXT_LINK, function (match, label, url) {
+      return url === 'https://' + label ? label : label + ' (' + url + ')';
+    });
   }
 
   var api = {

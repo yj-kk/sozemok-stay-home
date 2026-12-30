@@ -103,6 +103,11 @@
     return '<span class="stay__rating">' + icon('star', 'star') + esc(stay.rating.toFixed(2)) + count + '</span>';
   }
 
+  /* The host's short Airbnb address, written out so that people and AI assistants can read and copy it. */
+  function shortLink(stay) {
+    return '<p class="stay__link">' + externalLink(stay.shortUrl, 'link', esc(stay.shortUrl.replace('https://', '')), { button: 'book', stay: stay.number }) + '</p>';
+  }
+
   function stayCard(stay, lang, t, updatedAt) {
     var link = core.airbnbLink(stay, lang);
     return '<article class="stay" id="' + esc(stay.id) + '">' +
@@ -115,6 +120,7 @@
         '<p class="stay__summary">' + esc(core.pickText(stay.summary, lang)) + '</p>' +
         (stay.rating != null ? favoriteBlock(stay, t) : '') +
         externalLink(link, 'btn btn--brand btn--block', icon('airbnb') + fill(t, 'stay.book', { n: stay.number }), { button: 'book', stay: stay.number }) +
+        shortLink(stay) +
         reviewsBlock(stay, lang, t, updatedAt) +
         externalLink(link, 'btn btn--outline btn--block', icon('airbnb') + fill(t, 'reviews.all', { n: stay.reviewCount != null ? stay.reviewCount : '' }), { button: 'reviews', stay: stay.number }) +
       '</div>' +
@@ -244,6 +250,8 @@
     mapIcon: mapIcon,
     externalLink: externalLink,
     stayCard: stayCard,
+    reviewsBlock: reviewsBlock,
+    shortLink: shortLink,
     features: features,
     notes: notes,
     location: location,
