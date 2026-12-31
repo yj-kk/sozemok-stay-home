@@ -180,3 +180,24 @@ test('phones get both stays side by side', () => {
     assert.match(html, /<p class="together"><strong>[^<]*#1[^<]*#2[^<]*<\/strong>/);
   }
 });
+
+test('overseas home pages use the words travellers search for in the title, description and body', () => {
+  const words = {
+    en: { title: ['Jeju', 'Hamdeok'], body: ['families with kids', 'rental car', 'Where should I stay in east Jeju', 'Olle Trail Route 19'] },
+    'zh-Hans': { title: ['济州岛', '包栋民宿'], body: ['亲子', '自驾', '济州岛东部', '偶来小路19号'] },
+    'zh-Hant': { title: ['濟州島', '包棟民宿'], body: ['親子', '自駕', '濟州島東部', '偶來小路19號'] }
+  };
+  for (const [lang, { title, body }] of Object.entries(words)) {
+    const html = build(lang);
+    const pageTitle = html.match(/<title>([^<]*)<\/title>/)[1];
+    const pageBody = html.slice(html.indexOf('<body'));
+    for (const word of title) assert.ok(pageTitle.includes(word), `${lang} title has ${word}`);
+    for (const word of body) assert.ok(pageBody.includes(word), `${lang} page has ${word}`);
+  }
+});
+
+test('reviewer photos are the square profile size that Airbnb serves', () => {
+  const photos = [...build('ko').matchAll(/<span class="avatar"[^>]*><img src="[^"?]+\?([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(photos.length > 0);
+  assert.deepEqual([...new Set(photos)], ['aki_policy=profile_x_medium']);
+});

@@ -9,6 +9,7 @@
   var esc = core.escapeHtml;
   var SPEC_ICONS = { guests: 'guests', bedrooms: 'bedroom', beds: 'bed', baths: 'bath' };
   var MAX_STARS = 5;
+  var AVATAR_SIZE = '?aki_policy=profile_x_medium'; // Airbnb's square 225px profile photo
 
   function fill(t, key, values) {
     return esc(core.format(t(key), values));
@@ -74,7 +75,7 @@
   function avatar(item) {
     var initial = esc(item.author.charAt(0));
     if (!item.avatar) return '<span class="avatar" aria-hidden="true">' + initial + '</span>';
-    return '<span class="avatar" aria-hidden="true"><img src="' + esc(item.avatar + '?im_w=96') + '" alt="' + esc(item.author) + '" loading="lazy" data-initial="' + initial + '"></span>';
+    return '<span class="avatar" aria-hidden="true"><img src="' + esc(item.avatar + AVATAR_SIZE) + '" alt="' + esc(item.author) + '" loading="lazy" data-initial="' + initial + '"></span>';
   }
 
   function review(item, lang, t) {

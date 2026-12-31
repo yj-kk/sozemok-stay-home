@@ -90,7 +90,7 @@ html[lang="en"] .brand__latin { display: none; }
 .btn--kakao { background: #fee500; color: rgba(0, 0, 0, .85); }
 .btn--kakao:hover { box-shadow: var(--shadow); }
 .contact-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
-.avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .reviews__updated { font-size: .8rem; color: var(--ink-soft); }
 .btn--dark .handle { font-weight: 400; opacity: .7; }
 .btn--outline { background: #fff; border-color: var(--ink); color: var(--ink); }
@@ -407,6 +407,7 @@ html[lang="en"] .brand__latin { display: none; }
   .notes ul { grid-template-columns: 1fr; }
   .favorite { gap: 10px; padding: 14px; }
   .gallery__nav { opacity: 1; }
+  .stay .btn--block { padding: 0 12px; }
   .host-card { grid-template-columns: 1fr 1fr; padding: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
